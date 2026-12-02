@@ -175,6 +175,19 @@ const limited=(ip,n)=>{const v=(hits.get(ip)||0)+1;hits.set(ip,v);return v>n};
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 const PRES=new Map(),BPDC=new Map();
 const LAST=new Map();
+/* Failles mondiales : 6 boss communs à tout le serveur, une ouverture par période (décalée d'1 h : minuit heure de Paris).
+   db.rift["r:w"] = {uid:[dégâts cumulés, attaques]} ; une attaque gratuite par ouverture + 3 de réserve au plus. */
+const RF_P=[1,2,4,8,12,24].map(h=>h*36e5),RF_OFF=36e5,RF_MAXH=4,RF_KEEP=8*864e5;
+db.rift=db.rift&&typeof db.rift=='object'?db.rift:{};
+const rfWin=(r,t)=>Math.floor(((t||Date.now())+RF_OFF)/RF_P[r]);
+const rfEnd=(r,w)=>(w+1)*RF_P[r]-RF_OFF;
+const rfName=id=>{const l=db.lb[id],d=l&&l.d;return pidCensor(String((d&&d.n)||'Dresseur').replace(/[<>"&]/g,'').trim().slice(0,24))||'Dresseur'};
+const RFC=new Map();
+function rfRows(k){const c=RFC.get(k),now=Date.now();if(c&&now-c.at<8000)return c;const m=db.rift[k]||{},rows=[];let t=0;
+ for(const id in m){if(hidden(id))continue;const d=+m[id][0]||0;if(!(d>0))continue;rows.push([id,d]);t+=d}
+ rows.sort((a,b)=>b[1]-a[1]);const o={at:now,rows,t};RFC.set(k,o);return o}
+const rfPl=(o,id)=>{const i=o.rows.findIndex(x=>x[0]==id);return i<0?0:i+1};
+setInterval(()=>{try{const now=Date.now();for(const k in db.rift){const[r,w]=k.split(':').map(Number);if(!(r>=0&&r<6)||rfEnd(r,w)<now-RF_KEEP){delete db.rift[k];RFC.delete(k);dirty=1}}}catch(e){console.error('rift',e.message)}},6e5);
 const SEEN_PID='#1397371';
 const SUG_PID='#7458921',sugLast=new Map(),sugDay=new Map();
 const pidOfS=u=>{let h=2166136261;for(const c of String(u)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return '#'+(1000000+h%9000000)};
@@ -272,6 +285,33 @@ http.createServer((req,res)=>{
    DUC={v,t:now,a:Math.round(a*100)/100,b:Math.round(b*100)/100,na,nb}}
   send(res,200,{a:DUC.a,b:DUC.b,na:DUC.na,nb:DUC.nb});return}
  /* Constellation commune (Lunala Aurore Boréale) : somme des K.O. faits par chaque joueur depuis la sortie (champ cs de son classement) */
+ /* Failles mondiales : état des 6 failles (ouverture en cours, dégâts du serveur, top 10, ma place) */
+ if(u.pathname=='/api/rift'&&req.method=='GET'){
+  if(limited(ip+'rf',90)){send(res,429,{e:'rate'});return}
+  const me=String(u.searchParams.get('u')||''),now=Date.now(),out=[];
+  for(let r=0;r<6;r++){const w=rfWin(r,now),k=r+':'+w,o=rfRows(k),m=db.rift[k]||{},mine=ID.test(me)&&m[me];
+   out.push({r,w,e:rfEnd(r,w),t:o.t,n:o.rows.length,top:o.rows.slice(0,10).map(x=>({n:rfName(x[0]),d:x[1],u:x[0]==me?1:0})),me:mine?{d:+mine[0]||0,h:mine[1]|0,pl:rfPl(o,me)}:null})}
+  send(res,200,{ok:1,now,f:out});return}
+ /* résultats des ouvertures fermées où j'ai attaqué : k=r:w,r:w… */
+ if(u.pathname=='/api/rift/res'&&req.method=='GET'){
+  if(limited(ip+'rfr',60)){send(res,429,{e:'rate'});return}
+  const me=String(u.searchParams.get('u')||''),now=Date.now(),o={};
+  if(ID.test(me))String(u.searchParams.get('k')||'').split(',').slice(0,40).forEach(k=>{const[r,w]=k.split(':').map(Number);if(!(r>=0&&r<6)||!Number.isInteger(w))return;const kk=r+':'+w;
+   if(rfEnd(r,w)>now){o[kk]={open:1};return}const x=db.rift[kk];if(!x){o[kk]={gone:1};return}if(!x[me]){o[kk]={pl:0};return}const R=rfRows(kk);o[kk]={pl:rfPl(R,me),n:R.rows.length,d:+x[me][0]||0}});
+  send(res,200,{ok:1,res:o});return}
+ /* une attaque de 20 s : {uid,r,w,d} ; l'ouverture reste acceptée 90 s après sa fermeture (attaque commencée juste avant) */
+ if(u.pathname=='/api/rift/hit'&&req.method=='POST'){
+  if(limited(ip+'rfh',30)){send(res,429,{e:'rate'});return}
+  let b='';req.on('data',c=>{b+=c;if(b.length>2000)req.destroy()});
+  req.on('end',()=>{let d;try{d=JSON.parse(b)}catch(e){send(res,400,{e:'json'});return}
+   const me=d&&typeof d=='object'?mkAuth(d.uid,req.headers['x-token']):null;if(!me||hidden(me)){send(res,401,{e:'auth'});return}
+   const r=d.r|0,w=+d.w,dm=+d.d,now=Date.now();
+   if(!(r>=0&&r<6)||!Number.isInteger(w)||!(Number.isFinite(dm)&&dm>0&&dm<1e300)){send(res,400,{e:'bad'});return}
+   const cw=rfWin(r,now);if(!(w==cw||(w==cw-1&&now<rfEnd(r,w)+90000))){send(res,409,{e:'closed'});return}
+   const k=r+':'+w,m=db.rift[k]||(db.rift[k]={}),x=m[me]||(m[me]=[0,0]);
+   if(x[1]>=RF_MAXH){send(res,409,{e:'max'});return}
+   x[0]+=dm;x[1]++;dirty=1;RFC.delete(k);const o=rfRows(k);
+   send(res,200,{ok:1,d:x[0],h:x[1],pl:rfPl(o,me),n:o.rows.length,t:o.t})});return}
  if(u.pathname=='/api/cst'&&req.method=='GET'){
   if(limited(ip+'cst',60)){send(res,429,{e:'rate'});return}
   const now=Date.now();

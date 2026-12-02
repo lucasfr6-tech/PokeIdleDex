@@ -4421,7 +4421,7 @@ setTimeout(window.pidSpHide,10000)})()</script>
   document.body.appendChild(d);var bx=document.getElementById("pidbootx");if(bx)bx.onclick=function(){d.remove()};document.getElementById("pidbootr").onclick=function(){try{var u=new URL(location.href);u.searchParams.set("_v",String(Date.now()));location.replace(u.href)}catch(e){location.reload()}};report()}
  window.addEventListener("load",function(){setTimeout(show,15000)});setTimeout(show,30000);
 }catch(e){}})();</script>
-<script>(function(){var ok=!!(window.Promise&&window.fetch&&Object.assign&&window.CSS&&CSS.supports&&CSS.supports("display","grid")&&CSS.supports("--a","0"));if(!ok){window.PID_OLD=1;document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.id="pidb";d.innerHTML="<div><h2>Navigateur trop ancien</h2><p>PokeIdleDex a besoin d'un navigateur récent (Chrome, Edge, Firefox ou Safari à jour).</p></div>";document.body.appendChild(d)})}})()</script><script>window.PID_BUILD="pid-v470-20261202b"</script><script>window.PID_API="https://api.pokeidledex.com";/* adresse du serveur en ligne */
+<script>(function(){var ok=!!(window.Promise&&window.fetch&&Object.assign&&window.CSS&&CSS.supports&&CSS.supports("display","grid")&&CSS.supports("--a","0"));if(!ok){window.PID_OLD=1;document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.id="pidb";d.innerHTML="<div><h2>Navigateur trop ancien</h2><p>PokeIdleDex a besoin d'un navigateur récent (Chrome, Edge, Firefox ou Safari à jour).</p></div>";document.body.appendChild(d)})}})()</script><script>window.PID_BUILD="pid-v470-20261202c"</script><script>window.PID_API="https://api.pokeidledex.com";/* adresse du serveur en ligne */
 </script><script>/* Le jeu continue à pleine vitesse quand l'onglet est en arrière-plan : les minuteurs du navigateur y sont ralentis (jusqu'à 1 fois par minute),
  on les fait donc aussi battre par un Worker (non ralenti). Chaque minuteur garde un garde-fou pour ne jamais tourner deux fois d'affilée trop vite. */
 (function(){try{if(window.PID_BGT||typeof Worker!="function"||typeof Blob!="function"||!window.URL||!URL.createObjectURL)return;window.PID_BGT=1;
@@ -4435,7 +4435,7 @@ setTimeout(window.pidSpHide,10000)})()</script>
   var h=nsi(r.run,ms);R.set(h,r);return h};
  window.clearInterval=function(h){R.delete(h);return nci(h)};
  document.addEventListener("visibilitychange",sync);window.addEventListener("pagehide",function(){});sync()}catch(e){}})();
-</script><script src="shim.js?v=pid-v470-20261202b"></script><script>
+</script><script src="shim.js?v=pid-v470-20261202c"></script><script>
 /* ============ ICÔNES (SVG dessinées, aucun emoji) ============ */
 const IP={
 sword:'<path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/>',
@@ -15951,6 +15951,7 @@ function vDxRew(){dxfSync();const en=SG.lang=="en",B=dexRewB();
 {const st=document.createElement("style");st.id="pid-dxr-css";st.textContent=`.dxrh{margin:18px 0 8px;font-size:15px}.dxrg{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}.dxrtot{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.dxr{display:flex;gap:12px;align-items:center;border-radius:16px;border:2px solid #2a3352;background:#10162a;padding:10px}.dxr.on{border-color:var(--c);box-shadow:0 0 16px color-mix(in srgb,var(--c) 35%,transparent)}.dxrs{width:84px;height:84px;display:grid;place-items:end center;flex:none;overflow:visible}.dxrs img{max-width:80px;max-height:80px;image-rendering:pixelated}.dxrb{min-width:0;flex:1;display:flex;flex-direction:column;gap:5px}.dxrb b{font-size:15px;color:#fff}.dxrb small{color:#9aa6cf;font-size:11.5px}.dxrt{display:flex;justify-content:space-between;font-size:11px;color:#cbd5f5}.dxrc{display:flex;flex-wrap:wrap;gap:3px}.dxrc i{font-style:normal;font-size:9px;padding:1px 5px;border-radius:99px;background:#0b1236;border:1px solid #ffffff22;color:#7480a8}.dxrc i.on{background:var(--c);color:#101428;border-color:var(--c);font-weight:800}`;document.head.appendChild(st)}
 /*UPD_BEGIN*/
 const UPD=[
+ {d:"2026-12-02",r:Date.UTC(2099,0,1),t:["Failles mondiales","World rifts"],e:[["new","Failles mondiales","Dans l’onglet Failles : 6 boss communs à tout le serveur (rangs 1 à 6, ouverts toutes les heures jusqu’à une fois par jour). Une attaque de 20 secondes par ouverture, le boss ne tombe jamais et le classement donne les récompenses à la fermeture : pièces, balls, cristaux de trait, gemmes, points de prestige, points de relique.","World rifts","In the Rifts tab: 6 bosses shared by the whole server (ranks 1 to 6, opening every hour up to once a day). One 20-second attack per opening, the boss never falls and the ranking gives the rewards at closing: coins, balls, trait crystals, gems, prestige points, relic points."],["new","Attaques en réserve","Une attaque de plus coûte 30 gemmes et se garde en réserve (3 de plus au maximum par ouverture).","Reserve attacks","An extra attack costs 30 gems and is kept in reserve (up to 3 more per opening)."]]},
  {d:"2026-12-02",t:["Corrections","Fixes"],e:[["fix","Exclusifs qui perdaient leurs dégâts","Mimiqui Arlequin, Xerneas Pipomiel et d’autres exclusifs pouvaient perdre presque tous leurs dégâts jusqu’à un changement de forme. Leur bonus (mutation, taille, chromatique) est maintenant recalculé tout seul.","Exclusives losing their damage","Harlequin Mimikyu, Honey Xerneas and other exclusives could lose almost all their damage until a form switch. Their bonus (mutation, size, shiny) is now recalculated on its own."],["fix","Altaria Phénix","Il prend bien 70 % (80 % en Méga) de ton meilleur Pokémon de toute la collection, objet tenu compris, et plus seulement de l’équipe. Ses Étoiles d’Or s’ajoutent par-dessus.","Phoenix Altaria","It now really takes 70% (80% in Mega) of your best Pokémon in the whole collection, held item included, not only the team. Its Gold Stars stack on top."]]},
  {d:"2026-12-03",r:Date.UTC(2026,11,2,23,1,0),t:["Version 4.7.0 : La Nuit des Vœux","Version 4.7.0: The Night of Wishes"],e:[["new","Mew Abysse","Un nouvel exclusif Psy et Eau (1050 / 5000). Il remonte des abysses seulement la nuit (20 h à 6 h), à partir de l’étage 12000, et fuit au bout de 20 secondes : garde une Master Ball. Dans l’équipe : +30 % de chromatiques et de mutations la nuit.","Abyss Mew","A new Psychic and Water exclusive (1050 / 5000). It only rises from the abyss at night (8 pm to 6 am), from floor 12000, and flees after 20 seconds: keep a Master Ball. In the team: +30% shinies and mutations at night."],["new","Escouade Flocons Royaux","Flagadoss et Roigada avec leurs bonnets (850 / 5000). Quêtes de décembre dans les Quêtes Pokémon : 50 000 K.O., 10 jours de connexion et 3 prestiges.","Royal Snowflakes squad","Slowbro and Slowking with their hats (850 / 5000). December quests in Pokémon quests: 50,000 K.O., 10 login days and 3 prestiges."],["new","Pass de combat · Saison 3 : Pass Étoile de Noël","Trois étages : Normal (Fouinar Sucre d’Orge, Cadoizo Grelot), Premium (Cerfrovel Renne, Lokhlass Traîneau) et Hyper (Regigigas Pôle Nord, Arceus Sapin). Premium et Hyper s’obtiennent seulement au casino. Les récompenses non récupérées du Pass Black sont versées automatiquement.","Battle Pass · Season 3: Christmas Star Pass","Three tiers: Normal (Candy Cane Furret, Jingle Delibird), Premium (Reindeer Stantler, Sleigh Lapras) and Hyper (North Pole Regigigas, Christmas Tree Arceus). Premium and Hyper are only in the casino. Unclaimed Black Pass rewards are paid out automatically."],["new","Casino : ticket Aurore Polaire","Un nouveau ticket au-dessus du Diamant (1 000 G). C’est le seul endroit où tomber sur le Ticket Hyper (0,02 %) ; le Ticket Premium y tombe à 0,1 %.","Casino: Polar Aurora ticket","A new ticket above Diamond (1,000 G). It is the only place to find the Hyper Ticket (0.02%); the Premium Ticket drops at 0.1%."],["new","Calendrier de l’Avent","Une case par jour du 3 au 31 décembre, de plus en plus grosse, dans la fenêtre « Noël ». Le 25 : Artikodin Flocon Rouge. Le 31 : la plus grosse.","Advent calendar","One box a day from December 3 to 31, bigger every day, in the « Christmas » window. On the 25th: Red Snowflake Articuno. On the 31st: the biggest one."],["new","Tempête de neige le week-end","Les samedis et dimanches de décembre : plus de Pokémon Glace, et les boss lâchent des paquets cadeaux (récompenses au hasard).","Weekend snowstorm","On December Saturdays and Sundays: more Ice Pokémon, and bosses drop gift boxes (random rewards)."],["new","Boost Chocolat chaud","Samedi 5 et dimanche 6 décembre : XP du pass de combat ×2.","Hot Chocolate boost","Saturday 5 and Sunday 6 December: Battle Pass XP ×2."],["new","Pokémon à bonnet","Pendant décembre, certains Pokémon sauvages portent un bonnet de Noël. Chaque espèce trouvée rejoint l’index des bonnets et donne +0,2 % de dégâts (jusqu’à +60 %).","Hatted Pokémon","During December, some wild Pokémon wear a Christmas hat. Each species found joins the hat index and gives +0.2% damage (up to +60%)."]]},
  {d:"2026-11-28",t:["Annonce de la 4.7.0","4.7.0 announcement"],e:[["new","La Nuit des Vœux arrive","La prochaine mise à jour arrive mardi 1er décembre à 20 h 40 : Mew Abysse et l’Escouade Flocons Royaux. Clique sur « Prochaine mise à jour » à gauche pour voir les affiches.","The Night of Wishes is coming","The next update arrives Tuesday, December 1 at 8:40 pm: Abyss Mew and the Royal Snowflakes squad. Click « Next update » on the left to see the posters."]]},
@@ -20843,6 +20844,155 @@ setTimeout(exRefresh,4000);setInterval(exRefresh,5000);
 {try{const s=SPS.find(x=>/Altaria Phénix/.test(x.n));if(s){const o=baseNew;let ck=0,cv=0;const hf=i=>{const c=G.col[i],h=c&&c.he;if(!h)return 1;return (h.ph&&phy(i))?h.ph:(h.sc&&!phy(i))?h.sc:1};
  baseNew=function(id){if(+id!==s.id)return o.apply(this,arguments);const n=Date.now();if(n-ck>2000){ck=n;let m=0;for(const k in G.col){const i=+k;if(i===s.id||!G.col[k])continue;try{const v=o.call(this,i)*hf(i);if(v>m)m=v}catch(e){}}cv=m}
   const c=G.col[s.id],mg=c&&c.mf&&c.mf==10067;let g=0;try{g=gsOf(c)}catch(e){}return cv*(mg?.8:.7)*(1+GST_B*g)}}}catch(e){}}
+/* ---------- Failles mondiales (4.8.0) : 6 boss communs à tout le serveur, une attaque de 20 s par ouverture, récompenses selon la place ---------- */
+const WR_T=Date.UTC(2099,0,1);/* sortie publique : à fixer avec le propriétaire ; en attendant, aperçu réservé au propriétaire */
+const wrOn=()=>{try{return Date.now()>=WR_T||x4Me()}catch(e){return false}};
+window.wrOn=wrOn;window.wrDbg=()=>({WRA,WRD,claim:()=>wrClaim()});
+const WRP=[1,2,4,8,12,24].map(h=>h*36e5),WROFF=36e5,WRSEC=20,WRMAXX=3,WRGEM=30;
+/* sprite, nom FR, nom EN, couleur, fond haut, fond bas, couleur claire, récompense FR, récompense EN, période FR, période EN */
+const WRK=[
+ [130,"Faille des Pièces","Coin Rift","#4ade80","#14532d","#0b1a12","#86efac","pièces","coins","toutes les heures","every hour"],
+ [350,"Faille des Balls","Ball Rift","#38bdf8","#0c4a6e","#071322","#7dd3fc","Rêve Balls, Master Balls","Dream Balls, Master Balls","toutes les 2 h","every 2 h"],
+ [1006,"Faille des Cristaux","Crystal Rift","#c084fc","#4c1d95","#120a2e","#d8b4fe","cristaux de trait","trait crystals","toutes les 4 h","every 4 h"],
+ [1005,"Faille des Gemmes","Gem Rift","#fb923c","#7c2d12","#1c0d0a","#fdba74","gemmes","gems","toutes les 8 h","every 8 h"],
+ [1007,"Faille du Prestige","Prestige Rift","#fde68a","#78350f","#1a1505","#fde68a","points de prestige","prestige points","toutes les 12 h","every 12 h"],
+ [890,"Faille Infinie","Infinite Rift","#f472b6","#831843","#1a0812","#f9a8d4","points de relique et Éthernatos chromatique muté (top 3)","relic points and a mutated shiny Eternatus (top 3)","une fois par jour","once a day"]];
+const wrWin=(r,t)=>Math.floor(((t||Date.now())+WROFF)/WRP[r]);
+const wrEnd=(r,w)=>(w+1)*WRP[r]-WROFF;
+const wrPct=pl=>pl==1?1:pl==2?.8:pl==3?.7:pl<=10?.5:pl<=25?.3:.15;
+const wrPctT=pl=>Math.round(wrPct(pl)*100)+" %";
+function WRS(){if(!G.wr||typeof G.wr!="object")G.wr={};const s=G.wr;if(!s.u)s.u={};if(!s.cl)s.cl={};if(!(s.ex>=0))s.ex=0;return s}
+const wrApi=()=>String(window.PID_API||"https://api.pokeidledex.com").replace(/\/$/,"");
+const wrUid=()=>{try{return (window.LB&&LB.uid)||localStorage.getItem("pid_uid")||""}catch(e){return ""}};
+const wrTok=()=>{try{return localStorage.getItem("pid_tok")||""}catch(e){return ""}};
+let WRD=null,WRERR="",WRV=null,WRA=null,WRT="w",WRBUSY=0;
+async function wrPull(){try{const r=await fetch(wrApi()+"/api/rift?u="+encodeURIComponent(wrUid()),{cache:"no-store"});if(!r.ok){WRERR=r.status==404?"old":"net";return}const j=await r.json();if(j&&j.ok&&Array.isArray(j.f)){WRD={f:j.f,at:Date.now(),sk:(+j.now||Date.now())-Date.now()};WRERR=""}}catch(e){WRERR="net"}}
+/* ce que rapporte la 1re place de chaque faille (les autres places : un pourcentage) */
+function wrRw(r,p){p=p||1;const rd=x=>Math.max(0,Math.round(x));
+ if(r==0)return {m:Math.floor(Math.max(1e4,passiveRate()*3600)*p)};
+ if(r==1)return {db:Math.max(1,rd(20*p)),mb:rd(3*p)};
+ if(r==2)return {tc:[rd(200*p),rd(100*p),rd(50*p)]};
+ if(r==3)return {g:rd(300*p)};
+ if(r==4)return {pp:Math.max(1,rd(Math.max(50,(G.pt||0)*.02)*p))};
+ return {rp:rd(1000*p)}}
+function wrRwTxt(R){const L=[];if(R.m)L.push(fmt(R.m)+" "+LS("pièces","coins"));if(R.db)L.push(R.db+" "+LS("Rêve Balls","Dream Balls"));if(R.mb)L.push(R.mb+" Master Balls");
+ if(R.tc){if(R.tc[0])L.push(R.tc[0]+" "+LS("Éclat","Shard"));if(R.tc[1])L.push(R.tc[1]+" Prisme");if(R.tc[2])L.push(R.tc[2]+" Astral")}
+ if(R.g)L.push(R.g+" "+LS("gemmes","gems"));if(R.pp)L.push(fmt(R.pp)+" "+LS("points de prestige","prestige points"));if(R.rp)L.push(fmt(R.rp)+" "+LS("points de relique","relic points"));if(R.ex)L.push(LS("Éthernatos chromatique muté","Mutated shiny Eternatus"));return L.join(" · ")}
+function wrGive(r,pl){const R=wrRw(r,wrPct(pl));
+ if(R.m)G.m+=R.m;if(R.db)G.inv["dream-ball"]=(G.inv["dream-ball"]||0)+R.db;if(R.mb)G.inv["master-ball"]=(G.inv["master-ball"]||0)+R.mb;
+ if(R.tc)try{trxGive(R.tc[0],R.tc[1],R.tc[2],LS("Failles mondiales","World rifts"))}catch(e){}
+ if(R.g)G.gem=(G.gem||0)+R.g;if(R.pp){G.pp=(G.pp||0)+R.pp;G.pt=(G.pt||0)+R.pp}if(R.rp)try{rlGain(R.rp)}catch(e){}
+ if(r==5&&pl<=3){try{const L=[5,6,8,9,10,11].filter(i=>MU[i]),mi=L[Math.floor(Math.random()*L.length)]||5;catchIt({id:890,L:Math.max(5,Math.min(100,tgtL())),mi,sz:SZ[5]||SZ[2],boss:1,r:5},"poke-ball",false);const o=G.col[890];if(o){o.sh=1;rq(890);o.h=mhp(890);IDC=null}R.ex=1}catch(e){}}
+ return R}
+/* réclame les ouvertures fermées où j'ai attaqué */
+async function wrClaim(){const s=WRS(),now=Date.now()+(WRD?WRD.sk:0),ks=Object.keys(s.u).filter(k=>!s.cl[k]&&(()=>{const[r,w]=k.split(":").map(Number);return wrEnd(r,w)<now-5000})());
+ if(!ks.length||WRBUSY)return;WRBUSY=1;try{const r=await fetch(wrApi()+"/api/rift/res?u="+encodeURIComponent(wrUid())+"&k="+ks.slice(0,40).join(","),{cache:"no-store"});const j=await r.json();if(!j||!j.ok)return;
+  const got=[];for(const k of ks){const x=j.res&&j.res[k];if(!x||x.open)continue;s.cl[k]=1;const r0=+k.split(":")[0];if(x.pl>0){const R=wrGive(r0,x.pl);got.push({r:r0,pl:x.pl,n:x.n,R})}}
+  for(const k in s.cl)if(!s.u[k])delete s.cl[k];for(const k in s.u){const[r,w]=k.split(":").map(Number);if(s.cl[k]&&wrEnd(r,w)<Date.now()-9*864e5){delete s.u[k];delete s.cl[k]}}
+  save();if(got.length)wrResOpen(got)}catch(e){}finally{WRBUSY=0}}
+function wrResOpen(L){let o=document.getElementById("wrres");if(o)o.remove();o=document.createElement("div");o.id="wrres";
+ o.innerHTML=`<div class="wrrb"><small>${LS("FAILLES MONDIALES · FERMETURE","WORLD RIFTS · CLOSED")}</small><b class="wrh">${LS("Tes récompenses","Your rewards")}</b>${L.map(g=>{const K=WRK[g.r];return `<div class="wrrl" style="--c:${K[3]}">${fzPx(K[0],0,"wrrs")}<div><b>${LS(K[1],K[2])} · ${g.pl}${g.pl==1?LS("er","st"):LS("e","th")} / ${g.n} (${wrPctT(g.pl)})</b><span>${esc(wrRwTxt(g.R))}</span></div></div>`}).join("")}<button type="button" class="wrbtn" data-wr="rc">${LS("Super !","Great!")}</button></div>`;
+ document.body.appendChild(o);try{sfx("big")}catch(e){}}
+function wrLeft(ms){const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+" h "+String(m).padStart(2,"0"):m?m+" min":s+" s"}
+const wrF=r=>WRD&&WRD.f&&WRD.f[r];
+const wrUsed=r=>{const f=wrF(r),w=f?f.w:wrWin(r);return WRS().u[r+":"+w]|0};
+const wrCan=r=>{const u=wrUsed(r);return u<1||(WRS().ex>0&&u<1+WRMAXX)};
+function wrCard(K,r){const f=wrF(r),now=Date.now()+(WRD?WRD.sk:0),e=f?f.e:wrEnd(r,wrWin(r)),u=wrUsed(r),c=wrCan(r);
+ const st=u&&!c?LS("Tu as déjà attaqué · ","You already attacked · ")+wrLeft(e-now):LS("Ouverte · encore ","Open · ")+wrLeft(e-now);
+ return `<div class="wrc" style="--c:${K[3]};--a:${K[4]};--b:${K[5]};--l:${K[6]}" data-wr="op" data-r="${r}"><div class="wrring"><i></i>${fzPx(K[0],0,"wrmon")}</div>
+  <div class="wrci"><small>${LS("RANG ","RANK ")}${r+1} · ${LS(K[9],K[10]).toUpperCase()}</small><b>${LS(K[1],K[2])}</b><span>${LS("Récompense : ","Reward: ")}${LS(K[7],K[8])}</span><span class="wrst" data-wrcd="${e}" data-wru="${u&&!c?1:0}">${st}</span>
+  ${f&&f.me?`<span class="wrme">${LS("Ta place : ","Your place: ")}${f.me.pl} / ${f.n} · ${wrPctT(f.me.pl)}</span>`:f?`<span class="wrme">${f.n} ${LS("joueurs","players")} · ${fmt(f.t)}</span>`:""}
+  <button type="button" class="wrbtn${c?"":" off"}" data-wr="op" data-r="${r}">${c?(u?LS("Attaquer (réserve)","Attack (reserve)"):LS("Attaquer","Attack")):LS("Classement","Ranking")}</button></div></div>`}
+function vWrMap(){const s=WRS();
+ return `<div class="wrtop"><div><small>${LS("FAILLES MONDIALES · BOSS COMMUNS À TOUT LE SERVEUR","WORLD RIFTS · BOSSES SHARED BY THE WHOLE SERVER")}</small><b class="wrh">${LS("Les 6 Failles","The 6 Rifts")}</b></div>
+  <div class="wrtr"><span class="wrres">${LS("Attaques en réserve : ","Attacks in reserve: ")}<b>${s.ex}</b></span><button type="button" class="wrbtn wrbuy" data-wr="buy">+1 ${LS("attaque","attack")} · ${WRGEM} ${LS("gemmes","gems")}</button></div></div>
+ ${WRERR=="old"?`<div class="wrwarn">${LS("Le serveur n'a pas encore les Failles mondiales : il faut le mettre à jour.","The server does not have World rifts yet: it needs an update.")}</div>`:WRERR?`<div class="wrwarn">${LS("Connexion au serveur impossible pour l'instant, nouvel essai dans quelques secondes.","Can't reach the server right now, retrying in a few seconds.")}</div>`:""}
+ <div class="wrgrid">${WRK.map(wrCard).join("")}</div>
+ <div class="wrfoot"><img src="${ITM}master-ball.png" alt="" draggable="false"><span>${LS("Une attaque gratuite de 20 secondes par faille et par ouverture (jusqu'à 3 de plus avec la réserve). Personne ne peut tuer le boss : il garde ses PV, seul compte qui tape le plus fort. Le classement donne les récompenses à la fermeture : 1er 100 %, 2e 80 %, 3e 70 %, 4e à 10e 50 %, 11e à 25e 30 %, ensuite 15 %.","One free 20-second attack per rift and per opening (up to 3 more from your reserve). Nobody can kill the boss: it keeps its HP, only who hits hardest counts. The ranking gives rewards at closing: 1st 100%, 2nd 80%, 3rd 70%, 4th-10th 50%, 11th-25th 30%, then 15%.")}</span></div>`}
+function vWrBoss(r){const K=WRK[r],f=wrF(r),now=Date.now()+(WRD?WRD.sk:0),e=f?f.e:wrEnd(r,wrWin(r)),a=WRA&&WRA.r==r&&!WRA.done?WRA:null,c=wrCan(r),u=wrUsed(r),R1=wrRw(r,1);
+ const top=f?f.top:[],me=f&&f.me;
+ const row=(x,i)=>`<div class="wrlr${i==0?" g":i==1?" s":i==2?" b":""}${x.u?" me":""}"><span>${i+1}. ${esc(x.n)}${x.u?" ("+LS("toi","you")+")":""}</span><span>${fmt(x.d)} · ${wrPctT(i+1)}</span></div>`;
+ return `<div class="wrboss" style="--c:${K[3]};--a:${K[4]};--b:${K[5]};--l:${K[6]}"><div class="wrbl">
+  <div class="wrbh"><button type="button" class="wrback" data-wr="bk">← ${LS("Les 6 Failles","The 6 Rifts")}</button><div><small>${LS("RANG ","RANK ")}${r+1} · ${LS(K[1],K[2]).toUpperCase()} · ${LS("FERME DANS ","CLOSES IN ")}<span data-wrcd="${e}" data-wrx="1">${wrLeft(e-now)}</span></small><b class="wrh">${esc(dn(K[0]))}${r<2?" Dynamax":""}</b></div></div>
+  <div class="wrar${a?" on":""}" id="wrar">${fzPx(K[0],0,"wrbig")}<div id="wrfx"></div>
+   <div class="wrsv"><div class="wrsvt"><span>${LS("Dégâts du serveur","Server damage")}</span><span class="y">${f?fmt(f.t):"…"} ${LS("sur cette ouverture","this opening")} · ${f?f.n:0} ${LS("joueurs","players")}</span></div><div class="wrhp"><i></i></div><small>${LS("Le boss ne tombe jamais : sa barre montre seulement qu'il encaisse.","The boss never falls: its bar only shows it takes the hits.")}</small></div>
+   <div class="wrgo">${a?`<span class="wrtm" id="wrtm">${Math.max(0,Math.ceil((a.end-Date.now())/1000))} s</span><span class="wrdm" id="wrdm">${fmt(a.d)}</span><small class="wrtap">${LS("Touche le boss pour des coups critiques !","Tap the boss for critical hits!")}</small>`:c?`<span class="wrtm">${WRSEC} s</span><button type="button" class="wrbtn big" data-wr="go" data-r="${r}">${u?LS("Attaquer avec la réserve","Attack from reserve"):LS("Lancer mon attaque","Launch my attack")}</button>`:`<span class="wrtm wrdn">${LS("Déjà attaqué · prochaine ouverture dans ","Already attacked · next opening in ")}<span data-wrcd="${e}" data-wrx="1">${wrLeft(e-now)}</span></span>`}</div></div>
+  ${WRA&&WRA.r==r&&WRA.res?`<div class="wrlast">${WRA.res}</div>`:""}</div>
+  <div class="wrbr"><div class="wrlb"><b class="wrh2">${LS("Classement de l'ouverture","Opening ranking")}</b>${top.length?top.map(row).join(""):`<small>${LS("Personne n'a encore attaqué : sois le premier !","Nobody attacked yet: be the first!")}</small>`}
+   ${me&&me.pl>10?`<div class="wrlr me"><span>${me.pl}. ${LS("Toi","You")}</span><span>${fmt(me.d)} · ${wrPctT(me.pl)}</span></div>`:""}${f&&f.n>10?`<small>… ${f.n} ${LS("joueurs","players")}</small>`:""}</div>
+   <div class="wrrw"><b class="wrh2">${LS("Récompenses à la fermeture","Rewards at closing")}</b><div class="wrrg"><span class="y">${LS("1er","1st")}</span><span class="y">${esc(wrRwTxt(R1))}${r==5?" · "+LS("Éthernatos chromatique muté (top 3)","Mutated shiny Eternatus (top 3)"):""}</span>
+    <span>${LS("2e","2nd")}</span><span>${LS("80 % de la récompense du 1er","80% of the 1st's reward")}</span><span>${LS("3e","3rd")}</span><span>70 %</span><span>${LS("4e à 10e","4th to 10th")}</span><span>50 %</span><span>${LS("11e à 25e","11th to 25th")}</span><span>30 %</span><span>${LS("26e et plus","26th and beyond")}</span><span>15 %</span></div>
+   <small>${LS("Tes dégâts = le DPS de ton équipe pendant 20 secondes, plus tes coups critiques. Plusieurs attaques sur la même ouverture s'additionnent.","Your damage = your team's DPS for 20 seconds, plus your critical hits. Several attacks on the same opening add up.")}</small></div></div></div>`}
+function vWr(){return `<div class="wr">${WRV==null?vWrMap():vWrBoss(WRV)}</div>`}
+function wrStart(r){if(WRA&&!WRA.done)return;const s=WRS();if(!wrCan(r))return;if(WRERR=="old"){toast(LS("Le serveur n'a pas encore les Failles mondiales.","The server does not have World rifts yet."));return}
+ if(!wrUid()||!wrTok()){toast(LS("Connecte-toi à un compte en ligne pour attaquer les failles.","Sign in to an online account to attack rifts."));return}
+ const f=wrF(r),w=f?f.w:wrWin(r),now=Date.now();WRA={r,w,t0:now,end:now+WRSEC*1000,d:0,dps:fzDps(),cr:0,last:now,x:wrUsed(r)>=1};sfx("pvbuy");show()}
+function wrTick(){const a=WRA;if(!a||a.done)return;const now=Date.now(),t=Math.min(now,a.end),dt=(t-a.last)/1000;a.last=t;a.d+=a.dps*dt;
+ const dm=document.getElementById("wrdm"),tm=document.getElementById("wrtm");if(dm)dm.textContent=fmt(a.d);if(tm)tm.textContent=Math.max(0,Math.ceil((a.end-now)/1000))+" s";
+ if(Math.random()<.35)wrFx("-"+fmt(a.dps*.35),"#fde68a");
+ if(now>=a.end)wrFinish()}
+function wrCrit(){const a=WRA;if(!a||a.done||Date.now()<(a.cd||0))return;a.cd=Date.now()+220;if(a.cr>=25)return;a.cr++;const g=a.dps*WRSEC*.01;a.d+=g;wrFx(LS("Critique ! ","Crit! ")+fmt(g),"#f0abfc");
+ const b=document.querySelector("#wrar .wrbig");if(b){b.classList.remove("hit");void b.offsetWidth;b.classList.add("hit")}}
+function wrFx(t,c){const e=document.getElementById("wrfx");if(!e)return;const i=document.createElement("em");i.textContent=t;i.style.color=c;i.style.left=(25+Math.random()*50)+"%";i.style.top=(30+Math.random()*30)+"%";e.appendChild(i);setTimeout(()=>i.remove(),900)}
+async function wrFinish(){const a=WRA;if(!a||a.done)return;a.done=1;const d=Math.max(1,Math.floor(a.d));let ok=0,msg="";
+ try{const r=await fetch(wrApi()+"/api/rift/hit",{method:"POST",headers:{"Content-Type":"application/json","X-Token":wrTok()},body:JSON.stringify({uid:wrUid(),r:a.r,w:a.w,d})});const j=await r.json().catch(()=>({}));
+  if(r.ok&&j.ok){ok=1;const s=WRS(),k=a.r+":"+a.w;s.u[k]=(s.u[k]|0)+1;if(a.x&&s.ex>0)s.ex--;save();
+   msg=LS("Attaque envoyée : ","Attack sent: ")+fmt(d)+LS(" de dégâts · ta place : "," damage · your place: ")+j.pl+" / "+j.n+" ("+wrPctT(j.pl)+")";sfx("big")}
+  else msg=j.e=="closed"?LS("Cette ouverture vient de fermer : l'attaque ne compte pas.","This opening just closed: the attack doesn't count."):j.e=="max"?LS("Tu as déjà utilisé toutes tes attaques sur cette ouverture.","You already used all your attacks on this opening."):j.e=="auth"?LS("Compte en ligne non reconnu : reconnecte-toi.","Online account not recognised: sign in again."):LS("Le serveur n'a pas pris l'attaque, réessaie.","The server didn't take the attack, try again.")}
+ catch(e){msg=LS("Connexion perdue : l'attaque n'a pas été envoyée, réessaie.","Connection lost: the attack was not sent, try again.")}
+ a.res=msg;a.ok=ok;toast(msg);await wrPull();if(tab=="fz")show()}
+function wrBuy(){const s=WRS();if((G.gem||0)<WRGEM){toast(LS("Il te faut "+WRGEM+" gemmes.","You need "+WRGEM+" gems."));return}G.gem-=WRGEM;s.ex++;save();sfx("pvbuy");toast(LS("+1 attaque en réserve","+1 attack in reserve"));show()}
+{const v0=vFz;vFz=function(){if(!wrOn())return v0.apply(this,arguments);
+ const tabs=`<div class="wrtabs" role="tablist"><button type="button" role="tab" class="${WRT=="w"?"on":""}" data-wr="tw">${LS("Failles mondiales","World rifts")}<em>${LS("NOUVEAU","NEW")}</em></button><button type="button" role="tab" class="${WRT=="d"?"on":""}" data-wr="td">${LS("Failles dimensionnelles","Dimensional rifts")}</button></div>`;
+ if(WRT=="d")return tabs+v0.apply(this,arguments);if(!WRD||Date.now()-WRD.at>15000)wrPull().then(()=>{if(tab=="fz"&&WRT=="w"&&!(WRA&&!WRA.done))show()});return tabs+vWr()}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-wr]");if(!b){if(e.target.closest&&e.target.closest("#wrar.on"))wrCrit();return}e.stopPropagation();e.preventDefault();const a=b.dataset.wr;
+ if(a=="tw"){WRT="w";show()}else if(a=="td"){WRT="d";show()}
+ else if(a=="op"){WRV=+b.dataset.r;if(WRA&&WRA.done)WRA=null;show()}else if(a=="bk"){if(WRA&&!WRA.done)return;WRV=null;WRA=null;show()}
+ else if(a=="go")wrStart(+b.dataset.r);else if(a=="buy")wrBuy();else if(a=="rc"){const o=document.getElementById("wrres");if(o)o.remove()}},true);
+setInterval(()=>{try{if(!wrOn())return;if(WRA&&!WRA.done)wrTick();if(tab!="fz"||WRT!="w")return;const sk=WRD?WRD.sk:0;
+ document.querySelectorAll("[data-wrcd]").forEach(e=>{const l=+e.dataset.wrcd-(Date.now()+sk);if(l<=0){if(!(WRA&&!WRA.done))wrPull().then(show)}else{const t=wrLeft(l);e.textContent=e.dataset.wrx?t:(e.dataset.wru=="1"?LS("Tu as déjà attaqué · ","You already attacked · "):LS("Ouverte · encore ","Open · "))+t}})}catch(e){}},250);
+setInterval(()=>{try{if(!wrOn())return;if(tab=="fz"&&WRT=="w"&&!(WRA&&!WRA.done))wrPull().then(()=>{if(tab=="fz"&&WRT=="w"&&!(WRA&&!WRA.done))show()});wrClaim()}catch(e){}},20000);
+setTimeout(()=>{try{if(wrOn())wrClaim()}catch(e){}},8000);
+{const st=document.createElement("style");st.textContent=`
+.wrtabs{display:flex;gap:8px;margin:0 0 14px}.wrtabs button{min-height:44px;padding:0 18px;border-radius:14px;border:2px solid #4c1d95;background:#120a2e;color:#c4b5fd;font:900 15px Nunito,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.wrtabs button.on{background:linear-gradient(180deg,#7c3aed,#4c1d95);border-color:#c4b5fd;color:#fff}.wrtabs em{font-style:normal;font-size:11px;letter-spacing:.08em;padding:2px 7px;border-radius:999px;background:#f472b6;color:#1a0812}
+.wr{color:#ede9fe;font-family:Nunito,system-ui,sans-serif;border-radius:24px;padding:20px 22px;background:radial-gradient(circle at 50% 0%,#3b0764,#120a2e 55%,#05030f);display:flex;flex-direction:column;gap:16px}
+.wr small{font-weight:900;letter-spacing:.12em;color:#c4b5fd}.wrh{display:block;font:800 36px/1.05 'Baloo 2',Nunito,sans-serif;color:#fff}.wrh2{display:block;font:800 22px 'Baloo 2',Nunito,sans-serif;color:#fff}
+.wrtop{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.wrtr{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.wrres{padding:10px 14px;border-radius:14px;border:2px solid #7c3aed;background:#1e1147;font-weight:900}.wrres b{color:#fde68a}
+.wrbtn{align-self:flex-start;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:linear-gradient(180deg,var(--l,#c4b5fd),var(--c,#7c3aed));color:#0b0718;font:900 14px Nunito,sans-serif;cursor:pointer}
+.wrbtn.off{background:#1f2937;color:#9ca3af}.wrbuy{--l:#c4b5fd;--c:#7c3aed;color:#1e1147;min-height:48px}
+.wrbtn.big{min-height:56px;padding:0 28px;border-radius:16px;font-size:18px;background:linear-gradient(180deg,#f0abfc,#a21caf);color:#fff;box-shadow:0 0 24px #e879f9aa}.wrbtn.big.off{background:#1f2937;color:#9ca3af;box-shadow:none}
+.wrwarn{padding:10px 14px;border-radius:12px;border:2px solid #f59e0b;background:#2a1d04;color:#fde68a;font-weight:800}
+.wrgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}@media(max-width:1100px){.wrgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.wrgrid{grid-template-columns:1fr}}
+.wrc{border-radius:22px;border:3px solid var(--c);background:linear-gradient(160deg,var(--a),var(--b));padding:16px;display:flex;gap:14px;align-items:center;cursor:pointer;min-width:0}
+.wrc:nth-child(6){box-shadow:0 0 30px #f472b655}.wrc:hover{filter:brightness(1.08)}
+.wrring{position:relative;width:150px;height:150px;flex:none;display:grid;place-items:center}.wrring i{position:absolute;inset:0;border-radius:50%;border:4px dashed color-mix(in srgb,var(--c) 66%,transparent);animation:wrsp 9s linear infinite}
+@keyframes wrsp{to{transform:rotate(360deg)}}@keyframes wrfl{50%{transform:translateY(-6px)}}
+.wrmon{width:120px;height:120px;object-fit:contain;image-rendering:pixelated;animation:wrfl 2.8s ease-in-out infinite;filter:drop-shadow(0 4px 0 #0009);position:relative}
+.wrci{display:flex;flex-direction:column;gap:6px;min-width:0}.wrci small{color:var(--l)}.wrci b{font:800 24px 'Baloo 2',Nunito,sans-serif;color:#fff}.wrci span{font-weight:800}.wrst{color:var(--l)}.wrme{font-size:13px;color:#e9d5ff}
+.wrfoot{display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:16px;border:2px solid #4c1d95;background:#120a2e;font-weight:800}.wrfoot img{width:40px;height:40px;image-rendering:pixelated;flex:none}
+.wrboss{display:flex;gap:20px;min-height:620px}.wrbl{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}.wrbr{width:440px;flex:none;display:flex;flex-direction:column;gap:12px}
+@media(max-width:1000px){.wrboss{flex-direction:column}.wrbr{width:auto}}
+.wrbh{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.wrbh small{color:var(--l)}.wrback{min-height:44px;padding:0 14px;border-radius:12px;border:2px solid #7c3aed;background:#1e1147;color:#fff;font:900 14px Nunito,sans-serif;cursor:pointer}
+.wrar{flex:1;min-height:480px;border-radius:24px;border:3px solid var(--c);background:radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--c) 40%,transparent),#120a2e 70%);display:grid;place-items:center;position:relative;overflow:hidden}
+.wrar.on{cursor:crosshair}.wrbig{width:340px;height:340px;max-width:70%;object-fit:contain;image-rendering:pixelated;animation:wrfl2 3s ease-in-out infinite;filter:drop-shadow(0 0 30px var(--c)) drop-shadow(0 10px 0 #0009)}
+@keyframes wrfl2{50%{transform:translateY(-8px) scale(1.02)}}.wrar.on .wrbig{animation:wrsh .25s linear infinite}@keyframes wrsh{25%{transform:translate(-3px,1px)}75%{transform:translate(3px,-1px)}}
+.wrbig.hit{filter:drop-shadow(0 0 40px #f0abfc) brightness(1.6)}
+#wrfx{position:absolute;inset:0;pointer-events:none}#wrfx em{position:absolute;font:900 22px Nunito,sans-serif;font-style:normal;text-shadow:0 2px 0 #000;animation:wrup .9s ease-out forwards}@keyframes wrup{to{transform:translateY(-60px);opacity:0}}
+.wrsv{position:absolute;top:16px;left:16px;right:16px;display:flex;flex-direction:column;gap:6px}.wrsvt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:900}.y{color:#fde68a}
+.wrhp{height:16px;border-radius:999px;background:#1e1147;border:2px solid #7c3aed;overflow:hidden}.wrhp i{display:block;width:100%;height:100%;background:repeating-linear-gradient(90deg,#a855f7 0 18px,#7c3aed 18px 36px);animation:wrhpm 1.2s linear infinite}@keyframes wrhpm{to{background-position:36px 0}}
+.wrgo{position:absolute;bottom:16px;left:16px;right:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}.wrdn{font-size:18px!important;color:#e9d5ff!important}
+.wrtm,.wrdm{padding:10px 16px;border-radius:14px;background:#0009;font:900 28px Nunito,sans-serif;color:#fde68a}.wrdm{color:#fff}.wrtap{width:100%;text-align:center;color:#f0abfc!important}
+.wrlast{padding:12px 16px;border-radius:14px;border:2px solid var(--c);background:#120a2e;font-weight:900}
+.wrlb,.wrrw{border-radius:20px;border:2px solid #7c3aed;background:#120a2e;padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-weight:800}
+.wrrw{flex:1;border:3px solid #c084fc;background:linear-gradient(160deg,#3b0764,#120a2e);gap:8px}.wrrw small,.wrlb small{letter-spacing:0;color:#c4b5fd}
+.wrlr{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;background:#1f2937}.wrlr.g{background:#3b2a05;color:#fde68a}.wrlr.b{background:#2a1708}.wrlr.me{background:#1e1147;border:2px solid #c084fc}
+.wrrg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px}
+#wrres{position:fixed;inset:0;z-index:99999;background:#05030fcc;display:grid;place-items:center;padding:16px}
+.wrrb{width:min(560px,100%);border-radius:24px;border:3px solid #c084fc;background:radial-gradient(circle at 50% 0%,#3b0764,#120a2e 70%);padding:20px;display:flex;flex-direction:column;gap:12px;color:#ede9fe;font-family:Nunito,sans-serif}
+.wrrb small{font-weight:900;letter-spacing:.12em;color:#c4b5fd}.wrrl{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;border:2px solid var(--c);background:#120a2e}.wrrl div{display:flex;flex-direction:column;gap:4px;font-weight:800}
+.wrrs{width:64px;height:64px;object-fit:contain;image-rendering:pixelated;flex:none}.wrrb .wrbtn{align-self:center;min-width:160px}`;document.head.appendChild(st)}
 }catch(e){console.warn("v4.0.0",e)}})()</script><style id="gdx-css">
 /* ===== Guildes : refonte (maquette A) ===== */
 .gdx,.gdx-two{--gi:#f2f9ff;--gs:#b9d4e8;--gl:#4d86ad;--gin:#0f2438;--gdp:#081624;--gy:#ffd23f;--gg:#7ef0a8}
