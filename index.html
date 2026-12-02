@@ -4398,7 +4398,7 @@ body.pid-elite{background:#111219!important}.pid-elite #sky{display:none!importa
 @media(prefers-reduced-motion:reduce){#pidsp *{animation-duration:0s!important}}
 </style><i class="st"></i><div class="lg">PokeIdleDex</div><div class="bx"><div class="ha"></div><img src="img/items/poke-ball.png" alt=""><div class="w" id="pidspw">Rechargement</div><div class="br"><i></i></div><div class="v" id="pidspv"></div></div><div class="tp" id="pidspt">Ta progression est sauvegardée, rien ne sera perdu.</div></div>
 <script>(function(){var el=document.getElementById("pidsp"),en=0,t0=Date.now(),done=0;try{if(/[?&]_v=/.test(location.search)){var u0=new URL(location.href);u0.searchParams.delete("_v");history.replaceState(null,"",u0.pathname+u0.search+u0.hash)}}catch(e){}try{en=JSON.parse(localStorage.getItem("idle_set")||"{}").lang=="en"}catch(e){}
-function txt(){document.getElementById("pidspw").textContent=en?"Reloading":"Rechargement";document.getElementById("pidspt").textContent=en?"Your progress is saved, nothing will be lost.":"Ta progression est sauvegardée, rien ne sera perdu.";document.getElementById("pidspv").textContent="Version 4.6.0"}
+function txt(){document.getElementById("pidspw").textContent=en?"Reloading":"Rechargement";document.getElementById("pidspt").textContent=en?"Your progress is saved, nothing will be lost.":"Ta progression est sauvegardée, rien ne sera perdu.";document.getElementById("pidspv").textContent="Version "+(Date.now()>=Date.UTC(2026,11,2,23,1,0)?"4.7.0":"4.6.0")}
 window.addEventListener("DOMContentLoaded",txt);txt();
 window.pidSpShow=function(){done=0;t0=Date.now();el.style.display="";void el.offsetWidth;el.classList.remove("off")};
 window.pidSpHide=function(){if(done)return;done=1;var w=Math.max(0,700-(Date.now()-t0));setTimeout(function(){el.classList.add("off");setTimeout(function(){if(done)el.style.display="none"},500)},w)};
@@ -4421,7 +4421,7 @@ setTimeout(window.pidSpHide,10000)})()</script>
   document.body.appendChild(d);var bx=document.getElementById("pidbootx");if(bx)bx.onclick=function(){d.remove()};document.getElementById("pidbootr").onclick=function(){try{var u=new URL(location.href);u.searchParams.set("_v",String(Date.now()));location.replace(u.href)}catch(e){location.reload()}};report()}
  window.addEventListener("load",function(){setTimeout(show,15000)});setTimeout(show,30000);
 }catch(e){}})();</script>
-<script>(function(){var ok=!!(window.Promise&&window.fetch&&Object.assign&&window.CSS&&CSS.supports&&CSS.supports("display","grid")&&CSS.supports("--a","0"));if(!ok){window.PID_OLD=1;document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.id="pidb";d.innerHTML="<div><h2>Navigateur trop ancien</h2><p>PokeIdleDex a besoin d'un navigateur récent (Chrome, Edge, Firefox ou Safari à jour).</p></div>";document.body.appendChild(d)})}})()</script><script>window.PID_BUILD="pid-v460-20261128a"</script><script>window.PID_API="https://api.pokeidledex.com";/* adresse du serveur en ligne */
+<script>(function(){var ok=!!(window.Promise&&window.fetch&&Object.assign&&window.CSS&&CSS.supports&&CSS.supports("display","grid")&&CSS.supports("--a","0"));if(!ok){window.PID_OLD=1;document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.id="pidb";d.innerHTML="<div><h2>Navigateur trop ancien</h2><p>PokeIdleDex a besoin d'un navigateur récent (Chrome, Edge, Firefox ou Safari à jour).</p></div>";document.body.appendChild(d)})}})()</script><script>window.PID_BUILD="pid-v470-20261202a"</script><script>window.PID_API="https://api.pokeidledex.com";/* adresse du serveur en ligne */
 </script><script>/* Le jeu continue à pleine vitesse quand l'onglet est en arrière-plan : les minuteurs du navigateur y sont ralentis (jusqu'à 1 fois par minute),
  on les fait donc aussi battre par un Worker (non ralenti). Chaque minuteur garde un garde-fou pour ne jamais tourner deux fois d'affilée trop vite. */
 (function(){try{if(window.PID_BGT||typeof Worker!="function"||typeof Blob!="function"||!window.URL||!URL.createObjectURL)return;window.PID_BGT=1;
@@ -4435,7 +4435,7 @@ setTimeout(window.pidSpHide,10000)})()</script>
   var h=nsi(r.run,ms);R.set(h,r);return h};
  window.clearInterval=function(h){R.delete(h);return nci(h)};
  document.addEventListener("visibilitychange",sync);window.addEventListener("pagehide",function(){});sync()}catch(e){}})();
-</script><script src="shim.js?v=pid-v460-20261128a"></script><script>
+</script><script src="shim.js?v=pid-v470-20261202a"></script><script>
 /* ============ ICÔNES (SVG dessinées, aucun emoji) ============ */
 const IP={
 sword:'<path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/>',
@@ -7624,7 +7624,7 @@ PU.unshift(["pw","Emplacements","Pokémon conservés à chaque prestige (les Pok
 PUI.pw=["team","#3b82f6"];
 /* ============ v48 : PASS DE COMBAT, GEMMES, BOUTIQUE ============ */
 IP.gem='<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 6 3-6M12 21 9 9m3 12 3-12"/>';
-const BPXP=1000,BPMAX=100,BPPRICE=600,BPLVP=80,BPSEASON=2;
+const BPXP=1000,BPMAX=100,BPPRICE=600,BPLVP=80;let BPSEASON=2;
 const BPS=()=>{const b=G.bp=G.bp||{},had=b.xp!=null;if(!had){b.xp=0;b.pm=0;b.f={};b.p={};b.d=null;b.w=null}if(b.s!==BPSEASON)bpMigrate(b,had);if(G.gem==null)G.gem=0;return b};
 /* nouvelle saison : les récompenses de la saison 1 non récupérées sont versées, puis le pass repart de zéro */
 function bpMigrate(b,had){const xp=b.xp||0,pm=b.pm,f=b.f||{},p=b.p||{};b.s=BPSEASON;b.xp=0;b.pm=0;b.f={};b.p={};if(!had||!xp)return;
@@ -12686,7 +12686,7 @@ BOOST.push({n:"Équilibre",p:1e10,r:[0,0,10,38,40,11.91,.09],min:4,cnt:8,a:"#7c3
  const pull=async()=>{try{const r=await fetch("https://discord.com/api/v10/invites/"+CODE+"?with_counts=true",{cache:"no-store"});if(!r.ok)return;const j=await r.json(),n=+j.approximate_member_count;if(n>0){N=n;try{localStorage.setItem(KEY,String(n))}catch(e){}draw()}}catch(e){}};
  if(document.readyState!="loading")mount();else document.addEventListener("DOMContentLoaded",mount);
  pull();setInterval(pull,60000);setInterval(mount,5000)})();
-(function(){const mk=()=>{if(document.getElementById("vtag"))return;const d=document.createElement("div");d.id="vtag";d.textContent="v4.6.0";d.title=LS("Version du jeu","Game version");document.body.appendChild(d)};if(document.body)mk();else document.addEventListener("DOMContentLoaded",mk);setInterval(mk,3000)})();
+(function(){const mk=()=>{if(document.getElementById("vtag"))return;const d=document.createElement("div");d.id="vtag";d.textContent="v"+(Date.now()>=Date.UTC(2026,11,2,23,1,0)?"4.7.0":"4.6.0");d.title=LS("Version du jeu","Game version");document.body.appendChild(d)};if(document.body)mk();else document.addEventListener("DOMContentLoaded",mk);setInterval(mk,3000)})();
 /* ===== Chat « Amis » : messages privés entre amis (seuls les deux participants les voient) ===== */
 const DMX={w:null,cv:{},msgs:[],r:0,un:0,sig:"",busy:0,ld:0,lt:0};
 const dmOn=()=>{try{return tnOn()}catch(e){return false}};
@@ -15951,6 +15951,7 @@ function vDxRew(){dxfSync();const en=SG.lang=="en",B=dexRewB();
 {const st=document.createElement("style");st.id="pid-dxr-css";st.textContent=`.dxrh{margin:18px 0 8px;font-size:15px}.dxrg{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}.dxrtot{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.dxr{display:flex;gap:12px;align-items:center;border-radius:16px;border:2px solid #2a3352;background:#10162a;padding:10px}.dxr.on{border-color:var(--c);box-shadow:0 0 16px color-mix(in srgb,var(--c) 35%,transparent)}.dxrs{width:84px;height:84px;display:grid;place-items:end center;flex:none;overflow:visible}.dxrs img{max-width:80px;max-height:80px;image-rendering:pixelated}.dxrb{min-width:0;flex:1;display:flex;flex-direction:column;gap:5px}.dxrb b{font-size:15px;color:#fff}.dxrb small{color:#9aa6cf;font-size:11.5px}.dxrt{display:flex;justify-content:space-between;font-size:11px;color:#cbd5f5}.dxrc{display:flex;flex-wrap:wrap;gap:3px}.dxrc i{font-style:normal;font-size:9px;padding:1px 5px;border-radius:99px;background:#0b1236;border:1px solid #ffffff22;color:#7480a8}.dxrc i.on{background:var(--c);color:#101428;border-color:var(--c);font-weight:800}`;document.head.appendChild(st)}
 /*UPD_BEGIN*/
 const UPD=[
+ {d:"2026-12-03",r:Date.UTC(2026,11,2,23,1,0),t:["Version 4.7.0 : La Nuit des Vœux","Version 4.7.0: The Night of Wishes"],e:[["new","Mew Abysse","Un nouvel exclusif Psy et Eau (1050 / 5000). Il remonte des abysses seulement la nuit (20 h à 6 h), à partir de l’étage 12000, et fuit au bout de 20 secondes : garde une Master Ball. Dans l’équipe : +30 % de chromatiques et de mutations la nuit.","Abyss Mew","A new Psychic and Water exclusive (1050 / 5000). It only rises from the abyss at night (8 pm to 6 am), from floor 12000, and flees after 20 seconds: keep a Master Ball. In the team: +30% shinies and mutations at night."],["new","Escouade Flocons Royaux","Flagadoss et Roigada avec leurs bonnets (850 / 5000). Quêtes de décembre dans les Quêtes Pokémon : 50 000 K.O., 10 jours de connexion et 3 prestiges.","Royal Snowflakes squad","Slowbro and Slowking with their hats (850 / 5000). December quests in Pokémon quests: 50,000 K.O., 10 login days and 3 prestiges."],["new","Pass de combat · Saison 3 : Pass Étoile de Noël","Trois étages : Normal (Fouinar Sucre d’Orge, Cadoizo Grelot), Premium (Cerfrovel Renne, Lokhlass Traîneau) et Hyper (Regigigas Pôle Nord, Arceus Sapin). Premium et Hyper s’obtiennent seulement au casino. Les récompenses non récupérées du Pass Black sont versées automatiquement.","Battle Pass · Season 3: Christmas Star Pass","Three tiers: Normal (Candy Cane Furret, Jingle Delibird), Premium (Reindeer Stantler, Sleigh Lapras) and Hyper (North Pole Regigigas, Christmas Tree Arceus). Premium and Hyper are only in the casino. Unclaimed Black Pass rewards are paid out automatically."],["new","Casino : ticket Aurore Polaire","Un nouveau ticket au-dessus du Diamant (1 000 G). C’est le seul endroit où tomber sur le Ticket Hyper (0,02 %) ; le Ticket Premium y tombe à 0,1 %.","Casino: Polar Aurora ticket","A new ticket above Diamond (1,000 G). It is the only place to find the Hyper Ticket (0.02%); the Premium Ticket drops at 0.1%."],["new","Calendrier de l’Avent","Une case par jour du 3 au 31 décembre, de plus en plus grosse, dans la fenêtre « Noël ». Le 25 : Artikodin Flocon Rouge. Le 31 : la plus grosse.","Advent calendar","One box a day from December 3 to 31, bigger every day, in the « Christmas » window. On the 25th: Red Snowflake Articuno. On the 31st: the biggest one."],["new","Tempête de neige le week-end","Les samedis et dimanches de décembre : plus de Pokémon Glace, et les boss lâchent des paquets cadeaux (récompenses au hasard).","Weekend snowstorm","On December Saturdays and Sundays: more Ice Pokémon, and bosses drop gift boxes (random rewards)."],["new","Boost Chocolat chaud","Samedi 5 et dimanche 6 décembre : XP du pass de combat ×2.","Hot Chocolate boost","Saturday 5 and Sunday 6 December: Battle Pass XP ×2."],["new","Pokémon à bonnet","Pendant décembre, certains Pokémon sauvages portent un bonnet de Noël. Chaque espèce trouvée rejoint l’index des bonnets et donne +0,2 % de dégâts (jusqu’à +60 %).","Hatted Pokémon","During December, some wild Pokémon wear a Christmas hat. Each species found joins the hat index and gives +0.2% damage (up to +60%)."]]},
  {d:"2026-11-28",t:["Annonce de la 4.7.0","4.7.0 announcement"],e:[["new","La Nuit des Vœux arrive","La prochaine mise à jour arrive mardi 1er décembre à 20 h 40 : Mew Abysse et l’Escouade Flocons Royaux. Clique sur « Prochaine mise à jour » à gauche pour voir les affiches.","The Night of Wishes is coming","The next update arrives Tuesday, December 1 at 8:40 pm: Abyss Mew and the Royal Snowflakes squad. Click « Next update » on the left to see the posters."]]},
  {d:"2026-11-25",t:["Version 4.6.0 : la grande refonte des guildes","Version 4.6.0: the big guild rework"],e:[["fix","Étoiles d’Or et prestige","Les Étoiles d’Or ne repartent plus de zéro au prestige. Et un Pokémon qui garde ses 5 étoiles après un prestige compte chaque nouvelle copie tout de suite pour ses Étoiles d’Or, sans devoir refaire toutes ses captures.","Gold Stars and prestige","Gold Stars no longer reset on prestige. A Pokémon that keeps its 5 stars after a prestige now counts every new copy towards its Gold Stars right away."],["imp","Discord : objectif 200 membres","Merci pour les 160 membres ! La barre des membres du Discord vise maintenant 200 membres.","Discord: 200-member goal","Thanks for 160 members! The Discord member bar now aims for 200 members."],["fix","Copies de Scarhino et Lunala","Au rechargement, les copies de Scarhino Émeraude et de Lunala Aurore Boréale étaient ramenées à 1500. Elles sont maintenant gardées (jusqu’à 3000).","Heracross and Lunala copies","On reload, Emerald Heracross and Aurora Lunala copies were cut back to 1500. They are now kept (up to 3000)."],["imp","Méga-Perle de Scarhino","La Méga-Perle de Scarhino normale ne se vend plus et ne s’équipe plus sur Scarhino Émeraude : seule la Méga-Perle Émeraude (Prestige) le fait méga-évoluer.","Heracross Mega Pearl","The regular Heracross Mega Pearl is no longer sold and can’t be held by Emerald Heracross: only the Emerald Mega Pearl (Prestige) mega-evolves it."],["imp","Étoiles de Mimiqui Arlequin","Comme les autres exclusifs, Mimiqui Arlequin demande maintenant 1500 copies pour ses 5 étoiles (50, 150, 350, 750, 1500). Les étoiles déjà gagnées sont gardées.","Harlequin Mimikyu stars","Like other exclusives, Harlequin Mimikyu now needs 1500 copies for its 5 stars (50, 150, 350, 750, 1500). Stars already earned are kept."],["imp","Classement des guildes","Les guildes sont rangées par points de la saison (Trésor, Laboratoire et Boss), et plus par niveau.","Guild ranking","Guilds are ranked by season points (Treasury, Lab and Boss), no longer by level."],["fix","Classements Pièces et Meilleur Pokémon","Ils affichent « Chargement… » au lieu de te montrer seul, et réessaient tout seuls si la liste n’arrive pas.","Coins and Best Pokémon rankings","They show « Loading… » instead of showing you alone, and retry on their own if the list doesn’t arrive."],["fix","Étages bloqués","Si un combat reste figé (PV de l’ennemi qui ne bougent plus), il est relancé tout seul au bout d’une minute.","Stuck floors","If a fight freezes (enemy HP not moving), it restarts on its own after a minute."],
   ["new","La semaine de guilde","Du lundi au jeudi : dons, laboratoire et mini-boss. Du vendredi au dimanche : le boss mondial. Les jours suivent l'heure UTC (le vendredi commence à 1 h à Paris en hiver).","The guild week","Monday to Thursday: donations, lab and mini-boss. Friday to Sunday: the world boss. Days follow UTC time."],
@@ -16799,7 +16800,7 @@ pidRailTips();setInterval(pidRailTips,3000);
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-plang]");if(!b)return;e.preventDefault();e.stopPropagation();const l=b.dataset.plang;if(SG.lang===l)return;SG.lang=l;try{svs()}catch(x){try{localStorage.setItem("idle_set",JSON.stringify(SG))}catch(y){}}location.reload()},true);
 
 /* ===== Prochaine mise à jour : rectangle sous TikTok + fenêtre avec compte à rebours (disparaît tout seul à l'échéance) ===== */
-const PNU_END=Date.UTC(2026,11,1,19,40,0); /* prochaine mise à jour : mardi 24 novembre à 00 h 01 (heure de Paris), reportée du dimanche 22 */
+const PNU_END=Date.UTC(2026,11,2,23,1,0); /* prochaine mise à jour : mardi 24 novembre à 00 h 01 (heure de Paris), reportée du dimanche 22 */
 const PNU_SOON=false; /* true = pas de compte à rebours, « Bientôt » (date pas encore fixée) */
 {const st=document.createElement("style");st.id="pnu-styles";st.textContent=`
 #elite-pnu{position:fixed;left:10px;top:636px;width:72px;min-height:112px;z-index:44;display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 4px 8px;border:2px solid #f0abfc;border-radius:15px;color:#fff;text-align:center;cursor:pointer;overflow:hidden;font:900 11px Nunito,sans-serif;background:linear-gradient(160deg,#6d28d9,#a21caf 55%,#db2777);box-shadow:0 0 14px #c026d3aa,inset 0 0 12px #ffffff22;animation:pnuGlow 2.4s ease-in-out infinite}
@@ -16943,13 +16944,14 @@ function pnuKey(e){if(e.key=="Escape")pnuClose();const o=$("pnu");if(o&&o._go){i
 function pnuOpen(){if(pnuLeft()<=0||$("pnu"))return;const o=document.createElement("div");o.id="pnu";o.className="pt";o.dataset.i="0";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
  const L=[LS("Jours","Days"),LS("Heures","Hours"),LS("Minutes","Minutes"),LS("Secondes","Seconds")];
  const S=[{img:"img/pnu-mew.webp",n:LS("Mew Abysse","Abyss Mew"),f:LS("Nouvel exclusif Psy · Eau : il ne remonte des abysses que la nuit…","New Psychic · Water exclusive: it only rises from the abyss at night…")},
-  {img:"img/pnu-flocons.webp?v=2",n:LS("Escouade Flocons Royaux","Royal Snowflakes squad"),f:LS("Flagadoss et Roigada, bonnets de fête sur la tête","Slowbro and Slowking, party hats on")}];
+  {img:"img/pnu-flocons.webp?v=2",n:LS("Escouade Flocons Royaux","Royal Snowflakes squad"),f:LS("Flagadoss et Roigada, bonnets de fête sur la tête","Slowbro and Slowking, party hats on")},
+  {img:"img/pnu-pass.webp",n:LS("Pass Étoile de Noël","Christmas Star Pass"),f:LS("Saison 3 : Normal, Premium et Hyper, 6 Pokémon de Noël","Season 3: Normal, Premium and Hyper, 6 Christmas Pokémon")}];
  const arr=d=>`<svg viewBox="0 0 24 24"><path d="${d?"M9 5l7 7-7 7":"M15 5l-7 7 7 7"}"/></svg>`;
  o.innerHTML=`<div class="box"><button class="x" type="button" aria-label="${LS("Fermer","Close")}">X</button>
  <span class="star" style="left:6%;top:12%"></span><span class="star" style="right:8%;top:9%;animation-delay:.7s"></span><span class="star" style="left:10%;top:44%;animation-delay:1.3s"></span><span class="star" style="right:9%;top:40%;animation-delay:.3s"></span>
  <span class="pill">${LS("PROCHAINE MISE À JOUR","NEXT UPDATE")}</span><h2>${LS("La Nuit des Vœux arrive…","The Night of Wishes is coming…")}</h2>
- <div class="sub">${LS("Version 4.7.0 : un nouvel exclusif venu des abysses et une nouvelle escouade de fête. Tourne la flèche pour tout voir !","Version 4.7.0: a new exclusive from the abyss and a new festive squad. Use the arrow to see everything!")}</div>
- ${PNU_SOON?`<div class="dt">${LS("Date annoncée très bientôt","Date announced very soon")}</div>`:`<div class="cd">${L.map(x=>`<div><b>00</b><span>${x}</span></div>`).join("")}</div>`}${PNU_SOON?"":`<div class="dt">${LS("Mardi 1er décembre · 20 h 40","Tuesday, December 1 · 8:40 pm")}</div>`}
+ <div class="sub">${LS("Version 4.7.0 : Mew Abysse, l'Escouade Flocons Royaux, le Pass Étoile de Noël, le calendrier de l'Avent et la Tempête de neige. Tourne la flèche pour tout voir !","Version 4.7.0: Abyss Mew, the Royal Snowflakes squad, the Christmas Star Pass, the Advent calendar and the Snowstorm. Use the arrow to see everything!")}</div>
+ ${PNU_SOON?`<div class="dt">${LS("Date annoncée très bientôt","Date announced very soon")}</div>`:`<div class="cd">${L.map(x=>`<div><b>00</b><span>${x}</span></div>`).join("")}</div>`}${PNU_SOON?"":`<div class="dt">${LS("Cette nuit · jeudi 3 décembre · 00 h 01","Tonight · Thursday, December 3 · 00:01")}</div>`}
  <div class="pnu-stage"><div class="art">${S.map((x,i)=>`<img src="${x.img}" alt="${x.n}" class="${i?"":"on"}">`).join("")}<div class="cap"><b class="ptn">${S[0].n}</b><br><span class="ptf">${S[0].f}</span></div></div>
  <button class="pnu-ar l" type="button" hidden aria-label="${LS("Précédent","Previous")}">${arr(0)}</button><button class="pnu-ar r" type="button" aria-label="${LS("Suivant","Next")}">${arr(1)}</button>
  <div class="pnu-dots">${S.map((x,i)=>`<button type="button" class="${i?"":"on"}" aria-label="${i+1}"></button>`).join("")}</div></div></div>`;
@@ -20401,7 +20403,7 @@ const mnbName=t=>{try{if(t=="adv")return LS("Étages","Floors");const h=HUBM[t];
 const mnbIcon=t=>{try{const h=HUBM[t];const i=t=="adv"?6:h&&h[3];return i?`<img src="img/pokemon/${i}.png" alt="" loading="lazy">`:ico("spark")}catch(e){return""}};
 function mnbRender(){const el=document.getElementById("mnb");if(!el)return;const F=mnbFam(),cur=tab;if(!MNBX){const f=F.find(x=>x.t.includes(cur));MNBX=f?f.k:F[0]&&F[0].k}
  let rc=0;try{rc=typeof rcList=="function"?rcList().reduce((a,x)=>a+x.n,0):0}catch(e){}
- const h=`<div class="mnbh"><b>PokeIdleDex</b><small>v4.6.0</small></div><div class="mnbl">${F.map(f=>{const op=MNBX===f.k,act=f.t.includes(cur);
+ const h=`<div class="mnbh"><b>PokeIdleDex</b><small>v${(Date.now()>=Date.UTC(2026,11,2,23,1,0)?"4.7.0":"4.6.0")}</small></div><div class="mnbl">${F.map(f=>{const op=MNBX===f.k,act=f.t.includes(cur);
   return `<div class="mnbf${op?" op":""}${act?" act":""}" style="--c1:${f.c1};--c2:${f.c2}"><button type="button" class="mnbfh" data-mnbf="${f.k}"><span class="mnbi">${ico(f.ic)}</span><b>${f.n}</b>${f.t.length>1?`<i>${op?"▾":"▸"}</i>`:""}</button>
   ${op&&f.t.length>1?`<div class="mnbs">${f.t.map(t=>{let lk=0;try{lk=lockOf(t)}catch(e){}return `<button type="button" class="${t==cur?"on":""}${lk?" lk":""}" data-mnbt="${t}">${mnbIcon(t)}<span>${mnbName(t)}</span>${lk?`<em>${ico("lock")}</em>`:""}</button>`}).join("")}</div>`:""}</div>`}).join("")}</div>
   <div class="mnbft"><button type="button" class="mnbrc" data-mnbrc="1"><img src="img/items/master-ball.png" alt=""><span>${LS("À réclamer","To claim")}</span>${rc?`<em>${rc}</em>`:""}</button><div class="mnbx"></div><button type="button" class="mnboff" data-mnboff="1">${LS("Ancien menu","Old menu")}</button></div>`;
@@ -20532,6 +20534,305 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 #pnu.pt[data-i="0"] .cd b{border-color:#93c5fd!important;background:linear-gradient(180deg,#1d4ed8,#0b1036)!important;box-shadow:0 5px 0 #020617,0 0 20px #3b82f6aa!important}#pnu.pt[data-i="0"] .cd span{color:#bfdbfe!important}
 #pnu.pt[data-i="0"] .pnu-ar{background:linear-gradient(180deg,#60a5fa,#1d4ed8)!important;box-shadow:0 0 0 3px #1e3a8a,0 0 24px #3b82f6!important}
 #elite-pnu{border-color:#93c5fd!important;background:linear-gradient(160deg,#0b1036,#1d4ed8 55%,#38bdf8)!important;box-shadow:0 0 14px #3b82f6aa,inset 0 0 12px #ffffff22!important}#elite-pnu em{color:#0b1036!important;box-shadow:0 2px 0 #93c5fd!important}`;document.head.appendChild(st)}
+
+
+/* ============ 4.7.0 · La Nuit des Vœux (sortie : jeudi 3 décembre 2026, 00 h 01, heure de Paris) ============
+   · Pass de combat saison 3 « Étoile de Noël » : 3 étages (Normal, Premium, Hyper), 6 Pokémon de Noël. Premium et Hyper seulement au casino.
+   · Casino : ticket Aurore Polaire (Ticket Hyper 0,02 %, Ticket Premium 0,1 %).
+   · Calendrier de l'Avent (3 au 31 décembre), Tempête de neige le week-end (paquets cadeaux), boost Chocolat chaud (XP du pass ×2, 5 et 6 décembre).
+   · Pokémon à bonnet + index des bonnets (dégâts en plus), Mew Abysse (rencontre de nuit, étage 12000+), Escouade Flocons Royaux (quêtes de décembre).
+   Avant la sortie, seul le compte du propriétaire voit tout. */
+const S3_T=Date.UTC(2026,11,2,23,1,0);
+const s3On=()=>{try{return Date.now()>=S3_T||x4Me()}catch(e){return Date.now()>=S3_T}};
+window.s3On=s3On;
+{const w=S3_T-Date.now();if(w>0&&w<36e5*20){let me=false;try{me=x4Me()}catch(e){}if(!me)setTimeout(()=>{try{save()}catch(e){}try{if(typeof pidCanReload!="function"||pidCanReload())location.reload()}catch(e){location.reload()}},w+2000+Math.random()*25000)}}
+/* heure de Paris (décembre : UTC+1) */
+const s3P=()=>new Date(Date.now()+36e5);
+const s3Day=()=>{const d=s3P();return d.getUTCMonth()==11&&d.getUTCFullYear()==2026?d.getUTCDate():d.getUTCFullYear()>2026||d.getUTCMonth()>11?99:0};
+const s3Key=()=>{const d=s3P();return d.getUTCFullYear()+"-"+(d.getUTCMonth()+1)+"-"+d.getUTCDate()};
+const xmOn=()=>{if(!s3On())return false;const d=s3Day();return (d>=3&&d<=31)||(x4Me()&&Date.now()<S3_T)};
+const s3Night=()=>{const h=s3P().getUTCHours();return h>=20||h<6};
+
+/* ---------- les nouveaux exclusifs ---------- */
+const MEW_ID=90034,FLR_ID=90035,ART_ID=90042;
+const S3X=[
+ {id:MEW_ID,key:"mab",base:151,n:"Mew Abysse",t:["psychic","water"],s:[100,100,100,100,100,100],ab:["Synchro"],ha:"Synchro",img:"mew-abysse",col:"#60a5fa",score:1050,src:["Rencontre de minuit","Midnight encounter"],
+  where:["la nuit (20 h à 6 h), à partir de l'étage 12000 : une Master Ball et 20 secondes pour le capturer","at night (8 pm to 6 am), from floor 12000: a Master Ball and 20 seconds to catch it"],
+  fr:"Un Mew qui a grandi au fond des abysses, couleur encre de nuit. Il ne remonte que la nuit, à partir de l'étage 12000, et fuit au bout de 20 secondes. Dans l'équipe : +30 % de chance de chromatique et de mutation la nuit.",
+  en:"A Mew raised in the deep abyss, the colour of night ink. It only rises at night, from floor 12000, and flees after 20 seconds. In the team: +30% shiny and mutation chance at night.",mv:["Psyko","Hydrocanon","Aurore","Plénitude"]},
+ {id:FLR_ID,key:"flr",base:80,n:"Escouade Flocons Royaux",t:["water","ice"],s:[95,85,115,110,110,40],ab:["Benêt","Tempo Perso"],ha:"Régé-Force",img:"flocons-royaux",col:"#7dd3fc",score:850,src:["Quêtes de décembre","December quests"],
+  where:["avec les quêtes de décembre de Flagadoss et Roigada (Quêtes Pokémon)","with the December quests of Slowbro and Slowking (Pokémon quests)"],
+  fr:"Flagadoss et Roigada, bonnets de fête vissés sur la tête. Le roi et son fidèle compagnon ouvrent la saison de décembre.",
+  en:"Slowbro and Slowking, party hats on. The king and his loyal friend open the December season.",mv:["Surf","Laser Glace","Psyko","Paresse"]},
+ {id:ART_ID,key:"art",base:144,n:"Artikodin Flocon Rouge",t:["ice","flying"],s:[90,85,100,95,125,85],ab:["Pression"],ha:"Corps Gel",img:"artikodin-flocon-rouge",col:"#f87171",score:900,src:["Calendrier de l'Avent","Advent calendar"],
+  where:["dans le Calendrier de l'Avent, case du 25 décembre","in the Advent calendar, December 25 box"],
+  fr:"Un Artikodin rouge comme un manteau de Père Noël, bonnet compris. Il se cache dans la case du 25 décembre du Calendrier de l'Avent.",
+  en:"An Articuno red as Santa's coat, hat included. It hides in the December 25 box of the Advent calendar.",mv:["Blizzard","Vent Glace","Lame d'Air","Aurore"]},
+ {id:90036,key:"px1",base:162,n:"Fouinar Sucre d'Orge",t:["normal","fairy"],s:[85,76,64,45,55,90],ab:["Fuite"],ha:"Fouille",img:"fouinar-sucre-orge",col:"#86efac",mult:.9,tier:"f",lv:50,
+  fr:"Rayé de rouge et de blanc comme un sucre d'orge. Récompense gratuite du Pass Étoile de Noël (niveau 50).",en:"Striped red and white like a candy cane. Free reward of the Christmas Star Pass (level 50).",mv:["Plaquage","Éclat Magique","Vive-Attaque","Danse-Lames"]},
+ {id:90037,key:"px2",base:225,n:"Cadoizo Grelot",t:["ice","flying"],s:[45,55,45,65,45,75],ab:["Esprit Vital"],ha:"Agitation",img:"cadoizo-grelot",col:"#86efac",mult:1.2,tier:"f",lv:100,
+  fr:"Il distribue ses cadeaux au son de ses grelots. Récompense gratuite du Pass Étoile de Noël (niveau 100).",en:"It hands out presents to the jingle of its bells. Free reward of the Christmas Star Pass (level 100).",mv:["Cadeau","Vent Glace","Lame d'Air","Éclats Glace"]},
+ {id:90038,key:"px3",base:234,n:"Cerfrovel Renne",t:["normal","ice"],s:[73,95,62,85,65,85],ab:["Intimidation"],ha:"Herbivore",img:"cerfrovel-renne",col:"#fca5a5",mult:1.6,tier:"p",lv:50,
+  fr:"Un renne au nez rouge qui guide le traîneau. Récompense Premium du Pass Étoile de Noël (niveau 50).",en:"A red-nosed reindeer who guides the sleigh. Premium reward of the Christmas Star Pass (level 50).",mv:["Bélier","Laser Glace","Hypnose","Psyko"]},
+ {id:90039,key:"px4",base:131,n:"Lokhlass Traîneau",t:["water","ice"],s:[130,85,80,85,95,60],ab:["Absorb Eau"],ha:"Hydratation",img:"lokhlass-traineau",col:"#fca5a5",mult:2.1,tier:"p",lv:100,
+  fr:"Sa carapace rouge sert de traîneau sur la mer gelée. Récompense Premium du Pass Étoile de Noël (niveau 100).",en:"Its red shell is a sleigh on the frozen sea. Premium reward of the Christmas Star Pass (level 100).",mv:["Surf","Blizzard","Chant Glacé","Aqua-Queue"]},
+ {id:90040,key:"px5",base:486,n:"Regigigas Pôle Nord",t:["normal","ice"],s:[110,160,110,80,110,100],ab:["Début Calme"],ha:"Début Calme",img:"regigigas-pole-nord",col:"#fde68a",mult:2.6,tier:"h",lv:50,
+  fr:"Le géant qui tire les continents… et maintenant le traîneau de Noël. Récompense Hyper du Pass Étoile de Noël (niveau 50).",en:"The giant who towed the continents… and now the Christmas sleigh. Hyper reward of the Christmas Star Pass (level 50).",mv:["Écrasement","Poing Glace","Giga Impact","Séisme"]},
+ {id:90041,key:"px6",base:493,n:"Arceus Sapin",t:["normal","grass"],s:[120,120,120,120,120,120],ab:["Multi-Type"],ha:"Multi-Type",img:"arceus-sapin",col:"#fde68a",mult:3.2,tier:"h",lv:100,
+  fr:"Son anneau d'or est devenu une guirlande de sapin, son bonnet en prime. Récompense ultime du Pass Étoile de Noël (Hyper, niveau 100).",en:"Its golden ring became a fir garland, with a hat on top. Ultimate reward of the Christmas Star Pass (Hyper, level 100).",mv:["Jugement","Tempête Florale","Giga Impact","Danse Draco"]}];
+const S3I={};S3X.forEach(x=>S3I[x.id]=x);
+const s3K=x=>x.mult||(dupM(x.score)/8.46);
+const TIERN={f:["Normal","Normal"],p:["Premium","Premium"],h:["Hyper","Hyper"]};
+S3X.forEach(x=>{const k=s3K(x),m=k*8.46;
+ PWTV[x.key]=PWTV.t7*k;PWTV0[x.key]=PWTV0.t7*Math.pow(k,.6);PWREF[x.key]=x.mult?680:700;
+ PWNM[x.key]=x.tier?["Pass Étoile de Noël · "+x.n,"Christmas Star Pass · "+x.n]:[x.src[0]+" · "+x.n,x.src[1]+" · "+x.n];
+ const S={id:x.id,base:x.base,n:x.n,t:x.t,s:x.s,ab:x.ab,ha:x.ha,hue:0,hue2:0,sat:1,au:x.col,au2:"#0f172a",cas:0,fr:x.fr,en:x.en};
+ SPS.push(S);SPM[x.id]=S;DB[x.id]={n:x.n,t:x.t,b:x.s.reduce((a,b)=>a+b,0),lg:[MEW_ID,ART_ID,90040,90041].includes(x.id)?1:0,ba:0,ch:x.id,s:x.s,ab:x.ab,ha:x.ha};EVC[x.id]=[];RSPM[x.id]=x.mv;
+ SPU.set(""+x.id,"img/special/"+x.img+".png");SPU.set(x.id+"s","img/special/"+x.img+"-shiny.png");
+ const src="s3"+x.key;XRKO[src]=x.tier?["Pass · "+TIERN[x.tier][0],"Pass · "+TIERN[x.tier][1],x.col]:[x.src[0],x.src[1],x.col];
+ SPRANK[x.id]={r:17,m,src};XRKL.push([x.id,m,src]);XRKM[x.id]=m;try{EX_STAR_SPECIAL[x.id]=3}catch(e){}});
+XRKL.sort((a,b)=>b[1]-a[1]);
+{const o=pwInfer;pwInfer=function(id,c){return S3I[+id]?S3I[+id].key:o.apply(this,arguments)}}
+{const o=pr;pr=function(id){return S3I[+id]?EXR:o.apply(this,arguments)}}
+{const o=spSrc;spSrc=function(k){if(String(k).startsWith("s3")){const x=S3X.find(y=>"s3"+y.key==k);if(x)return[x.tier?"Pass "+TIERN[x.tier][0]:LS(x.src[0],x.src[1]),x.col,"★"]}return o.apply(this,arguments)}}
+{const o=starFloorFarmable;starFloorFarmable=function(id){return S3I[+id]?true:o.apply(this,arguments)}}
+{const o=srcWhere;srcWhere=function(id){const x=S3I[+id];if(x)return x.tier?["dans le Pass Étoile de Noël ("+TIERN[x.tier][0]+", niveau "+x.lv+")","in the Christmas Star Pass ("+TIERN[x.tier][1]+", level "+x.lv+")"]:x.where;return o.apply(this,arguments)}}
+if(!s3On()){try{S3X.forEach(x=>{const k=SPS.findIndex(s=>s.id==x.id);if(k>=0)SPS.splice(k,1);const r=XRKL.findIndex(y=>y[0]==x.id);if(r>=0)XRKL.splice(r,1);delete SPRANK[x.id]})}catch(e){}}
+
+/* ---------- Pass de combat · saison 3 « Étoile de Noël » ---------- */
+const BP3_END=Date.UTC(2027,0,31,22,59,0);
+const bpRwS2=bpRw;
+const S3FI=[["ultra-ball",12],["max-revive",3],["rare-candy",2],["protein",2]],S3PI=[["dream-ball",8],["bottle-cap",1],["rare-candy",4],["ability-capsule",1]];
+const S3BI=["bi-atk","bi-xp","bi-coin","bi-find","bi-mut","bi-cap"];
+function s3Rw(tr,l){const r=[],u=Math.floor(l/25);
+ if(tr=="f"){
+  if(l==50)return[["spx",90036],["g",100],["i","master-ball",2]];
+  if(l==100)return[["spx",90037],["g",150],["i","master-ball",3]];
+  if(l==25)return[["leg0"],["g",40]];if(l==75)return[["leg"],["g",60]];
+  if(l%2)r.push(bpMon(l,1));else{const x=S3FI[(l/2)%4];r.push(["i",x[0],x[1]+u])}
+  if(l%10==0)r.push(["g",40],["i","dream-ball",10]);else if(l%5==3)r.push(["tc",0,3+u]);
+  if([20,40,60,80].includes(l))r.push(["i","master-ball",1]);
+  return r}
+ if(tr=="p"){
+  if(l==50)return[["spx",90038],["g",150],["i","master-ball",3]];
+  if(l==100)return[["spx",90039],["g",250],["i","master-ball",5]];
+  if(l==25||l==75)return[["leg"],["g",80]];
+  if(l%10==0)return[["g",50],["i","gold-bottle-cap",2],["i",S3BI[(l/10)%6],10]];
+  if(l%2)r.push(bpMon(l,2));else{const x=S3PI[(l/2)%4];r.push(["i",x[0],x[1]+u])}
+  if(l%3==0)r.push(["g",10]);else if(l%5==2)r.push(["tc",0,5+u]);
+  return r}
+ if(l==50)return[["spx",90040],["g",300],["i","master-ball",5]];
+ if(l==100)return[["spx",90041],["g",500],["i","master-ball",10]];
+ if(l==25||l==75)return[["lr"],["tc",2,30]];
+ if(l%10==0)return[["i","master-ball",3],["g",100],["i","ability-patch",1]];
+ if(l%2)return[["tc",l%4==1?0:1,l%4==1?40+l:15+(l>>2)],["i","rare-candy",8]];
+ return[["tc",2,3+u],["i","gold-bottle-cap",1]]}
+const s3Pass=()=>BPSEASON>=3;
+bpRw=function(tr,l){return s3Pass()?s3Rw(tr,l):bpRwS2(tr,l)};
+const bpH=B=>B.h||(B.h={});
+bpMigrate=function(b,had){const xp=b.xp||0,pm=b.pm,f=b.f||{},p=b.p||{},old=b.s|0;b.s=BPSEASON;b.xp=0;b.pm=0;b.f={};b.p={};b.h={};b.hy=0;b.xr=0;if(!had||!xp)return;
+ const lv=Math.min(old>=2?100:50,Math.floor(xp/BPXP)),rws=[];
+ for(let l=1;l<=lv;l++){if(!f[l])rws.push(...(old>=2?bpRwS2("f",l):bpRw1("f",l)));if(pm&&!p[l])rws.push(...(old>=2?bpRwS2("p",l):bpRw1("p",l)))}
+ if(rws.length)setTimeout(()=>{try{bpGive(rws).then(out=>{try{bpPop(LS("Saison "+old+" terminée","Season "+old+" is over"),LS("Tes récompenses non récupérées ont été ajoutées","Your unclaimed rewards were added"),qMerge(out.filter(r=>r[0]=="m"||r[0]=="i")).concat(out.filter(r=>r[0]!="m"&&r[0]!="i")))}catch(x){}save()})}catch(x){}},1500)};
+if(s3On())BPSEASON=3;
+{const o=bpAvail;bpAvail=function(){if(!s3Pass())return o.apply(this,arguments);const B=BPS(),lv=bpLvl(),H=bpH(B);let n=0;for(let l=1;l<=lv;l++){if(!B.f[l])n++;if(B.pm&&!B.p[l])n++;if(B.hy&&!H[l])n++}return n}}
+/* récupérer : les trois étages */
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-bp]");if(!t||!s3Pass())return;const a=t.dataset.bp;
+ if(a=="prem"){e.stopImmediatePropagation();e.preventDefault();toast(LS("Le Premium s'obtient seulement au casino.","Premium is only available in the casino."));return}
+ if(a!="clm"&&a!="all")return;e.stopImmediatePropagation();e.preventDefault();const B=BPS(),lv=bpLvl(),H=bpH(B),L=[];
+ if(a=="clm")L.push([t.dataset.tr,+t.dataset.l]);else for(let l=1;l<=lv;l++){if(!B.f[l])L.push(["f",l]);if(B.pm&&!B.p[l])L.push(["p",l]);if(B.hy&&!H[l])L.push(["h",l])}
+ const rws=[];L.forEach(([tr,l])=>{const m=tr=="f"?B.f:tr=="p"?B.p:H;if(m[l]||l>lv||(tr=="p"&&!B.pm)||(tr=="h"&&!B.hy))return;m[l]=1;rws.push(...bpRw(tr,l))});
+ if(rws.length)bpGive(rws).then(out=>{try{sfx("prest");bpPop(LS("Récompenses du pass","Pass rewards"),L.length>1?LS(L.length+" paliers récupérés",L.length+" tiers claimed"):LS("Niveau "+L[0][1],"Level "+L[0][1]),qMerge(out.filter(r=>r[0]=="m"||r[0]=="i")).concat(out.filter(r=>r[0]!="m"&&r[0]!="i")))}catch(x){}save();BPSG="";show()})},true);
+/* XP du pass : boost Chocolat chaud (×2 du samedi 5 au dimanche 6 décembre) */
+const CHOC_A=Date.UTC(2026,11,4,23,0,0),CHOC_B=Date.UTC(2026,11,6,23,0,0);
+const chocOn=()=>s3On()&&Date.now()>=CHOC_A&&Date.now()<CHOC_B;
+{const o=bpAddXp;bpAddXp=function(n){return o.call(this,chocOn()?n*2:n)}}
+/* interface : une rangée Hyper au-dessus du Premium */
+{const o=bzCell;bzCell=function(tr,l){if(!s3Pass())return o.apply(this,arguments);return tr=="p"?s3Cell("h",l)+s3Cell("p",l):s3Cell(tr,l)}}
+function s3Cell(tr,l){const B=BPS(),lv=bpLvl(),m=tr=="f"?B.f:tr=="p"?B.p:bpH(B),got=m[l],lock=(tr=="p"&&!B.pm)||(tr=="h"&&!B.hy),rdy=!got&&!lock&&l<=lv,rw=bpRw(tr,l),big=l%25==0||rw.some(r=>r[0]=="lr"||r[0]=="spx");
+ return `<div class="bzc ${tr}${big?" big":""}${got?" got":""}${lock?" lk":""}${rdy?" rdy":""}"${rdy?` data-bp="clm" data-tr="${tr}" data-l="${l}"`:""}>${rw.map(bpBg).join("")}${got?`<i class="bzst ck">${ico("check")}</i>`:lock?`<i class="bzst lk">${ico("lock")}</i>`:rdy?`<i class="bzst go">${ico("gift")}</i>`:""}</div>`}
+{const o=bzLeft;bzLeft=function(){if(!s3Pass())return o.apply(this,arguments);const s=Math.max(0,Math.floor((BP3_END-Date.now())/1e3)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return s<=0?LS("Saison terminée","Season over"):d>0?d+" "+LS(d>1?"jours":"jour",d>1?"days":"day")+" "+h+" h":h+" h "+String(m).padStart(2,"0")+" min"}}
+{const o=bzPrem;bzPrem=function(B){if(!s3Pass())return o.apply(this,arguments);
+ const pm=B.pm?`<span class="bzpm">${ico("crown")} ${LS("Premium actif","Premium active")}</span>`:`<button class="bzb go" data-a="tab" data-t="cas">${ico("ticket")} ${LS("Premium : casino","Premium: casino")}</button>`;
+ const hy=B.hy?`<span class="bzpm hy">${ico("star")} ${LS("Hyper actif","Hyper active")}</span>`:`<button class="bzb hy" data-a="tab" data-t="cas">${ico("star")} ${LS("Hyper : ticket Aurore Polaire","Hyper: Polar Aurora ticket")}</button>`;
+ return `<div class="bzprem">${pm}${hy}</div>`}}
+{const o=bzFeat;bzFeat=function(){if(!s3Pass())return o.apply(this,arguments);const own=id=>G.col[id]&&G.col[id].n>0;
+ const card=(tr,cls,tag)=>`<div class="bzfc s3${cls}"><div class="s3two">${S3X.filter(x=>x.tier==tr).map(x=>`<div>${sp(x.id,0)}<b>${x.n}</b><small>${LS("Niveau","Level")} ${x.lv} · ×${String(x.mult).replace(".",",")} Steelix Cristallin${own(x.id)?" · "+LS("Obtenu","Owned"):""}</small></div>`).join("")}</div><span class="bztag${cls?"":" gy"}">${tag}</span></div>`;
+ return `<div class="bzfeat">${card("f","",LS("Normal · gratuit","Normal · free"))}${card("p"," p",LS("Premium · casino","Premium · casino"))}${card("h"," hy",LS("Hyper · ticket Aurore Polaire","Hyper · Polar Aurora ticket"))}</div>`}}
+{const o=bzMini;bzMini=function(lv){if(!s3Pass())return o.apply(this,arguments);let m="";for(let l=10;l<=100;l+=10)m+=`<i class="tk" style="left:${l}%"></i>`;
+ [[25,"lr"],[50,90040],[75,"lr"],[100,90041]].forEach(([l,i])=>{m+=`<button class="ms${i=="lr"?" lrb":""}" style="left:${l}%" data-bp="jump" data-l="${l}">${i=="lr"?"?":sp(i,0,1)}</button>`});
+ return `<div class="bzmini"><small>${LS("Aperçu du pass","Pass overview")}</small><div class="bzbar"><div class="ln"><i style="width:${lv}%"></i></div>${m}${lv>0?`<span class="you" style="left:${lv}%">${lv}</span>`:""}</div><small>${LS("Niveau 100 : Arceus Sapin","Level 100: Christmas Tree Arceus")}</small></div>`}}
+{const o=vBp;vBp=function(){let h=o.apply(this,arguments);if(!s3Pass())return h;
+ h=h.replace(LS("SAISON 2 · BLACK","SEASON 2 · BLACK"),LS("SAISON 3 · ÉTOILE DE NOËL","SEASON 3 · CHRISTMAS STAR")).replace('<div class="bztrack">','<div class="bztrack s3">').replace('<div class="lp">',`<div class="lh">${ico("star")}HYPER</div><div class="lp">`);
+ if(chocOn())h=h.replace('<div class="bztabs">',`<div class="s3choc"><b>${LS("Boost Chocolat chaud","Hot Chocolate boost")}</b><span>${LS("XP du pass ×2 tout le week-end !","Pass XP ×2 all weekend!")}</span></div><div class="bztabs">`);
+ return h}}
+{const st=document.createElement("style");st.textContent=`.bztrack.s3{height:540px}.bzlab .lh{flex:1;color:#fde68a;border-bottom:2px solid var(--bz-ln);background:linear-gradient(180deg,#2e1065,#0c0c12)}
+.bzc.h{border-color:#7c3aed;background:linear-gradient(180deg,#2a1452,#120a24)}.bzc.h.big{border-color:#fde68a;box-shadow:0 0 18px #fde68a66,inset 0 0 22px #a78bfa33}
+.bzpm.hy{border-color:#7c3aed;background:#1e1147;color:#fde68a}.bzb.hy{border-color:#fde68a!important;background:linear-gradient(180deg,#4c1d95,#1e1147)!important;color:#fde68a!important}
+.bzfc.s3{display:flex;flex-direction:column;gap:8px}.bzfc.s3.hy{border-color:#fde68a;background:linear-gradient(160deg,#2e1065,#0c0a1d);box-shadow:0 0 22px #fde68a33}
+.s3two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.s3two>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}.s3two img{width:84px;height:84px;image-rendering:pixelated;filter:drop-shadow(0 4px 0 #0008)}
+.s3two b{font:800 14px "Baloo 2",Nunito,sans-serif}.s3two small{font-size:11px;color:var(--bz-mu)}
+.s3choc{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px;border-radius:16px;border:2px solid #f59e0b;background:linear-gradient(90deg,#451a03,#78350f);color:#fef3c7;font-weight:800}.s3choc b{font:800 17px "Baloo 2",Nunito,sans-serif;color:#fde68a}`;document.head.appendChild(st)}
+
+/* ---------- Casino : ticket Aurore Polaire (Ticket Hyper, très rare) ---------- */
+IT["bp-hyper"]={n:"Ticket Hyper",c:"__bp",p:0,r:99,du:"img/items/auroraticket.png"};
+if(s3On()){
+ CT.push({id:"a",n:["Aurore Polaire","Polar Aurora"],mult:0,fl:1e12,c1:"#fde68a",c2:"#7c3aed"});
+ try{CXM.a=["#fde68a","#7c3aed"]}catch(e){}
+ CP.a=[[2400,"m",.5],[900,"m",1],[300,"m",2],[60,"m",5],[800,"i","dream-ball",30],[600,"i","max-revive",15],[500,"i","ability-capsule",4],[400,"i","master-ball",5],[200,"i","gold-bottle-cap",4],[150,"mp"],[80,"mb"],[10,"i","bp-ticket",1],[2,"i","bp-hyper",1]];
+ CP.a.unshift([10000-CP.a.reduce((a,x)=>a+x[0],0),"n"]);
+ {const e0=cxEm;cxEm=function(k,sz){if(k!="a")return e0.apply(this,arguments);return `<svg class="cxem" viewBox="0 0 64 64" width="${sz||64}" height="${sz||64}"><defs><linearGradient id="cga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#4c1d95"/></linearGradient></defs><path d="M32 3l7 18 19 1-15 12 5 19-16-11-16 11 5-19L6 22l19-1z" fill="url(#cga)" stroke="#fff8" stroke-width="1.6" stroke-linejoin="round"/><circle cx="32" cy="30" r="6" fill="#fff9"/></svg>`}}
+ {const s0=cxoSp;cxoSp=function(T){if(T!="a")return s0.apply(this,arguments);return `<div class="cxosp"><div class="cxopk" title="Ticket Hyper"><div class="cxopi"><img src="img/items/auroraticket.png" alt="" style="width:40px;height:40px;image-rendering:pixelated"></div><em>0,02 %</em></div><div class="cxopk" title="Ticket Premium"><div class="cxopi">${ico("ticket")}</div><em>0,1 %</em></div></div>`}}
+}
+{const f0=casRoll;casRoll=function(k){const o=f0.apply(this,arguments);try{if(o&&o.p&&o.p[1]=="i"&&o.p[2]=="bp-hyper"){G.inv["bp-hyper"]=(G.inv["bp-hyper"]||1)-1;if(G.inv["bp-hyper"]<=0)delete G.inv["bp-hyper"];
+ const B=BPS();if(!B.hy){B.hy=1;BPSG="";o.lab=LS("Ticket Hyper : Pass Hyper débloqué !","Hyper Ticket: Hyper Pass unlocked!")}else{G.gem=(G.gem||0)+1000;o.lab=LS("Ticket Hyper (déjà actif) : +1 000 gemmes","Hyper Ticket (already active): +1,000 gems")}
+ o.r=5;o.items=[["bp-hyper",1]];setTimeout(()=>{try{alertFx(LS("TICKET HYPER !","HYPER TICKET!"),"#fde68a","shiny")}catch(e){}},300)}}catch(e){}return o}}
+{const l0=casLab;casLab=function(p){return p&&p[1]=="i"&&p[2]=="bp-hyper"?LS("Ticket Hyper (Pass de combat)","Hyper Ticket (Battle Pass)"):l0.apply(this,arguments)}}
+
+/* ---------- Calendrier de l'Avent : une case par jour du 3 au 31 décembre, de plus en plus grosse ---------- */
+function advRw(d){const i=d-3,r=[["mx",Math.round(2e12*Math.pow(i+1,1.6))],["g",20+5*i]];
+ if(d==25)return[["spx",ART_ID],["i","master-ball",5],["g",250],["mx",5e14]];
+ if(d==31)return[["lr"],["i","master-ball",12],["g",500],["tc",2,60],["mx",2e15]];
+ const it=[["dream-ball",10+i],["rare-candy",5+i],["gold-bottle-cap",1+(i>>2)],["max-revive",5+i],["ability-capsule",1+(i>>3)],["bottle-cap",2+(i>>2)],["exp-candy-xl",2+(i>>2)]][i%7];r.push(["i",it[0],it[1]]);
+ if(d%7==3)r.push(["i","ability-patch",1+(i>>3)]);
+ if([10,17,24].includes(d))r.push(["i","master-ball",d==10?2:d==17?3:5]);
+ if([12,20,27].includes(d))r.push(["tc",2,10+i]);else if(d%3==0)r.push(["tc",1,10+i]);
+ if(d>=20)r.push(["i",S3BI[d%6],5+(d-20)]);return r}
+const ADV=()=>G.adv||(G.adv={});
+const advToday=()=>{if(!s3On())return 0;const d=s3Day();if(x4Me()&&Date.now()<S3_T)return 31;return d>=3&&d<=31?d:d==99?31:0};
+function advOpen(d){const A=ADV();if(A[d]||d>advToday()||d<3)return;A[d]=1;bpGive(advRw(d)).then(out=>{try{sfx(d==25||d==31?"shiny":"prest");bpPop(LS("Calendrier de l'Avent · "+d+" décembre","Advent calendar · December "+d),d==25?LS("Joyeux Noël !","Merry Christmas!"):LS("Case ouverte","Box opened"),qMerge(out.filter(r=>r[0]=="m"||r[0]=="i")).concat(out.filter(r=>r[0]!="m"&&r[0]!="i")))}catch(x){}save();xmDraw()})}
+
+/* ---------- Tempête de neige (samedis et dimanches de décembre) : plus de Pokémon Glace, les boss lâchent des paquets cadeaux ---------- */
+const stormOn=()=>{if(!s3On())return false;if(x4Me()&&Date.now()<S3_T)return true;const d=s3P(),dd=s3Day();return dd>=5&&dd<=31&&(d.getUTCDay()==0||d.getUTCDay()==6)};
+IT["paquet-cadeau"]={n:"Paquet cadeau",c:"__ev",p:0,r:99,du:"img/items/big-nugget.png"};
+{const o=pickId22;pickId22=function(){if(stormOn()&&Math.random()<.35){try{const L=zpool().filter(i=>tp(+i).includes("ice"));if(L.length)return L[Math.random()*L.length|0]}catch(e){}}return o.apply(this,arguments)}}
+const GIFTS=[[30,["mx",5e12]],[18,["i","dream-ball",15]],[14,["i","rare-candy",10]],[10,["g",15]],[8,["i","gold-bottle-cap",1]],[7,["tc",0,20]],[5,["tc",1,8]],[3,["i","ability-patch",1]],[2.4,["i","master-ball",1]],[1.5,["tc",2,5]],[.1,["lr"]]];
+function giftRoll(){let r=Math.random()*GIFTS.reduce((a,x)=>a+x[0],0);for(const x of GIFTS){r-=x[0];if(r<0)return x[1]}return GIFTS[0][1]}
+function giftOpen(n){const have=G.inv["paquet-cadeau"]|0;n=Math.min(have,n||have);if(!n)return;G.inv["paquet-cadeau"]=have-n;if(!G.inv["paquet-cadeau"])delete G.inv["paquet-cadeau"];
+ const rws=[];for(let i=0;i<n;i++)rws.push(giftRoll());bpGive(rws).then(out=>{try{sfx("prest");bpPop(LS("Paquets cadeaux","Gift boxes"),LS(n+" paquet"+(n>1?"s":"")+" ouvert"+(n>1?"s":""),n+" box"+(n>1?"es":"")+" opened"),qMerge(out.filter(r=>r[0]=="m"||r[0]=="i")).concat(out.filter(r=>r[0]!="m"&&r[0]!="i")))}catch(x){}save();xmDraw()})}
+
+/* ---------- Pokémon à bonnet : pendant l'événement, des Pokémon sauvages portent un bonnet. Chaque espèce trouvée : +0,2 % de dégâts (jusqu'à +60 %) ---------- */
+const HAT_P=1/45,HAT_B=.002,HAT_MAX=.6;
+const hatN=()=>G.hat?Object.keys(G.hat).length:0;
+const hatBonus=()=>Math.min(HAT_MAX,HAT_B*hatN());
+{const o=spawn;spawn=async function(){const r=await o.apply(this,arguments);try{if(E&&!E.boss&&!E.hwm&&+E.id<=1025&&xmOn()&&Math.random()<HAT_P){E.hat=1;try{pop(LS("Bonnet !","Hat!"),"g",50)}catch(x){}}}catch(e){}return r}}
+setInterval(()=>{try{const ew=$("ew"),es=$("es");if(!ew||!es)return;let h=$("hatov");const on=E&&E.hat&&es.style.visibility!="hidden";
+ if(on&&!h){h=document.createElement("img");h.id="hatov";h.src="img/special/bonnet.png";h.alt="";ew.appendChild(h)}
+ if(h){if(!on){h.remove();return}const H=es.offsetHeight||200;h.style.cssText=`position:absolute;left:50%;top:${es.offsetTop+H*.34}px;width:${Math.round(H*.3)}px;transform:translate(-50%,-60%) rotate(-12deg);image-rendering:pixelated;pointer-events:none;z-index:3;filter:drop-shadow(0 3px 0 #0008)`;if(getComputedStyle(ew).position=="static")ew.style.position="relative"}}catch(e){}},400);
+{const o=biFlags;biFlags=function(){o.apply(this,arguments);try{if(s3On()){const b=hatBonus();if(b)BIF.d*=1+b;if(s3Night()&&ids().map(Number).includes(MEW_ID))BIF.m+=.3}}catch(e){}}}
+
+/* ---------- Mew Abysse : rencontre de nuit à partir de l'étage 12000 (1 chance sur 40 000 par K.O.), fuit au bout de 20 s ---------- */
+let MEWX=null;
+function mewEncounter(){if(MEWX||G.col[MEW_ID])return;const o=document.createElement("div");o.id="mewx";let t=20;
+ const draw=()=>{const mb=G.inv["master-ball"]|0;o.innerHTML=`<div class="mxb"><small>${LS("RENCONTRE DE MINUIT","MIDNIGHT ENCOUNTER")}</small><img src="img/special/mew-abysse.png" alt="Mew Abysse"><b>${LS("Mew Abysse remonte des abysses !","Abyss Mew rises from the abyss!")}</b><span class="mxt">${t} s</span><button type="button" data-mewx="mb" ${mb?"":"disabled"}><img src="img/items/master-ball.png" alt="">${LS("Lancer une Master Ball","Throw a Master Ball")} (${mb})</button>${mb?"":`<small>${LS("Il te faut une Master Ball pour le capturer.","You need a Master Ball to catch it.")}</small>`}</div>`};
+ draw();document.body.appendChild(o);try{sfx("shiny")}catch(e){}
+ MEWX=setInterval(()=>{t--;if(t<=0){clearInterval(MEWX);MEWX=null;o.remove();toast(LS("Mew Abysse est retourné dans les abysses…","Abyss Mew went back to the abyss…"));return}const s=o.querySelector(".mxt");if(s)s.textContent=t+" s"},1000)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mewx]");if(!b)return;e.stopPropagation();e.preventDefault();if((G.inv["master-ball"]|0)<1)return;
+ G.inv["master-ball"]--;if(MEWX){clearInterval(MEWX);MEWX=null}const o=$("mewx");if(o)o.remove();spGrant(MEW_ID);G.dx[MEW_ID]=1;try{recomp();starSync();lbPush(true)}catch(x){}save();
+ setTimeout(()=>{try{alertFx(LS("MEW ABYSSE !","ABYSS MEW!"),"#60a5fa","shiny")}catch(x){}},200);try{show()}catch(x){}},true);
+window.mewEncounter=mewEncounter;
+{const st=document.createElement("style");st.textContent=`#mewx{position:fixed;inset:0;z-index:260;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#1e3a8acc,#02030fee 70%)}
+#mewx .mxb{display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 32px;border-radius:24px;border:3px solid #60a5fa;background:linear-gradient(180deg,#0b1036,#02030f);color:#e0e7ff;font-family:Nunito,sans-serif;text-align:center;box-shadow:0 0 40px #3b82f6aa}
+#mewx .mxb>small{font-weight:900;letter-spacing:.14em;color:#93c5fd}#mewx .mxb>img{width:180px;height:180px;image-rendering:pixelated;animation:mxf 2s ease-in-out infinite;filter:drop-shadow(0 0 20px #3b82f6)}@keyframes mxf{50%{transform:translateY(-10px)}}
+#mewx b{font:800 24px "Baloo 2",Nunito,sans-serif;color:#fff}#mewx .mxt{font:900 30px Nunito,sans-serif;color:#fde68a}
+#mewx button{display:flex;align-items:center;gap:8px;min-height:50px;padding:0 22px;border:0;border-radius:14px;background:linear-gradient(180deg,#a78bfa,#6d28d9);color:#fff;font:900 16px Nunito,sans-serif;cursor:pointer}#mewx button img{width:30px;height:30px;image-rendering:pixelated}#mewx button[disabled]{filter:grayscale(1);cursor:default}`;document.head.appendChild(st)}
+
+/* ---------- Escouade Flocons Royaux : quêtes de décembre ---------- */
+const FLS=()=>{const q=G.flr||(G.flr={k:0,d:{},p:0});if(!q.d)q.d={};return q};
+const FLQ=[{fr:["Flagadoss : la grande sieste","Faire 50 000 K.O. en décembre."],en:["Slowbro: the big nap","Score 50,000 K.O. in December."],g:5e4,ic:80,f:q=>q.k,rw:["rare-candy",50]},
+ {fr:["Roigada : la cour de décembre","Se connecter 10 jours différents en décembre."],en:["Slowking: the December court","Log in on 10 different days in December."],g:10,ic:199,f:q=>Object.keys(q.d).length,rw:["gold-bottle-cap",5]},
+ {fr:["Roigada : trois couronnes","Faire 3 prestiges en décembre."],en:["Slowking: three crowns","Prestige 3 times in December."],g:3,ic:199,f:q=>q.p,rw:["master-ball",3]}];
+const flDec=()=>{const d=s3Day();return s3On()&&((d>=3&&d<=31)||(x4Me()&&Date.now()<S3_T))};
+setInterval(()=>{try{if(flDec())FLS().d[s3Key()]=1}catch(e){}},30000);setTimeout(()=>{try{if(flDec())FLS().d[s3Key()]=1}catch(e){}},5000);
+function flClaim(){if(G.col[FLR_ID])return;const q=FLS();if(!FLQ.every(x=>x.f(q)>=x.g)){toast(LS("Les quêtes ne sont pas encore finies.","Quests are not done yet."));return}
+ spGrant(FLR_ID);G.dx[FLR_ID]=1;FLQ.forEach(x=>{G.inv[x.rw[0]]=(G.inv[x.rw[0]]||0)+x.rw[1]});try{recomp();starSync();lbPush(true)}catch(e){}save();try{sfx("big");alertFx(LS("FLOCONS ROYAUX !","ROYAL SNOWFLAKES!"),"#7dd3fc","shiny");qpDraw();show()}catch(e){}}
+pidLate(()=>{
+ const w0=win;win=function(){try{if(s3On()&&E&&!E.hwm){if(flDec())FLS().k++;
+  if(E.hat){const H=G.hat||(G.hat={});if(!H[E.id]){H[E.id]=1;toast(LS("Nouveau Pokémon à bonnet : "+(E.d&&E.d.n||"")+" ! Dégâts +"+(hatBonus()*100).toFixed(1)+" %","New hatted Pokémon: "+(E.d&&E.d.n||"")+"! Damage +"+(hatBonus()*100).toFixed(1)+"%"));try{sfx("shiny")}catch(x){}}G.inv["paquet-cadeau"]=(G.inv["paquet-cadeau"]|0)+1}
+  if(stormOn()&&E.boss){const n=E.om?3:1;G.inv["paquet-cadeau"]=(G.inv["paquet-cadeau"]|0)+n;try{pop("+"+n+" "+LS("paquet","gift"),"g",50)}catch(x){}}
+  if((G.fl|0)>=12000&&s3Night()&&!G.col[MEW_ID]&&!MEWX&&Math.random()<1/4e4)setTimeout(mewEncounter,600)}}catch(x){}return w0.apply(this,arguments)};
+ const p0=prestige;prestige=function(){const g=G.pp;const r=p0.apply(this,arguments);try{if(flDec()&&G.pp!==g)FLS().p++}catch(x){}return r}});
+{const o=window.qpExtra;window.qpExtra=function(L){L=o?o(L):L;try{if(!s3On())return L;const q=FLS();
+ L.push({k:"flr",id:FLR_ID,n:"Escouade Flocons Royaux",ty:["water","ice"],c:"#7dd3fc",zone:LS("La cour de décembre","The December court"),fx:"snow",nw:1,fin:LS("Escouade Flocons Royaux (850 / 5000)","Royal Snowflakes squad (850 / 5000)"),
+  q:FLQ.map(x=>({n:LS(x.fr[0],x.en[0]),d:LS(x.fr[1],x.en[1]),p:Math.min(x.g,x.f(q)),g:x.g,ic:qpIc(x.ic),rw:x.rw,cl:x.f(q)>=x.g,auto:1})),
+  act:G.col[FLR_ID]?null:{l:LS("Recevoir l'Escouade Flocons Royaux","Receive the Royal Snowflakes squad"),fn:flClaim}})}catch(e){}return L}}
+
+/* ---------- Fenêtre « Noël » : calendrier, paquets cadeaux, index des bonnets ---------- */
+let XMT="cal";
+function xmHtml(){const A=ADV(),td=advToday(),gifts=G.inv["paquet-cadeau"]|0,H=G.hat||{},hn=hatN();
+ const tabs=[["cal",LS("Calendrier de l'Avent","Advent calendar")],["gift",LS("Paquets cadeaux","Gift boxes")+(gifts?" ("+gifts+")":"")],["hat",LS("Pokémon à bonnet","Hatted Pokémon")+" ("+hn+")"]];
+ let body="";
+ if(XMT=="cal"){body=`<p class="xmp">${LS("Une case par jour, du 3 au 31 décembre. Plus on avance, plus c'est gros ! Les cases oubliées restent à ouvrir.","One box a day, from December 3 to 31. The further you go, the bigger it gets! Missed boxes stay open to claim.")}</p><div class="xmcal">${Array.from({length:29},(_,k)=>{const d=k+3,got=A[d],ok=d<=td&&!got,sp2=d==25||d==31;
+  return `<button type="button" class="xmd${got?" got":ok?" ok":" lk"}${sp2?" big":""}" ${ok?`data-xmd="${d}"`:"disabled"}><b>${d}</b>${d==25?`<img src="img/special/artikodin-flocon-rouge.png" alt="" class="${got||ok?"":"sil"}">`:d==31?`<img src="img/items/master-ball.png" alt="">`:`<i>${ico(got?"check":ok?"gift":"lock")}</i>`}<small>${got?LS("Ouvert","Opened"):ok?LS("Ouvrir","Open"):LS("Bientôt","Soon")}</small></button>`}).join("")}</div>`}
+ else if(XMT=="gift"){body=`<p class="xmp">${LS("Pendant la Tempête de neige (samedis et dimanches de décembre), chaque boss Alpha lâche 1 paquet et chaque boss Oméga 3 paquets. Les Pokémon à bonnet en donnent 1 aussi.","During the Snowstorm (Saturdays and Sundays in December), each Alpha boss drops 1 box and each Omega boss 3. Hatted Pokémon give 1 too.")}${stormOn()?`<b class="xmstorm">${LS("Tempête de neige en cours !","Snowstorm in progress!")}</b>`:""}</p>
+  <div class="xmgift"><img src="img/items/big-nugget.png" alt=""><b>${gifts}</b><span>${LS("paquet(s) cadeau","gift box(es)")}</span><button type="button" data-xmg="1" ${gifts?"":"disabled"}>${LS("En ouvrir 1","Open 1")}</button><button type="button" data-xmg="all" ${gifts>1?"":"disabled"}>${LS("Tout ouvrir","Open all")}</button></div>
+  <p class="xmp">${LS("Dans un paquet : pièces, balls, bonbons, gemmes, Capsules d'Or, cristaux de trait, Patch Talent, parfois une Master Ball… et très rarement un Pokémon LR chromatique muté.","In a box: coins, balls, candies, gems, Gold Caps, trait crystals, Ability Patches, sometimes a Master Ball… and very rarely a mutated shiny LR Pokémon.")}</p>`}
+ else{const L=Object.keys(H).map(Number).sort((a,b)=>a-b);body=`<p class="xmp">${LS("Pendant l'événement, certains Pokémon sauvages portent un bonnet de Noël. Bats-en un pour l'ajouter à l'index : chaque espèce trouvée donne +0,2 % de dégâts à toute l'équipe (jusqu'à +60 %).","During the event, some wild Pokémon wear a Christmas hat. Defeat one to add it to the index: each species found gives +0.2% damage to the whole team (up to +60%).")}</p>
+  <div class="xmhs"><b>${hn}</b><span>${LS("espèces trouvées","species found")} · ${LS("dégâts","damage")} <b>+${(hatBonus()*100).toFixed(1)} %</b></span></div>
+  <div class="xmhat">${L.length?L.map(i=>`<div class="xmh"><img src="img/pokemon/${i}.png" alt="" loading="lazy"><img class="hh" src="img/special/bonnet.png" alt=""><small>${(DB[i]&&DB[i].n)||("#"+i)}</small></div>`).join(""):`<p class="xmp">${LS("Aucun pour l'instant : ouvre l'œil pendant les combats !","None yet: keep an eye out during battles!")}</p>`}</div>`}
+ return `<div class="xmbox"><button type="button" class="xmx" data-xmc="1" aria-label="${LS("Fermer","Close")}">×</button><div class="xmh1"><img src="img/special/cadoizo-grelot.png" alt=""><div><small>${LS("ÉVÉNEMENT DE NOËL","CHRISTMAS EVENT")}</small><h2>${LS("La Nuit des Vœux","The Night of Wishes")}</h2></div></div>
+ ${chocOn()?`<div class="s3choc"><b>${LS("Boost Chocolat chaud","Hot Chocolate boost")}</b><span>${LS("XP du pass ×2 tout le week-end !","Pass XP ×2 all weekend!")}</span></div>`:""}
+ <div class="xmtabs" role="tablist">${tabs.map(t=>`<button type="button" role="tab" aria-selected="${XMT==t[0]}" class="${XMT==t[0]?"on":""}" data-xmt="${t[0]}">${t[1]}</button>`).join("")}</div><div class="xmbd">${body}</div></div>`}
+function xmDraw(){const o=$("xmm");if(o)o.innerHTML=xmHtml()}
+function xmOpen(){if(!s3On())return;let o=$("xmm");if(!o){o=document.createElement("div");o.id="xmm";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");document.body.appendChild(o)}xmDraw()}
+window.xmOpen=xmOpen;
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-xmd],[data-xmg],[data-xmt],[data-xmc],#xmb");if(!t)return;e.stopPropagation();e.preventDefault();
+ if(t.id=="xmb"){xmOpen();return}
+ if(t.dataset.xmc){const o=$("xmm");if(o)o.remove();return}
+ if(t.dataset.xmt){XMT=t.dataset.xmt;xmDraw();return}
+ if(t.dataset.xmd){advOpen(+t.dataset.xmd);return}
+ if(t.dataset.xmg){giftOpen(t.dataset.xmg=="all"?1e9:1)}},true);
+setInterval(()=>{try{let b=$("xmb");const on=xmOn();if(on&&!b){b=document.createElement("button");b.id="xmb";b.type="button";b.setAttribute("aria-label",LS("Événement de Noël","Christmas event"));document.body.appendChild(b)}
+ if(!on){if(b)b.remove();return}const A=ADV(),td=advToday();let n=0;for(let d=3;d<=td;d++)if(!A[d])n++;n+=G.inv["paquet-cadeau"]|0;
+ const h=`<img src="img/special/cadoizo-grelot.png" alt=""><span>${LS("Noël","Christmas")}</span>${n?`<em>${n}</em>`:""}`;if(b._h!==h){b._h=h;b.innerHTML=h}
+ document.body.classList.toggle("xmsnow",stormOn())}catch(e){}},1500);
+{const st=document.createElement("style");st.textContent=`#xmb{position:fixed;right:14px;bottom:104px;z-index:45;display:flex;align-items:center;gap:6px;min-height:48px;padding:0 14px 0 6px;border-radius:16px;border:3px solid #fca5a5;background:linear-gradient(160deg,#991b1b,#14532d);color:#fff;font:900 15px Nunito,sans-serif;cursor:pointer;box-shadow:0 0 18px #ef444466}
+body.mnb-on #xmb{bottom:16px}#xmb img{width:40px;height:40px;image-rendering:pixelated}#xmb em{font-style:normal;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#fde68a;color:#7f1d1d;font-size:12px;display:grid;place-items:center}
+#xmm{position:fixed;inset:0;z-index:240;display:grid;place-items:center;background:#000b;padding:16px}
+.xmbox{position:relative;width:min(980px,100%);max-height:92vh;overflow:auto;box-sizing:border-box;padding:20px 22px;border-radius:24px;border:3px solid #fca5a5;background:radial-gradient(circle at 20% 0,#7f1d1d,#14110f 55%,#0b1a12);color:#fef2f2;font-family:Nunito,sans-serif;box-shadow:0 0 40px #ef444455}
+.xmx{position:absolute;right:14px;top:12px;width:44px;height:44px;border-radius:12px;border:2px solid #ffffff55;background:#0006;color:#fff;font:900 22px Nunito,sans-serif;cursor:pointer}
+.xmh1{display:flex;gap:12px;align-items:center}.xmh1 img{width:72px;height:72px;image-rendering:pixelated}.xmh1 small{font-weight:900;letter-spacing:.14em;color:#fde68a}.xmh1 h2{margin:0;font:800 30px "Baloo 2",Nunito,sans-serif}
+.xmtabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.xmtabs button{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid #7f1d1d;background:#1c0b0b;color:#fecaca;font:900 14px Nunito,sans-serif;cursor:pointer}.xmtabs button.on{border-color:#86efac;background:#14532d;color:#fff}
+.xmp{margin:0 0 10px;color:#fde2e2;font-weight:700;line-height:1.45}.xmstorm{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:999px;background:#bae6fd;color:#0c4a6e}
+.xmcal{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.xmd{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:104px;padding:8px 4px;border-radius:16px;border:2px solid #3f1d1d;background:linear-gradient(180deg,#2a1010,#160808);color:#fecaca;font-family:Nunito,sans-serif;cursor:pointer}
+.xmd b{font:800 24px "Baloo 2",Nunito,sans-serif;color:#fff}.xmd i .i{width:28px;height:28px}.xmd img{width:44px;height:44px;image-rendering:pixelated}.xmd img.sil{filter:brightness(0) drop-shadow(0 0 4px #fca5a5)}.xmd small{font-weight:900;font-size:11px}
+.xmd.ok{border-color:#fde68a;background:linear-gradient(180deg,#991b1b,#3f0d0d);box-shadow:0 0 14px #fde68a88;animation:xmok 1.6s ease-in-out infinite}@keyframes xmok{50%{transform:translateY(-3px)}}
+.xmd.got{border-color:#166534;background:#0b1f16;color:#86efac;opacity:.75}.xmd.lk{opacity:.55;cursor:default}.xmd.big{border-width:3px;border-color:#f87171}
+.xmgift{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px;border-radius:16px;border:2px solid #fca5a5;background:#1c0b0b;margin-bottom:10px}.xmgift img{width:52px;height:52px;image-rendering:pixelated}.xmgift b{font:800 30px "Baloo 2",Nunito,sans-serif}
+.xmgift button{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:linear-gradient(180deg,#4ade80,#15803d);color:#052e16;font:900 14px Nunito,sans-serif;cursor:pointer}.xmgift button[disabled]{filter:grayscale(1);opacity:.6;cursor:default}
+.xmhs{display:flex;gap:10px;align-items:baseline;margin-bottom:10px}.xmhs>b{font:800 32px "Baloo 2",Nunito,sans-serif;color:#fde68a}
+.xmhat{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}.xmh{position:relative;display:flex;flex-direction:column;align-items:center;padding:6px;border-radius:14px;border:2px solid #3f1d1d;background:#160808}.xmh img{width:64px;height:64px;image-rendering:pixelated}.xmh img.hh{position:absolute;top:0;left:50%;width:34px;height:auto;transform:translateX(-50%) rotate(-12deg)}.xmh small{font-size:11px;font-weight:800;text-align:center}
+body.xmsnow:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 120px 80px,#fffc,transparent),radial-gradient(3px 3px at 220px 150px,#fff,transparent),radial-gradient(2px 2px at 320px 40px,#fffb,transparent),radial-gradient(3px 3px at 60px 200px,#fff,transparent);background-size:360px 240px;animation:xmsn 9s linear infinite;opacity:.55}
+@keyframes xmsn{to{background-position:60px 240px,-40px 240px,30px 240px,-20px 240px,50px 240px}}
+@media(prefers-reduced-motion:reduce){body.xmsnow:after,.xmd.ok{animation:none}}`;document.head.appendChild(st)}
+
+/* ---------- calendrier des événements ---------- */
+if(s3On()){try{EVTS.push({n:["Calendrier de l'Avent","Advent calendar"],d1:"2026-12-03",d2:"2026-12-31",c:"#ef4444",t:["Une case par jour dans la fenêtre « Noël », de plus en plus grosse. Le 25 : Artikodin Flocon Rouge.","One box a day in the « Christmas » window, bigger every day. On the 25th: Red Snowflake Articuno."]},
+ {n:["Boost Chocolat chaud","Hot Chocolate boost"],d1:"2026-12-05",d2:"2026-12-06",c:"#f59e0b",t:["XP du pass de combat ×2 tout le week-end.","Battle Pass XP ×2 all weekend."]},
+ {n:["Pass Étoile de Noël","Christmas Star Pass"],d1:"2026-12-03",d2:"2027-01-31",c:"#22c55e",t:["Saison 3 du pass de combat : Normal, Premium et Hyper, 6 Pokémon de Noël.","Battle Pass season 3: Normal, Premium and Hyper, 6 Christmas Pokémon."]});
+ ["2026-12-05","2026-12-12","2026-12-19","2026-12-26"].forEach(d=>{const e=new Date(d+"T12:00:00Z");e.setUTCDate(e.getUTCDate()+1);EVTS.push({n:["Tempête de neige","Snowstorm"],d1:d,d2:e.toISOString().slice(0,10),c:"#7dd3fc",t:["Plus de Pokémon Glace, et les boss lâchent des paquets cadeaux.","More Ice Pokémon, and bosses drop gift boxes."]})})}catch(e){}}
+/* boutique de gemmes : le pass saison 3 ne s'achète plus avec des gemmes (Premium et Hyper : casino) */
+{const o=vGem;vGem=function(){let h=o.apply(this,arguments);if(!s3Pass())return h;try{
+ h=h.replace(/(Pass de combat · Premium|Battle Pass · Premium)(<\/b><small>)[\s\S]*?(<\/small>)/,(m,a,b,c)=>LS("Pass de combat · Saison 3","Battle Pass · Season 3")+b+LS("Pass Étoile de Noël : 100 niveaux et 6 Pokémon de Noël. Premium (Cerfrovel Renne, Lokhlass Traîneau) et Hyper (Regigigas Pôle Nord, Arceus Sapin) s'obtiennent seulement au casino.","Christmas Star Pass: 100 levels and 6 Christmas Pokémon. Premium (Reindeer Stantler, Sleigh Lapras) and Hyper (North Pole Regigigas, Christmas Tree Arceus) are only in the casino.")+c)
+  .replace(/<button class="go" data-bp="prem">[\s\S]*?<\/button>/g,`<button data-a="tab" data-t="cas">${ico("ticket")} ${LS("Casino","Casino")}</button>`)}catch(e){}return h}}
+{const st=document.createElement("style");st.textContent=`#pnu.pt[data-i="2"] .box{background:radial-gradient(circle at 50% 0,#166534 0,#450a0a 55%,#1c0505 100%)!important;box-shadow:0 0 0 3px #fde68a,0 0 60px #22c55e88,0 30px 90px #000b!important}
+#pnu.pt[data-i="2"] .pill{background:linear-gradient(90deg,#f87171,#fde68a,#4ade80)!important;color:#1c0505!important}#pnu.pt[data-i="2"] .sub,#pnu.pt[data-i="2"] .cap span{color:#fde68a!important}
+#pnu.pt[data-i="2"] .art{border-color:#fde68a!important;box-shadow:0 0 28px #22c55ecc!important}#pnu.pt[data-i="2"] .cd b{border-color:#fde68a!important;background:linear-gradient(180deg,#b91c1c,#14532d)!important}
+#pnu.pt[data-i="2"] .pnu-ar{background:linear-gradient(180deg,#4ade80,#b91c1c)!important}`;document.head.appendChild(st)}
+/* ===== Wiki : mise à jour 4.7.0 (La Nuit des Vœux) ===== */
+try{if(s3On()&&typeof WKM!="undefined"&&typeof wkBody!="undefined"){
+ WKG[0][3].splice(2,0,"noel");WKO.splice(WKO.indexOf("news")+1,0,"noel");
+ WKM.noel=[LS("La Nuit des Vœux (4.7.0)","The Night of Wishes (4.7.0)"),LS("Mew Abysse, Flocons Royaux, Pass Étoile de Noël, calendrier de l'Avent, Tempête de neige et Pokémon à bonnet","Abyss Mew, Royal Snowflakes, Christmas Star Pass, Advent calendar, Snowstorm and hatted Pokémon"),"spark"];
+ WSEC.push(["noel",WKM.noel[0],WKM.noel[0],"spark"]);try{WKNEW.add("noel")}catch(e){}
+ const T=(h,b)=>wsx(h,b),R=(h,r)=>tbl(h,r);
+ wkBody.noel=()=>`<p class="lead">${LS("La mise à jour de Noël : un exclusif de nuit, une escouade de fête, une saison 3 du pass sur trois étages et un mois de décembre plein d'événements. Tout se retrouve dans la fenêtre « Noël » (bouton en bas à droite).","The Christmas update: a night-time exclusive, a festive squad, a three-tier season 3 pass and a December full of events. Everything is in the « Christmas » window (bottom-right button).")}</p>
+ ${T("Mew Abysse",`<p>${LS("Exclusif Psy et Eau, 1050 / 5000. Il apparaît seulement la nuit (20 h à 6 h, heure de Paris), à partir de l'étage 12000, très rarement (environ 1 K.O. sur 40 000). Il fuit au bout de 20 secondes : il faut lancer une Master Ball. Dans l'équipe, il donne +30 % de chance de chromatique et de mutation la nuit.","Psychic and Water exclusive, 1050 / 5000. It only appears at night (8 pm to 6 am, Paris time), from floor 12000, very rarely (about 1 K.O. in 40,000). It flees after 20 seconds: throw a Master Ball. In the team, it gives +30% shiny and mutation chance at night.")}</p>`)}
+ ${T(LS("Escouade Flocons Royaux","Royal Snowflakes squad"),`<p>${LS("Flagadoss et Roigada (Eau et Glace, 850 / 5000). Trois quêtes de décembre, dans les Quêtes Pokémon :","Slowbro and Slowking (Water and Ice, 850 / 5000). Three December quests, in Pokémon quests:")}</p>`+R([LS("Quête","Quest"),LS("Objectif","Goal")],FLQ.map(x=>[LS(x.fr[0],x.en[0]),LS(x.fr[1],x.en[1])])))}
+ ${T(LS("Pass Étoile de Noël (saison 3)","Christmas Star Pass (season 3)"),`<p>${LS("100 niveaux sur trois étages. Le Premium et le Hyper s'obtiennent seulement au casino (Ticket Premium et Ticket Hyper). Les récompenses non récupérées du Pass Black ont été versées automatiquement.","100 levels on three tiers. Premium and Hyper are only in the casino (Premium Ticket and Hyper Ticket). Unclaimed Black Pass rewards were paid out automatically.")}</p>`+R([LS("Étage","Tier"),LS("Niveau 50","Level 50"),LS("Niveau 100","Level 100")],[["Normal","Fouinar Sucre d'Orge (×0,9)","Cadoizo Grelot (×1,2)"],["Premium","Cerfrovel Renne (×1,6)","Lokhlass Traîneau (×2,1)"],["Hyper","Regigigas Pôle Nord (×2,6)","Arceus Sapin (×3,2)"]])+`<p>${LS("Les chiffres entre parenthèses : puissance par rapport à Steelix Cristallin.","Numbers in brackets: power compared to Crystal Steelix.")}</p>`)}
+ ${T(LS("Casino : ticket Aurore Polaire","Casino: Polar Aurora ticket"),`<p>${LS("1 000 G le ticket. Ticket Hyper : 0,02 % (1 sur 5 000). Ticket Premium : 0,1 %. Aussi : Master Balls ×5, Capsules d'Or, objets et pièces.","1,000 G per ticket. Hyper Ticket: 0.02% (1 in 5,000). Premium Ticket: 0.1%. Also: Master Balls ×5, Gold Caps, items and coins.")}</p>`)}
+ ${T(LS("Événements de décembre","December events"),`<ul><li>${LS("<b>Calendrier de l'Avent</b> : une case par jour du 3 au 31 décembre, de plus en plus grosse. Les cases oubliées restent à ouvrir. Le 25 : Artikodin Flocon Rouge.","<b>Advent calendar</b>: one box a day from December 3 to 31, bigger every day. Missed boxes stay claimable. On the 25th: Red Snowflake Articuno.")}</li><li>${LS("<b>Tempête de neige</b> : samedis et dimanches de décembre. Plus de Pokémon Glace ; chaque boss Alpha lâche 1 paquet cadeau, chaque boss Oméga 3.","<b>Snowstorm</b>: December Saturdays and Sundays. More Ice Pokémon; each Alpha boss drops 1 gift box, each Omega boss 3.")}</li><li>${LS("<b>Boost Chocolat chaud</b> : samedi 5 et dimanche 6 décembre, XP du pass ×2.","<b>Hot Chocolate boost</b>: Saturday 5 and Sunday 6 December, pass XP ×2.")}</li><li>${LS("<b>Pokémon à bonnet</b> : environ 1 Pokémon sauvage sur 45 porte un bonnet. Chaque nouvelle espèce à bonnet : +0,2 % de dégâts (jusqu'à +60 %) et un paquet cadeau.","<b>Hatted Pokémon</b>: about 1 wild Pokémon in 45 wears a hat. Each new hatted species: +0.2% damage (up to +60%) and a gift box.")}</li></ul>`)}`;
+}}catch(e){console.warn("wiki noel",e)}
 }catch(e){console.warn("v4.0.0",e)}})()</script><style id="gdx-css">
 /* ===== Guildes : refonte (maquette A) ===== */
 .gdx,.gdx-two{--gi:#f2f9ff;--gs:#b9d4e8;--gl:#4d86ad;--gin:#0f2438;--gdp:#081624;--gy:#ffd23f;--gg:#7ef0a8}
