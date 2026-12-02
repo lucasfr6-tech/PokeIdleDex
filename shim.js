@@ -8,8 +8,8 @@
  if(!uid||!tok){uid="u"+rnd(10);tok=rnd(24);ls("pid_uid",uid);ls("pid_tok",tok)}
  var up=null,upT=0;
  function tf(u,o,ms){o=o||{};if(window.AbortController){var c=new AbortController(),t=setTimeout(function(){c.abort()},ms||15000);o.signal=c.signal;return fetch(u,o).then(function(r){clearTimeout(t);return r},function(e){clearTimeout(t);throw e})}return fetch(u,o)}
- function ping(){if(up===true)return Promise.resolve(true);if(up===false&&Date.now()-upT<15000)return Promise.resolve(false);return tf(API+"/api/health",{cache:"no-store"},8000).then(function(r){return r.json()}).then(function(j){up=!!(j&&j.ok);upT=Date.now();return up}).catch(function(){up=false;upT=Date.now();return false})}
- function jget(u){return tf(API+u,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+ function ping(){if(up===true)return Promise.resolve(true);if(up===false&&Date.now()-upT<15000)return Promise.resolve(false);var h=function(ms){return tf(API+"/api/health",{cache:"no-store"},ms).then(function(r){return r.json()}).then(function(j){return !!(j&&j.ok)})};return h(12000).catch(function(){return new Promise(function(r){setTimeout(r,1500)}).then(function(){return h(25000)})}).then(function(ok){up=ok;upT=Date.now();return up}).catch(function(){up=false;upT=Date.now();return false})}
+ function jget(u){var L=/[?&]lim=(\d+)/.exec(u),ms=L&&+L[1]>=500?45000:20000;return tf(API+u,{cache:"no-store"},ms).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
  function mkDoc(id,d){return{id:id,exists:!!d,data:function(){return d?JSON.parse(JSON.stringify(d)):undefined},metadata:{}}}
  function Q(col,f,ob,lim){
   var q={where:function(a,op,v){return Q(col,[a,v,op],ob,lim)},orderBy:function(a,dir){return Q(col,f,[a,dir||"asc"],lim)},limit:function(n){return Q(col,f,ob,n)},

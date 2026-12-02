@@ -506,7 +506,7 @@ http.createServer((req,res)=>{
   const col=db[m[2]];
   if(m[1]=='c'&&req.method=='GET'){
    if(limited(ip,240)){send(res,429,{e:'rate'});return}
-   const HID={lb:1,pvp:1,wb:1,glm:1}; /* la Tour n'est jamais masquee : tous les joueurs y apparaissent */let L=Object.keys(col).filter(id=>!(HID[m[2]]&&hidden(id))).map(id=>({id,d:col[id].d}));
+   const HID={lb:1,pvp:1,wb:1,glm:1}; /* la Tour n'est jamais masquee : tous les joueurs y apparaissent *//* les membres d'une guilde se voient toujours entre eux (sinon un joueur masqué perd sa guilde) */const gq=m[2]=='glm'&&u.searchParams.get('f')=='g';let L=Object.keys(col).filter(id=>!(HID[m[2]]&&!gq&&hidden(id))).map(id=>({id,d:col[id].d}));
    const f=u.searchParams.get('f'),v=u.searchParams.get('v');
    if(f){if(u.searchParams.get('op')=='ac')L=L.filter(x=>x.d&&Array.isArray(x.d[f])&&x.d[f].map(String).includes(v));else L=L.filter(x=>String(x.d&&x.d[f])===v)}
    const ob=u.searchParams.get('ob');
