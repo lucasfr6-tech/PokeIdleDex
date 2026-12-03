@@ -4421,7 +4421,7 @@ setTimeout(window.pidSpHide,10000)})()</script>
   document.body.appendChild(d);var bx=document.getElementById("pidbootx");if(bx)bx.onclick=function(){d.remove()};document.getElementById("pidbootr").onclick=function(){try{var u=new URL(location.href);u.searchParams.set("_v",String(Date.now()));location.replace(u.href)}catch(e){location.reload()}};report()}
  window.addEventListener("load",function(){setTimeout(show,15000)});setTimeout(show,30000);
 }catch(e){}})();</script>
-<script>(function(){var ok=!!(window.Promise&&window.fetch&&Object.assign&&window.CSS&&CSS.supports&&CSS.supports("display","grid")&&CSS.supports("--a","0"));if(!ok){window.PID_OLD=1;document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.id="pidb";d.innerHTML="<div><h2>Navigateur trop ancien</h2><p>PokeIdleDex a besoin d'un navigateur récent (Chrome, Edge, Firefox ou Safari à jour).</p></div>";document.body.appendChild(d)})}})()</script><script>window.PID_BUILD="pid-v470-20261203h"</script><script>window.PID_API="https://api.pokeidledex.com";/* adresse du serveur en ligne */
+<script>(function(){var ok=!!(window.Promise&&window.fetch&&Object.assign&&window.CSS&&CSS.supports&&CSS.supports("display","grid")&&CSS.supports("--a","0"));if(!ok){window.PID_OLD=1;document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.id="pidb";d.innerHTML="<div><h2>Navigateur trop ancien</h2><p>PokeIdleDex a besoin d'un navigateur récent (Chrome, Edge, Firefox ou Safari à jour).</p></div>";document.body.appendChild(d)})}})()</script><script>window.PID_BUILD="pid-v470-20261203i"</script><script>window.PID_API="https://api.pokeidledex.com";/* adresse du serveur en ligne */
 </script><script>/* Le jeu continue à pleine vitesse quand l'onglet est en arrière-plan : les minuteurs du navigateur y sont ralentis (jusqu'à 1 fois par minute),
  on les fait donc aussi battre par un Worker (non ralenti). Chaque minuteur garde un garde-fou pour ne jamais tourner deux fois d'affilée trop vite. */
 (function(){try{if(window.PID_BGT||typeof Worker!="function"||typeof Blob!="function"||!window.URL||!URL.createObjectURL)return;window.PID_BGT=1;
@@ -4435,7 +4435,7 @@ setTimeout(window.pidSpHide,10000)})()</script>
   var h=nsi(r.run,ms);R.set(h,r);return h};
  window.clearInterval=function(h){R.delete(h);return nci(h)};
  document.addEventListener("visibilitychange",sync);window.addEventListener("pagehide",function(){});sync()}catch(e){}})();
-</script><script src="shim.js?v=pid-v470-20261203h"></script><script>
+</script><script src="shim.js?v=pid-v470-20261203i"></script><script>
 /* ============ ICÔNES (SVG dessinées, aucun emoji) ============ */
 const IP={
 sword:'<path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/>',
@@ -21022,9 +21022,12 @@ try{const HG="5b0af359caf01ae5795243ed60b86fd21b0e779b8d2507ad07cbcdaaab171ca4",
 /* 3 décembre 2026 : remise à zéro du pass saison 3 pour tout le monde (bug de l'XP perdue au rechargement).
    Une seule fois par sauvegarde : XP et récompenses réclamées à zéro (Premium et Hyper gardés), les 6 Pokémon de Noël du pass retirés, +3 000 gemmes. */
 const BPR3_T=Date.UTC(2026,11,3,19,0,0),BPR3_IDS=[90036,90037,90038,90039,90040,90041];
+const BPR3K=()=>{const k=["pid_bpr3:"+(typeof SK=="string"?SK:"x")];try{const a=localStorage.getItem("pid_acc");if(a)k.push("pid_bpr3a:"+String(a).toLowerCase())}catch(e){}return k};
 function bpr3Apply(){try{if(!G||G.bpr3||Date.now()<BPR3_T||BPSEASON<3)return;
+ /* déjà fait sur cet appareil ou ce compte (sauvegarde de secours, synchro d'un autre appareil…) : on ne recommence jamais */
+ try{if(BPR3K().some(k=>localStorage.getItem(k))){G.bpr3=1;save();return}}catch(e){}
  const B=BPS(),est=(G.ko|0)>100||(B.xp|0)>0||BPR3_IDS.some(i=>G.col&&G.col[i]);
- G.bpr3=1;B.xp=0;B.f={};B.p={};B.h={};
+ G.bpr3=1;try{BPR3K().forEach(k=>localStorage.setItem(k,"1"))}catch(e){}B.xp=0;B.f={};B.p={};B.h={};
  const rm=new Set();BPR3_IDS.forEach(id=>{if(G.col&&G.col[id]){const c=G.col[id];if(c.it&&IT[c.it])G.inv[c.it]=(G.inv[c.it]||0)+1;delete G.col[id];rm.add(id)}if(G.dx)delete G.dx[id];try{PWC.delete(id)}catch(e){}});
  if(rm.size){const f=a=>Array.isArray(a)?a.filter(i=>!rm.has(+i)):a;
   if(Array.isArray(G.fav))G.fav=G.fav.map(i=>rm.has(+i)?0:i);for(const k of["ld","av"])if(rm.has(+G[k]))G[k]=0;
@@ -21033,6 +21036,7 @@ function bpr3Apply(){try{if(!G||G.bpr3||Date.now()<BPR3_T||BPSEASON<3)return;
   if(G.trn&&rm.has(+G.trn.i))G.trn.i=0;try{if(rm.has(+OPEN))OPEN=null}catch(e){}IDC=null}
  let gift=0;if(est){gift=3000;G.gem=(G.gem||0)+gift}save();
  setTimeout(()=>{try{toast(LS("Pass de combat remis à zéro pour tout le monde"+(gift?" : +3 000 gemmes offertes !":"."),"Battle pass reset for everyone"+(gift?": +3,000 free gems!":".")));show()}catch(e){}},2500)}catch(e){console.warn("bpr3",e)}}
+setInterval(()=>{try{if(G&&G.bpr3)BPR3K().forEach(k=>{if(!localStorage.getItem(k))localStorage.setItem(k,"1")})}catch(e){}},2000);
 setTimeout(bpr3Apply,1500);setInterval(bpr3Apply,3000);
 }catch(e){console.warn("v4.0.0",e)}})()</script><style id="gdx-css">
 /* ===== Guildes : refonte (maquette A) ===== */
