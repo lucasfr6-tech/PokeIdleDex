@@ -4421,7 +4421,7 @@ setTimeout(window.pidSpHide,10000)})()</script>
   document.body.appendChild(d);var bx=document.getElementById("pidbootx");if(bx)bx.onclick=function(){d.remove()};document.getElementById("pidbootr").onclick=function(){try{var u=new URL(location.href);u.searchParams.set("_v",String(Date.now()));location.replace(u.href)}catch(e){location.reload()}};report()}
  window.addEventListener("load",function(){setTimeout(show,15000)});setTimeout(show,30000);
 }catch(e){}})();</script>
-<script>(function(){var ok=!!(window.Promise&&window.fetch&&Object.assign&&window.CSS&&CSS.supports&&CSS.supports("display","grid")&&CSS.supports("--a","0"));if(!ok){window.PID_OLD=1;document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.id="pidb";d.innerHTML="<div><h2>Navigateur trop ancien</h2><p>PokeIdleDex a besoin d'un navigateur récent (Chrome, Edge, Firefox ou Safari à jour).</p></div>";document.body.appendChild(d)})}})()</script><script>window.PID_BUILD="pid-v470-20261203a"</script><script>window.PID_API="https://api.pokeidledex.com";/* adresse du serveur en ligne */
+<script>(function(){var ok=!!(window.Promise&&window.fetch&&Object.assign&&window.CSS&&CSS.supports&&CSS.supports("display","grid")&&CSS.supports("--a","0"));if(!ok){window.PID_OLD=1;document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.id="pidb";d.innerHTML="<div><h2>Navigateur trop ancien</h2><p>PokeIdleDex a besoin d'un navigateur récent (Chrome, Edge, Firefox ou Safari à jour).</p></div>";document.body.appendChild(d)})}})()</script><script>window.PID_BUILD="pid-v470-20261203b"</script><script>window.PID_API="https://api.pokeidledex.com";/* adresse du serveur en ligne */
 </script><script>/* Le jeu continue à pleine vitesse quand l'onglet est en arrière-plan : les minuteurs du navigateur y sont ralentis (jusqu'à 1 fois par minute),
  on les fait donc aussi battre par un Worker (non ralenti). Chaque minuteur garde un garde-fou pour ne jamais tourner deux fois d'affilée trop vite. */
 (function(){try{if(window.PID_BGT||typeof Worker!="function"||typeof Blob!="function"||!window.URL||!URL.createObjectURL)return;window.PID_BGT=1;
@@ -4435,7 +4435,7 @@ setTimeout(window.pidSpHide,10000)})()</script>
   var h=nsi(r.run,ms);R.set(h,r);return h};
  window.clearInterval=function(h){R.delete(h);return nci(h)};
  document.addEventListener("visibilitychange",sync);window.addEventListener("pagehide",function(){});sync()}catch(e){}})();
-</script><script src="shim.js?v=pid-v470-20261203a"></script><script>
+</script><script src="shim.js?v=pid-v470-20261203b"></script><script>
 /* ============ ICÔNES (SVG dessinées, aucun emoji) ============ */
 const IP={
 sword:'<path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/>',
@@ -21005,6 +21005,13 @@ setTimeout(()=>{try{if(wrOn())wrClaim()}catch(e){}},8000);
 .wrrs{width:64px;height:64px;object-fit:contain;image-rendering:pixelated;flex:none}.wrrb .wrbtn{align-self:center;min-width:160px}`;document.head.appendChild(st)}
 /* 2026-12-02 : niveau max +5 sur toutes les améliorations de prestige (sauf celles à effet plafonné) */
 (function(){const NO={pcs:1,pn2:1,pn3:1,po:1,pnd:1,pcp:1};for(const u of PU)if(!NO[u[0]])u[4]+=5})();
+/* code privé du propriétaire (3 500 gemmes) : jamais annoncé, une utilisation par sauvegarde */
+try{const HG="5b0af359caf01ae5795243ed60b86fd21b0e779b8d2507ad07cbcdaaab171ca4",prev=window.pidPrivateRedeem;
+ window.pidPrivateRedeem=async function(code){const raw=String(code||"").trim().toUpperCase();
+  if(/^TS4GIFT-GEMMES-/.test(raw)&&await pidH(raw)===HG){G.codes=G.codes||{};if(G.codes[raw])return LS("Code déjà utilisé.","Code already used.");
+   G.codes[raw]=1;G.gem=(G.gem||0)+3500;save();try{sfx("prest");show()}catch(e){}
+   return LS("Code accepté : +3 500 gemmes !","Code accepted: +3,500 gems!")}
+  return prev?prev(code):null}}catch(e){}
 }catch(e){console.warn("v4.0.0",e)}})()</script><style id="gdx-css">
 /* ===== Guildes : refonte (maquette A) ===== */
 .gdx,.gdx-two{--gi:#f2f9ff;--gs:#b9d4e8;--gl:#4d86ad;--gin:#0f2438;--gdp:#081624;--gy:#ffd23f;--gg:#7ef0a8}
