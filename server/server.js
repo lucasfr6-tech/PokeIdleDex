@@ -229,6 +229,48 @@ function actAccept(uid,ev){
  const p=db.lb[uid].d,mf=+ev.mf||0,hfv=['','normal','heat','wash','frost','fan','mow','altered','origin'].includes(ev.hfv)?ev.hfv:'';
  return actAdd({kind:ev.kind,uid,n:actName(p),tt:/^[a-z0-9_-]{1,32}$/i.test(String(p.tt||''))?p.tt:'t0',p:id,sh:ev.sh?1:0,mi,zi,hf:ev.hf?1:0,hfv,mf:Number.isInteger(mf)&&mf>=10001&&mf<=11000?mf:0},uid+':'+ev.k)}
 
+/* Échange de cartes holo entre amis : Normale et Holo seulement, doubles seulement, même rareté, pas d'exclusifs,
+   amis depuis 3 jours, 3 échanges par jour, double confirmation puis 5 secondes pour annuler. Les cartes vivent dans la sauvegarde :
+   le serveur vérifie les listes publiées par les joueurs et arbitre l'échange, chaque jeu applique ensuite sa moitié. */
+const TR_DAYS=3*864e5,TR_MAX=3,TR_CANCEL=5000,TR_OPEN=864e5;
+if(!db.trd)db.trd={};if(!db.trl)db.trl={};
+if(!db.frs){db.frs={};try{for(const a in db.fr)for(const b of ((db.fr[a].d&&db.fr[a].d.f)||[]))if(a<b&&dmFr(a,b))db.frs[a+'.'+b]=1}catch(e){}dirty=1}
+const trPair=(a,b)=>a<b?a+'.'+b:b+'.'+a;
+function trSince(a,b){if(!dmFr(a,b))return 0;const k=trPair(a,b);if(!db.frs[k]){db.frs[k]=Date.now();dirty=1}return db.frs[k]}
+const trDay=t=>Math.floor((t+36e5)/864e5);
+function trTick(t){if(t.st==='lock'&&Date.now()>=t.tc+TR_CANCEL){t.st='done';dirty=1}if(t.st==='open'&&Date.now()-t.t>TR_OPEN){t.st='x';t.why='exp';dirty=1}return t}
+function trCount(uid){const d=trDay(Date.now());let n=0;for(const k in db.trd){const t=trTick(db.trd[k]);if((t.a===uid||t.b===uid)&&(t.st==='lock'||t.st==='done')&&trDay(t.tc)===d)n++}return n}
+function trClean(){const n=Date.now();for(const k in db.trd){const t=trTick(db.trd[k]);if((t.st==='done'||t.st==='x')&&n-(t.tc||t.t)>7*864e5)delete db.trd[k]}}
+setInterval(trClean,36e5);
+const trCardOk=c=>Array.isArray(c)&&Number.isInteger(c[0])&&c[0]>=1&&c[0]<9e4&&(c[1]===0||c[1]===1);
+const trDup=(uid,c)=>{const L=db.trl[uid];return !!L&&Array.isArray(L.d)&&L.d.some(x=>x[0]===c[0]&&x[1]===c[1]&&x[2]>=2)};
+const trOwns=(uid,id)=>{const L=db.trl[uid];return !!L&&Array.isArray(L.o)&&L.o.includes(id)};
+const trOut=(t,uid)=>({id:t.id,me:t.a===uid?'a':'b',w:t.a===uid?t.b:t.a,wn:(db.lb[t.a===uid?t.b:t.a]&&actName(db.lb[t.a===uid?t.b:t.a].d))||'',ga:t.ga,gb:t.gb,st:t.st,ka:t.ka,kb:t.kb,t:t.t,tc:t.tc||0,left:t.st==='lock'?Math.max(0,t.tc+TR_CANCEL-Date.now()):0,ack:t.ack&&t.ack[uid]?1:0,why:t.why||''});
+function trApi(act,uid,d){
+ if(act==='pub'){const o=Array.isArray(d.o)?d.o.filter(x=>Number.isInteger(x)&&x>0&&x<2e5).slice(0,4000):[];const dp=Array.isArray(d.d)?d.d.filter(x=>Array.isArray(x)&&trCardOk([x[0],x[1]])&&Number.isInteger(x[2])&&x[2]>=2&&x[2]<1e6).slice(0,1500).map(x=>[x[0],x[1],x[2]]):[];
+  db.trl[uid]={o,d:dp,t:Date.now()};dirty=1;return [200,{ok:1}]}
+ if(act==='get'){const L=[];for(const k in db.trd){const t=trTick(db.trd[k]);if(t.a!==uid&&t.b!==uid)continue;if(t.st==='x'&&Date.now()-(t.tx||t.t)>864e5)continue;if(t.st==='done'&&t.ack&&t.ack[uid]&&Date.now()-t.tc>864e5)continue;L.push(trOut(t,uid))}
+  const out={ok:1,tr:L.sort((a,b)=>b.t-a.t).slice(0,30),n:trCount(uid),max:TR_MAX};
+  const w=String(d.with||'');if(ID.test(w)&&w!==uid){const since=trSince(uid,w);out.fr=since?{since,ok:Date.now()-since>=TR_DAYS?1:0,wait:Math.max(0,since+TR_DAYS-Date.now())}:null;out.wn=trCount(w);
+   const mine=(db.trl[uid]&&db.trl[uid].d)||[],theirs=(db.trl[w]&&db.trl[w].d)||[];out.pub=!!db.trl[w];
+   out.mine=mine.filter(x=>trOwns(w,x[0]));out.theirs=theirs.filter(x=>trOwns(uid,x[0]))}
+  return [200,out]}
+ if(act==='new'){const w=String(d.to||'');if(!ID.test(w)||w===uid)return [400,{e:'to'}];const g=d.g,x=d.w;if(!trCardOk(g)||!trCardOk(x)||g[1]!==x[1]||g[0]===x[0])return [400,{e:'card'}];
+  const since=trSince(uid,w);if(!since)return [403,{e:'friends'}];if(Date.now()-since<TR_DAYS)return [403,{e:'young',wait:since+TR_DAYS-Date.now()}];
+  if(trCount(uid)>=TR_MAX||trCount(w)>=TR_MAX)return [429,{e:'day'}];
+  if(!trDup(uid,g)||!trDup(w,x))return [409,{e:'dup'}];if(!trOwns(w,g[0])||!trOwns(uid,x[0]))return [409,{e:'own'}];
+  for(const k in db.trd){const t=trTick(db.trd[k]);if(t.st==='open'&&((t.a===uid&&t.b===w)||(t.a===w&&t.b===uid)))return [409,{e:'busy'}]}
+  const id=rid('T');db.trd[id]={id,a:uid,b:w,ga:[g[0],g[1]],gb:[x[0],x[1]],st:'open',ka:1,kb:0,t:Date.now(),tc:0,ack:{}};dirty=1;return [200,{ok:1,id}]}
+ const t=db.trd[String(d.id||'')];if(!t||(t.a!==uid&&t.b!==uid))return [404,{e:'trade'}];trTick(t);
+ if(act==='ok'){if(t.st!=='open')return [409,{e:'st'}];if(t.b!==uid)return [403,{e:'side'}];
+  if(trCount(t.a)>=TR_MAX||trCount(t.b)>=TR_MAX)return [429,{e:'day'}];if(!trDup(t.a,t.ga)||!trDup(t.b,t.gb))return [409,{e:'dup'}];
+  t.kb=1;t.st='lock';t.tc=Date.now();dirty=1;return [200,{ok:1,t:trOut(t,uid)}]}
+ if(act==='x'){if(t.st==='open'||(t.st==='lock'&&Date.now()<t.tc+TR_CANCEL)){t.st='x';t.tx=Date.now();t.why=t.a===uid?'xa':'xb';dirty=1;return [200,{ok:1}]}return [409,{e:'st'}]}
+ if(act==='ack'){if(t.st!=='done')return [409,{e:'st'}];t.ack=t.ack||{};t.ack[uid]=1;dirty=1;
+  const L=db.trl[uid];if(L&&Array.isArray(L.d)){const mineG=t.a===uid?t.ga:t.gb,got=t.a===uid?t.gb:t.ga;const e=L.d.find(x=>x[0]===mineG[0]&&x[1]===mineG[1]);if(e)e[2]--;L.d=L.d.filter(x=>x[2]>=2);if(!L.o.includes(got[0]))L.o.push(got[0])}
+  return [200,{ok:1}]}
+ return [404,{e:'act'}]}
+
 http.createServer((req,res)=>{
  const u=new URL(req.url,'http://x'),ip=(req.headers['x-forwarded-for']||req.socket.remoteAddress||'').split(',')[0].trim();
  if(req.method=='OPTIONS'){send(res,204,{});return}
@@ -240,6 +282,11 @@ http.createServer((req,res)=>{
     const uid=mkAuth(d.uid,req.headers['x-token']);if(!uid||hidden(uid)){send(res,403,{e:'auth'});return}if(limited(uid+'activity',10)){send(res,429,{e:'rate'});return}
     if(!Array.isArray(d.events)||d.events.length>6){send(res,400,{e:'events'});return}let accepted=0;for(const e of d.events)if(actAccept(uid,e))accepted++;send(res,200,{ok:1,accepted})});return}
   send(res,405,{e:'method'});return}
+ if(u.pathname.startsWith('/api/trade/')&&req.method==='POST'){
+  const act=u.pathname.slice(11);if(limited(ip+'trade',120)){send(res,429,{e:'rate'});return}let body='';req.on('data',c=>{body+=c;if(body.length>60000)req.destroy()});
+  req.on('end',()=>{let d;try{d=JSON.parse(body)}catch(e){send(res,400,{e:'json'});return}if(!d||typeof d!='object'||!epOk(d)){send(res,409,{e:'ep'});return}
+   const uid=mkAuth(d.uid,req.headers['x-token']);if(!uid||hidden(uid)){send(res,403,{e:'auth'});return}if(limited(uid+'trade',60)){send(res,429,{e:'rate'});return}
+   let r;try{r=trApi(act,uid,d)}catch(e){r=[500,{e:'err'}]}send(res,r[0],r[1])});return}
  if(u.pathname==='/api/activity/cheer'&&req.method==='POST'){
   if(limited(ip+'activity-cheer',60)){send(res,429,{e:'rate'});return}let body='';req.on('data',c=>{body+=c;if(body.length>2000)req.destroy()});
   req.on('end',()=>{let d;try{d=JSON.parse(body)}catch(e){send(res,400,{e:'json'});return}if(!d||!epOk(d)){send(res,409,{e:'ep'});return}
