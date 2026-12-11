@@ -212,7 +212,17 @@ function actBossState(k){
  const hp=Math.round(Math.min(1e15,Math.max(1e6,rows.reduce((n,x)=>n+clamp(x.pa)*(1+.03*Math.max(0,thresholds.filter(t=>clamp(x.d)>=t).length-1)),0)*11)));
  return {dead:!!rows.length&&total>=hp,total,hp}}
 function actBossChanged(k,before){if(!k||!before||before.dead||db.activity.boss[k])return;const now=actBossState(k);if(!now.dead)return;db.activity.boss[k]=Date.now();const keys=Object.keys(db.activity.boss);if(keys.length>50)keys.sort((a,b)=>db.activity.boss[b]-db.activity.boss[a]).slice(40).forEach(k=>delete db.activity.boss[k]);actAdd({kind:'worldboss',uid:'server',n:'Communauté',cycle:String(k).slice(0,64)},'boss:'+k)}
+/* Annonces des captures très rares : une par joueur, par Pokémon et par chromatique ; les félicitations sont comptées une fois par joueur. */
+const ACT_LEG=new Set([90034,90043,90044,90045]);
+function actLegend(uid,ev){
+ const id=+ev.id;if(!ACT_LEG.has(id))return false;const p=db.lb[uid]&&db.lb[uid].d;if(!p)return false;
+ return actAdd({kind:'legend',uid,n:actName(p),tt:/^[a-z0-9_-]{1,32}$/i.test(String(p.tt||''))?p.tt:'t0',p:id,sh:ev.sh?1:0,mi:0,zi:0,hf:0,hfv:'',mf:0,ch:0,cu:[]},'legend:'+uid+':'+id+(ev.sh?'s':''))}
+function actCheer(uid,eid){
+ const e=db.activity.events.find(x=>x.id===eid);if(!e||e.kind!=='legend'||e.uid===uid||Date.now()-e.t>864e5)return null;
+ e.cu=Array.isArray(e.cu)?e.cu:[];if(!e.cu.includes(uid)){if(e.cu.length>=2000)return e.ch|0;e.cu.push(uid);e.ch=e.cu.length;dirty=1}return e.ch|0}
+const actOut=x=>{if(x.kind!=='legend')return x;const o=Object.assign({},x);const cu=Array.isArray(x.cu)?x.cu:[];o.cn=cu.slice(-8).map(id=>db.lb[id]&&db.lb[id].d?actName(db.lb[id].d):'').filter(Boolean);delete o.cu;return o};
 function actAccept(uid,ev){
+ if(ev&&ev.kind==='legend'&&/^[a-z0-9_-]{8,80}$/i.test(String(ev.k||'')))return actLegend(uid,ev);
  if(!ev||!['shiny','mutation','size'].includes(ev.kind)||!/^[a-z0-9_-]{8,80}$/i.test(String(ev.k||'')))return false;
  const id=+ev.id,mi=+ev.mi,zi=+ev.zi;if(!Number.isInteger(id)||!((id>=1&&id<=1025)||(id>=90001&&id<=90099))||!Number.isInteger(mi)||mi<0||mi>11||!Number.isInteger(zi)||zi<0||zi>7)return false;
  if(ev.kind==='shiny'&&!ev.sh||ev.kind==='mutation'&&!ACT_RARE.has(mi)||ev.kind==='size'&&zi<4)return false;
@@ -223,13 +233,18 @@ http.createServer((req,res)=>{
  const u=new URL(req.url,'http://x'),ip=(req.headers['x-forwarded-for']||req.socket.remoteAddress||'').split(',')[0].trim();
  if(req.method=='OPTIONS'){send(res,204,{});return}
  if(u.pathname==='/api/activity'){
-  if(req.method==='GET'){if(limited(ip+'activity-read',240)){send(res,429,{e:'rate'});return}send(res,200,{ok:1,events:db.activity.events.filter(x=>Date.now()-x.t<7*864e5&&(x.uid==='server'||!hidden(x.uid))).slice(0,35)});return}
+  if(req.method==='GET'){if(limited(ip+'activity-read',240)){send(res,429,{e:'rate'});return}send(res,200,{ok:1,events:db.activity.events.filter(x=>Date.now()-x.t<7*864e5&&(x.uid==='server'||!hidden(x.uid))).slice(0,35).map(actOut)});return}
   if(req.method==='POST'){
    if(limited(ip+'activity-post',60)){send(res,429,{e:'rate'});return}let body='';req.on('data',c=>{body+=c;if(body.length>8000)req.destroy()});
    req.on('end',()=>{let d;try{d=JSON.parse(body)}catch(e){send(res,400,{e:'json'});return}if(!d||!epOk(d)){send(res,409,{e:'ep'});return}
     const uid=mkAuth(d.uid,req.headers['x-token']);if(!uid||hidden(uid)){send(res,403,{e:'auth'});return}if(limited(uid+'activity',10)){send(res,429,{e:'rate'});return}
     if(!Array.isArray(d.events)||d.events.length>6){send(res,400,{e:'events'});return}let accepted=0;for(const e of d.events)if(actAccept(uid,e))accepted++;send(res,200,{ok:1,accepted})});return}
   send(res,405,{e:'method'});return}
+ if(u.pathname==='/api/activity/cheer'&&req.method==='POST'){
+  if(limited(ip+'activity-cheer',60)){send(res,429,{e:'rate'});return}let body='';req.on('data',c=>{body+=c;if(body.length>2000)req.destroy()});
+  req.on('end',()=>{let d;try{d=JSON.parse(body)}catch(e){send(res,400,{e:'json'});return}if(!d||!epOk(d)){send(res,409,{e:'ep'});return}
+   const uid=mkAuth(d.uid,req.headers['x-token']);if(!uid||hidden(uid)){send(res,403,{e:'auth'});return}if(limited(uid+'cheer',20)){send(res,429,{e:'rate'});return}
+   const ch=actCheer(uid,String(d.id||'').slice(0,40));if(ch===null){send(res,404,{e:'event'});return}send(res,200,{ok:1,ch})});return}
 
 /* suggestions et bugs : tout joueur connecte peut envoyer ; seul le proprietaire (SUG_PID) peut les lire */
  if(u.pathname.startsWith('/api/sug/')&&req.method=='POST'){
