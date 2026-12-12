@@ -10,3 +10,5 @@
 - Nouvel événement : l'ajouter aussi au calendrier (tableau `EVTS` dans `index.html`, dates incluses au format AAAA-MM-JJ).
 
 - **Codes cadeaux et codes privés : ne pas les annoncer dans le journal ni dans l’onglet Mise à jour sans autorisation explicite du propriétaire. Cette exception prime sur la consigne générale de journaliser chaque modification. Les codes peuvent être créés et activés sans annonce publique.**
+
+- **Journal illustré** : chaque nouveauté importante a une image 16:9 (960×540, `img/maj/<clé>.webp`, sprites du jeu sur une scène, pas de capture d’écran) et une entrée dans `MZI` (`"AAAA-MM-JJ|titre FR":{i:clé,w:[[lieu FR,lieu EN],…],top:1-4,go:…}`) à côté du code du journal. L’image de la version va dans `MZV` (clé = titre FR de la version). Sans entrée, la nouveauté reste en texte dans « Corrections et petits réglages ».
