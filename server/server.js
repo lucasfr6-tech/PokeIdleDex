@@ -106,7 +106,7 @@ const susp=sv=>{let G;try{G=JSON.parse(sv)}catch(e){return[]}if(!G||typeof G!='o
  const m=n(G.m),gain=n(G.gain);
  if(!isFinite(m)||m<0||m>gain*100+5e9)r.push('pieces '+m.toExponential(2)+' pour '+gain.toExponential(2)+' gagnes');
  const k=Math.floor(n(G.bf)/8),pts=k*k+4*k,pt=Math.max(n(G.pp),n(G.pt));
- if(pt>300*Math.max(1,n(G.st))*Math.max(pts,5)+50)r.push('prestige '+pt+' points pour '+n(G.st)+' prestige(s), etage max '+n(G.bf));
+ if(pt>300*Math.max(1,n(G.st))*Math.max(pts,5)+6e6)/* +6 M : points de prestige offerts par les codes cadeaux (5.5.0 : 5 M) */r.push('prestige '+pt+' points pour '+n(G.st)+' prestige(s), etage max '+n(G.bf));
  const ids=Object.keys(col),sh=ids.filter(i=>col[i]&&col[i].sh).length,mu=ids.filter(i=>col[i]&&col[i].mi>0).length;
  if(n(G.mut)>n(G.caps)*.5+5)r.push('mutations '+n(G.mut)+' pour '+n(G.caps)+' captures');
  if(sh>n(G.mut)+40||mu>n(G.mut)+40)r.push('chromatiques/mutes possedes '+sh+'/'+mu+' pour '+n(G.mut)+' mutations captees');
