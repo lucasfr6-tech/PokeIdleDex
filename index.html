@@ -4421,7 +4421,7 @@ setTimeout(window.pidSpHide,10000)})()</script>
   document.body.appendChild(d);var bx=document.getElementById("pidbootx");if(bx)bx.onclick=function(){d.remove()};document.getElementById("pidbootr").onclick=function(){try{var u=new URL(location.href);u.searchParams.set("_v",String(Date.now()));location.replace(u.href)}catch(e){location.reload()}};report()}
  window.addEventListener("load",function(){setTimeout(show,15000)});setTimeout(show,30000);
 }catch(e){}})();</script>
-<script>(function(){var ok=!!(window.Promise&&window.fetch&&Object.assign&&window.CSS&&CSS.supports&&CSS.supports("display","grid")&&CSS.supports("--a","0"));if(!ok){window.PID_OLD=1;document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.id="pidb";d.innerHTML="<div><h2>Navigateur trop ancien</h2><p>PokeIdleDex a besoin d'un navigateur récent (Chrome, Edge, Firefox ou Safari à jour).</p></div>";document.body.appendChild(d)})}})()</script><script>window.PID_BUILD="pid-v550-20261214a"</script><script>window.PID_API="https://api.pokeidledex.com";/* adresse du serveur en ligne */
+<script>(function(){var ok=!!(window.Promise&&window.fetch&&Object.assign&&window.CSS&&CSS.supports&&CSS.supports("display","grid")&&CSS.supports("--a","0"));if(!ok){window.PID_OLD=1;document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.id="pidb";d.innerHTML="<div><h2>Navigateur trop ancien</h2><p>PokeIdleDex a besoin d'un navigateur récent (Chrome, Edge, Firefox ou Safari à jour).</p></div>";document.body.appendChild(d)})}})()</script><script>window.PID_BUILD="pid-v550-20261214b"</script><script>window.PID_API="https://api.pokeidledex.com";/* adresse du serveur en ligne */
 </script><script>/* Le jeu continue à pleine vitesse quand l'onglet est en arrière-plan : les minuteurs du navigateur y sont ralentis (jusqu'à 1 fois par minute),
  on les fait donc aussi battre par un Worker (non ralenti). Chaque minuteur garde un garde-fou pour ne jamais tourner deux fois d'affilée trop vite. */
 (function(){try{if(window.PID_BGT||typeof Worker!="function"||typeof Blob!="function"||!window.URL||!URL.createObjectURL)return;window.PID_BGT=1;
@@ -4435,7 +4435,7 @@ setTimeout(window.pidSpHide,10000)})()</script>
   var h=nsi(r.run,ms);R.set(h,r);return h};
  window.clearInterval=function(h){R.delete(h);return nci(h)};
  document.addEventListener("visibilitychange",sync);window.addEventListener("pagehide",function(){});sync()}catch(e){}})();
-</script><script src="shim.js?v=pid-v550-20261214a"></script><script>
+</script><script src="shim.js?v=pid-v550-20261214b"></script><script>
 /* ============ ICÔNES (SVG dessinées, aucun emoji) ============ */
 const IP={
 sword:'<path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/>',
@@ -5235,7 +5235,7 @@ function itxt(it){const L=LS,TY=t=>L(TFR[t],t[0].toUpperCase()+t.slice(1)),SE=["
  if(h.ot)o.push(L("Porteur de type ","Holder becomes ")+TY(h.ot)+L(""," type"));
  if(h.sp)o.push(L("Réservé à : ","Reserved for: ")+h.sp.map(i=>I(i).n).join(", "));return o.join(" · ")}
 function heldHtml(id){const c=G.col[id],it=c.it&&IT[c.it]?IT[c.it]:null,mp=MGS[spc(id)]||[];
- const L=Object.keys(G.inv).filter(k=>IT[k]&&IT[k].hold&&G.inv[k]>0&&!(IT[k].mf&&MGM[IT[k].mf].s!=spc(id))&&!(IT[k].dy&&!canDyn(id))).sort((a,b)=>IT[a].n.localeCompare(IT[b].n));
+ const L=Object.keys(G.inv).filter(k=>IT[k]&&IT[k].hold&&G.inv[k]>0&&!(IT[k].mf&&MGM[IT[k].mf].s!=spc(id)&&!(window.sqMegaOK&&sqMegaOK(IT[k].mf,id)))&&!(IT[k].dy&&!canDyn(id))).sort((a,b)=>IT[a].n.localeCompare(IT[b].n));
  return `<h2 class="sec">${LS("Objet tenu","Held item")}</h2>${it?`<div class="held">${ic(c.it,it.img)}<div><b>${it.n}</b><small>${itxt(it)}</small><small>${LS("Retirer l'objet le remet dans ton sac.","Removing the item returns it to your bag.")}</small></div><button data-a="unequip">${LS("Retirer","Remove")}</button></div>`:`<small>${LS("Aucun objet tenu : choisis un objet du sac.","No held item: choose an item from your bag.")}</small>`}
 <div class="tr2"><select data-a="equip"><option value="">${L.length?LS("Équiper un objet du sac…","Equip an item from your bag…"):LS("Aucun objet tenable dans le sac","No held items in your bag")}</option>${L.map(k=>`<option value="${k}">${IT[k].n} (×${G.inv[k]})</option>`).join("")}</select></div><small>${mp.length?LS("Méga-évolutions possibles : ","Available Mega Evolutions: ")+mp.map(f=>MGM[f].n).join(", ")+". ":""}${LS("Méga-Perles et bracelet Dynamax peuvent être retirés et rééquipés à volonté.","Mega Pearls and the Dynamax Band can be removed and re-equipped at any time.")}</small>`}
 function statsHtml(id){const c=G.col[id];ens(id);const S=ST(id),a=abl(id),nl=a[0],hid=a[1],ivT=c.iv.reduce((x,y)=>x+y,0),evT=c.ev.reduce((x,y)=>x+y,0),cur=abn(id),own=k=>G.inv[k]||0,q=G.qty||1;
@@ -6950,7 +6950,7 @@ document.addEventListener("change",e=>{const s=e.target;if(s&&s.dataset&&s.datas
 
 /* ---- équiper depuis le Sac ---- */
 const BGP={k:null,q:""};
-function bgpList(){const k=BGP.k,it=IT[k],q=norm(BGP.q);if(!it)return"";let L=ids().filter(id=>!(it.mf&&MGM[it.mf].s!=spc(id))&&!(it.dy&&!canDyn(id))&&(!q||norm(dn(id)).includes(q)));L.sort((a,b)=>base(b)-base(a));
+function bgpList(){const k=BGP.k,it=IT[k],q=norm(BGP.q);if(!it)return"";let L=ids().filter(id=>!(it.mf&&MGM[it.mf].s!=spc(id)&&!(window.sqMegaOK&&sqMegaOK(it.mf,id)))&&!(it.dy&&!canDyn(id))&&(!q||norm(dn(id)).includes(q)));L.sort((a,b)=>base(b)-base(a));
  if(!L.length)return `<div class="bgem"><b>${it.mf?LS("Tu ne possèdes pas ce Pokémon.","You don't own this Pokémon."):it.dy?LS("Aucun de tes Pokémon n'a de forme Dynamax ou Gigamax.","None of your Pokémon has a Dynamax or Gigantamax form."):LS("Aucun Pokémon.","No Pokémon.")}</b></div>`;
  return L.slice(0,80).map(id=>{const c=G.col[id],cur=c.it&&IT[c.it]?IT[c.it]:null,lk=cur&&(cur.mf||cur.dy);return `<div class="bgpr${lk?" off":""}" ${lk?"":`data-a="bgpk" data-i="${id}"`}><span class="spw">${sp(id,c.sh)}</span><span class="bgpn"><b>${dn(id)}</b><small>${LS("Niv.","Lv.")} ${c.l}${cur?" · "+cur.n:""}${lk?" · "+LS("à retirer depuis le profil","remove from the profile"):""}</small></span></div>`}).join("")}
 function bgpOpen(k){BGP.k=k;BGP.q="";let o=$("bgp");if(!o){o=document.createElement("div");o.id="bgp";document.body.appendChild(o)}
