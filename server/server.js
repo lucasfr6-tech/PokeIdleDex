@@ -101,14 +101,19 @@ const setFlag=(uid,key,arr)=>{if(!uid)return;const f=db.flag[uid]=db.flag[uid]||
  const had=hidden(uid);f[key]=arr;if(arr.length)f.t=Date.now();
  if(!f.m&&!(f.s&&f.s.length)&&!(f.l&&f.l.length))delete db.flag[uid];
  if(arr.length&&!had)console.log('SUSPECT',uid,arr.join(' | '));dirty=1};
+/* Seuils de l'anti-triche (réglés le 19/12/2026 : trop de faux positifs chez les gros joueurs)
+   - pièces : les récompenses du courrier, du casino, etc. ne passent pas toutes par « gain » : on ne signale que l'absurde
+   - prestige : les codes et packs offrent jusqu'à ~35 M de points
+   - mutations : avec les objets et traits de mutation, plus de 50 % des captures peuvent être mutées ; on ne signale que plus de mutations que de captures */
+const SUS_M=gain=>Math.max(gain*100+5e9,2e15),SUS_P=(st,bf)=>{const k=Math.floor(bf/8);return 300*Math.max(1,st)*Math.max(k*k+4*k,5)+4e7},SUS_MU=caps=>caps+5;
 const susp=sv=>{let G;try{G=JSON.parse(sv)}catch(e){return[]}if(!G||typeof G!='object')return[];
  const r=[],n=x=>+x||0,col=G.col&&typeof G.col=='object'?G.col:{};
  const m=n(G.m),gain=n(G.gain);
- if(!isFinite(m)||m<0||m>gain*100+5e9)r.push('pieces '+m.toExponential(2)+' pour '+gain.toExponential(2)+' gagnes');
+ if(!isFinite(m)||m<0||m>SUS_M(gain))r.push('pieces '+m.toExponential(2)+' pour '+gain.toExponential(2)+' gagnes');
  const k=Math.floor(n(G.bf)/8),pts=k*k+4*k,pt=Math.max(n(G.pp),n(G.pt));
- if(pt>300*Math.max(1,n(G.st))*Math.max(pts,5)+6e6)/* +6 M : points de prestige offerts par les codes cadeaux (5.5.0 : 5 M) */r.push('prestige '+pt+' points pour '+n(G.st)+' prestige(s), etage max '+n(G.bf));
+ if(pt>SUS_P(n(G.st),n(G.bf)))r.push('prestige '+pt+' points pour '+n(G.st)+' prestige(s), etage max '+n(G.bf));
  const ids=Object.keys(col),sh=ids.filter(i=>col[i]&&col[i].sh).length,mu=ids.filter(i=>col[i]&&col[i].mi>0).length;
- if(n(G.mut)>n(G.caps)*.5+5)r.push('mutations '+n(G.mut)+' pour '+n(G.caps)+' captures');
+ if(n(G.mut)>SUS_MU(n(G.caps)))r.push('mutations '+n(G.mut)+' pour '+n(G.caps)+' captures');
  if(sh>n(G.mut)+150||mu>n(G.mut)+150)/* marge : les codes cadeaux et les exclusifs donnent des chromatiques et mutés sans mutation captée */r.push('chromatiques/mutes possedes '+sh+'/'+mu+' pour '+n(G.mut)+' mutations captees');
  if(n(G.caps)>n(G.ko)*20+5000)r.push('captures '+n(G.caps)+' pour '+n(G.ko)+' ko');
  if(G.tw&&(!Number.isFinite(+G.tw.b)||n(G.tw.b)>1300))r.push('tour etage '+n(G.tw.b));
@@ -126,6 +131,12 @@ const susp=sv=>{let G;try{G=JSON.parse(sv)}catch(e){return[]}if(!G||typeof G!='o
  return r};
 // Clear only obsolete Tower-limit flags, retaining every other moderation reason.
 for(const uid of Object.keys(db.flag)){const f=db.flag[uid];if(!f||!Array.isArray(f.s))continue;const next=f.s.filter(x=>{const m=/^tour etage (\d+)$/.exec(x);return !m||+m[1]>1300});if(next.length!==f.s.length)setFlag(uid,'s',next)}
+/* au démarrage : on relit les raisons déjà enregistrées avec les nouveaux seuils, pour débloquer tout de suite les faux positifs */
+for(const uid of Object.keys(db.flag)){const f=db.flag[uid];if(!f||!Array.isArray(f.s)||!f.s.length)continue;const next=f.s.filter(x=>{let m;
+ if((m=/^pieces ([\d.e+-]+) pour ([\d.e+-]+) gagnes$/.exec(x)))return +m[1]>SUS_M(+m[2]);
+ if((m=/^prestige (\d+(?:\.\d+)?(?:e\+?\d+)?) points pour (\d+) prestige\(s\), etage max (\d+)$/.exec(x)))return +m[1]>SUS_P(+m[2],+m[3]);
+ if((m=/^mutations (\d+) pour (\d+) captures$/.exec(x)))return +m[1]>SUS_MU(+m[2]);
+ return true});if(next.length!==f.s.length)setFlag(uid,'s',next)}
 const ckT=new Map();
 const lbSus=d=>{const r=[],n=x=>+x||0;if(!isFinite(+d.bf)||n(d.bf)<0||n(d.bf)>100000)r.push('classement : etage impossible '+d.bf);/* exclusifs, formes Halloween / Four Seasons, escouades : un compte complet a plus de chromatiques que d'especes du Pokedex */if(n(d.sh)>n(d.dx)+1500)/* exclusifs, formes, escouades, méga : un compte complet peut dépasser de loin +400 */r.push('classement : '+n(d.sh)+' chromatiques pour '+n(d.dx)+' especes');if(n(d.dx)>1600)r.push('classement : '+n(d.dx)+' especes');if(n(d.bf)>20000)r.push('classement : etage '+n(d.bf));if(n(d.caps)<0)r.push('classement : captures negatives');return r};
 /* au demarrage : les signalements du classement sont recalcules avec les regles actuelles (faux positifs retires) */
