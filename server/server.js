@@ -116,7 +116,7 @@ const susp=sv=>{let G;try{G=JSON.parse(sv)}catch(e){return[]}if(!G||typeof G!='o
  if(n(G.mut)>SUS_MU(n(G.caps)))r.push('mutations '+n(G.mut)+' pour '+n(G.caps)+' captures');
  if(sh>n(G.mut)+150||mu>n(G.mut)+150)/* marge : les codes cadeaux et les exclusifs donnent des chromatiques et mutés sans mutation captée */r.push('chromatiques/mutes possedes '+sh+'/'+mu+' pour '+n(G.mut)+' mutations captees');
  if(n(G.caps)>n(G.ko)*20+5000)r.push('captures '+n(G.caps)+' pour '+n(G.ko)+' ko');
- if(G.tw&&(!Number.isFinite(+G.tw.b)||n(G.tw.b)>1300))r.push('tour etage '+n(G.tw.b));
+ if(G.tw&&(!Number.isFinite(+G.tw.b)||n(G.tw.b)>1600))r.push('tour etage '+n(G.tw.b));
  if(!isFinite(+G.bf)||n(G.bf)<0||n(G.bf)>100000||n(G.cl)>100000||n(G.fl)>100000)r.push('etage impossible '+n(G.bf)+'/'+n(G.cl)+'/'+n(G.fl));
  /* valeurs impossibles dans les Pokemon : signe d'une modification de la partie */
  let bad=0;for(const i of ids){const c=col[i];if(!c||typeof c!='object')continue;
@@ -130,7 +130,7 @@ const susp=sv=>{let G;try{G=JSON.parse(sv)}catch(e){return[]}if(!G||typeof G!='o
  if(!isFinite(+G.gem)||n(G.gem)<0||n(G.gem)>1e9)r.push('gemmes '+G.gem);
  return r};
 // Clear only obsolete Tower-limit flags, retaining every other moderation reason.
-for(const uid of Object.keys(db.flag)){const f=db.flag[uid];if(!f||!Array.isArray(f.s))continue;const next=f.s.filter(x=>{const m=/^tour etage (\d+)$/.exec(x);return !m||+m[1]>1300});if(next.length!==f.s.length)setFlag(uid,'s',next)}
+for(const uid of Object.keys(db.flag)){const f=db.flag[uid];if(!f||!Array.isArray(f.s))continue;const next=f.s.filter(x=>{const m=/^tour etage (\d+)$/.exec(x);return !m||+m[1]>1600});if(next.length!==f.s.length)setFlag(uid,'s',next)}
 /* au démarrage : on relit les raisons déjà enregistrées avec les nouveaux seuils, pour débloquer tout de suite les faux positifs */
 for(const uid of Object.keys(db.flag)){const f=db.flag[uid];if(!f||!Array.isArray(f.s)||!f.s.length)continue;const next=f.s.filter(x=>{let m;
  if((m=/^pieces ([\d.e+-]+) pour ([\d.e+-]+) gagnes$/.exec(x)))return +m[1]>SUS_M(+m[2]);
@@ -138,7 +138,7 @@ for(const uid of Object.keys(db.flag)){const f=db.flag[uid];if(!f||!Array.isArra
  if((m=/^mutations (\d+) pour (\d+) captures$/.exec(x)))return +m[1]>SUS_MU(+m[2]);
  return true});if(next.length!==f.s.length)setFlag(uid,'s',next)}
 const ckT=new Map();
-const lbSus=d=>{const r=[],n=x=>+x||0;if(!isFinite(+d.bf)||n(d.bf)<0||n(d.bf)>100000)r.push('classement : etage impossible '+d.bf);/* exclusifs, formes Halloween / Four Seasons, escouades : un compte complet a plus de chromatiques que d'especes du Pokedex */if(n(d.sh)>n(d.dx)+1500)/* exclusifs, formes, escouades, méga : un compte complet peut dépasser de loin +400 */r.push('classement : '+n(d.sh)+' chromatiques pour '+n(d.dx)+' especes');if(n(d.dx)>1600)r.push('classement : '+n(d.dx)+' especes');if(n(d.bf)>20000)r.push('classement : etage '+n(d.bf));if(n(d.caps)<0)r.push('classement : captures negatives');return r};
+const lbSus=d=>{const r=[],n=x=>+x||0;if(!isFinite(+d.bf)||n(d.bf)<0||n(d.bf)>100000)r.push('classement : etage impossible '+d.bf);/* exclusifs, formes Halloween / Four Seasons, escouades : un compte complet a plus de chromatiques que d'especes du Pokedex */if(n(d.sh)>n(d.dx)+n(d.caps)+1500)/* exclusifs, formes, escouades, méga : un compte complet peut dépasser de loin +400 */r.push('classement : '+n(d.sh)+' chromatiques pour '+n(d.dx)+' especes');if(n(d.dx)>1600)r.push('classement : '+n(d.dx)+' especes');if(n(d.bf)>20000)r.push('classement : etage '+n(d.bf));if(n(d.caps)<0)r.push('classement : captures negatives');return r};
 /* au demarrage : les signalements du classement sont recalcules avec les regles actuelles (faux positifs retires) */
 for(const uid of Object.keys(db.flag)){const f=db.flag[uid];if(!f||!Array.isArray(f.l)||!f.l.length)continue;const d=db.lb[uid]&&db.lb[uid].d;setFlag(uid,'l',d?lbSus(d):[])}
 const gldClean=()=>{try{const used=new Set();for(const id in db.glm){const d=db.glm[id].d;if(d&&d.g)used.add(d.g)}let n=0;for(const id in db.gld){if(!used.has(id)&&Date.now()-(db.gld[id].t||0)>36e5){delete db.gld[id];n++}}if(n){dirty=1;console.log('guildes vides supprimees:',n)}}catch(e){console.error('gldClean',e.message)}};
