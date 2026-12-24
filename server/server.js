@@ -235,7 +235,7 @@ const actOut=x=>{if(x.kind!=='legend')return x;const o=Object.assign({},x);const
 function actAccept(uid,ev){
  if(ev&&ev.kind==='legend'&&/^[a-z0-9_-]{8,80}$/i.test(String(ev.k||'')))return actLegend(uid,ev);
  if(!ev||!['shiny','mutation','size'].includes(ev.kind)||!/^[a-z0-9_-]{8,80}$/i.test(String(ev.k||'')))return false;
- const id=+ev.id,mi=+ev.mi,zi=+ev.zi;if(!Number.isInteger(id)||!((id>=1&&id<=1025)||(id>=90001&&id<=90099))||!Number.isInteger(mi)||mi<0||mi>11||!Number.isInteger(zi)||zi<0||zi>7)return false;
+ const id=+ev.id,mi=+ev.mi,zi=+ev.zi;if(!Number.isInteger(id)||!((id>=1&&id<=1025)||(id>=90001&&id<=90099))||!Number.isInteger(mi)||mi<0||mi>12||!Number.isInteger(zi)||zi<0||zi>8)return false;
  if(ev.kind==='shiny'&&!ev.sh||ev.kind==='mutation'&&!ACT_RARE.has(mi)||ev.kind==='size'&&zi<4)return false;
  const p=db.lb[uid].d,mf=+ev.mf||0,hfv=['','normal','heat','wash','frost','fan','mow','altered','origin'].includes(ev.hfv)?ev.hfv:'';
  return actAdd({kind:ev.kind,uid,n:actName(p),tt:/^[a-z0-9_-]{1,32}$/i.test(String(p.tt||''))?p.tt:'t0',p:id,sh:ev.sh?1:0,mi,zi,hf:ev.hf?1:0,hfv,mf:Number.isInteger(mf)&&mf>=10001&&mf<=11000?mf:0},uid+':'+ev.k)}
