@@ -4421,7 +4421,7 @@ setTimeout(window.pidSpHide,10000)})()</script>
   document.body.appendChild(d);var bx=document.getElementById("pidbootx");if(bx)bx.onclick=function(){d.remove()};document.getElementById("pidbootr").onclick=function(){try{var u=new URL(location.href);u.searchParams.set("_v",String(Date.now()));location.replace(u.href)}catch(e){location.reload()}};report()}
  window.addEventListener("load",function(){setTimeout(show,15000)});setTimeout(show,30000);
 }catch(e){}})();</script>
-<script>(function(){var ok=!!(window.Promise&&window.fetch&&Object.assign&&window.CSS&&CSS.supports&&CSS.supports("display","grid")&&CSS.supports("--a","0"));if(!ok){window.PID_OLD=1;document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.id="pidb";d.innerHTML="<div><h2>Navigateur trop ancien</h2><p>PokeIdleDex a besoin d'un navigateur récent (Chrome, Edge, Firefox ou Safari à jour).</p></div>";document.body.appendChild(d)})}})()</script><script>window.PID_BUILD="pid-v560-20261224a"</script><script>window.PID_API="https://api.pokeidledex.com";/* adresse du serveur en ligne */
+<script>(function(){var ok=!!(window.Promise&&window.fetch&&Object.assign&&window.CSS&&CSS.supports&&CSS.supports("display","grid")&&CSS.supports("--a","0"));if(!ok){window.PID_OLD=1;document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.id="pidb";d.innerHTML="<div><h2>Navigateur trop ancien</h2><p>PokeIdleDex a besoin d'un navigateur récent (Chrome, Edge, Firefox ou Safari à jour).</p></div>";document.body.appendChild(d)})}})()</script><script>window.PID_BUILD="pid-v560-20261224b"</script><script>window.PID_API="https://api.pokeidledex.com";/* adresse du serveur en ligne */
 </script><script>/* Le jeu continue à pleine vitesse quand l'onglet est en arrière-plan : les minuteurs du navigateur y sont ralentis (jusqu'à 1 fois par minute),
  on les fait donc aussi battre par un Worker (non ralenti). Chaque minuteur garde un garde-fou pour ne jamais tourner deux fois d'affilée trop vite. */
 (function(){try{if(window.PID_BGT||typeof Worker!="function"||typeof Blob!="function"||!window.URL||!URL.createObjectURL)return;window.PID_BGT=1;
@@ -4435,7 +4435,7 @@ setTimeout(window.pidSpHide,10000)})()</script>
   var h=nsi(r.run,ms);R.set(h,r);return h};
  window.clearInterval=function(h){R.delete(h);return nci(h)};
  document.addEventListener("visibilitychange",sync);window.addEventListener("pagehide",function(){});sync()}catch(e){}})();
-</script><script src="shim.js?v=pid-v560-20261224a"></script><script>
+</script><script src="shim.js?v=pid-v560-20261224b"></script><script>
 /* ============ ICÔNES (SVG dessinées, aucun emoji) ============ */
 const IP={
 sword:'<path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/>',
@@ -11453,6 +11453,7 @@ const GIFT_CODES={
  "MERCI":{t:"Merci !",txt:"Merci du fond du cœur de jouer à PokeIdleDex ! Voici ton cadeau : 15 Master Balls, un exclusif d’Halloween, 3 Pokémon LR chromatiques mutés, des objets de combat et des cristaux de trait.",rw:[["i","master-ball",15],["lr"],["lr"],["lr"],["i","bi-atk",10],["i","bi-xp",10],["i","bi-coin",10],["i","bi-find",10],["i","bi-mut",10],["i","bi-cap",10],["tc",0,100],["tc",1,100],["tc",2,100]],hw:1,fullCaps:1,minLv:1},
  "FORCE":{t:"Force définitive",txt:"Merci de jouer à PokeIdleDex ! +10 % de dégâts définitifs, 15 Master Balls et un légendaire chromatique muté au hasard.",rw:[["pdm",10],["i","master-ball",15],["leg"]],fullCaps:1,minLv:1},
 "5.5.0":{t:"Version 5.5.0",txt:"Merci de jouer à PokeIdleDex ! Voici ton gros cadeau de la version 5.5.0 : 10 Boosters Nébuleuse, 20 Master Balls, 2 Pokémon LR chromatiques mutés, un légendaire chromatique muté, 300 gemmes, 5 000 000 de points de prestige, des Capsules d’Or, des Patchs Capacité et des objets de combat.",rw:[["i","booster-nebuleuse",10],["i","master-ball",20],["lr"],["lr"],["leg"],["g",300],["pp",5000000],["i","gold-bottle-cap",5],["i","ability-patch",5],["i","bi-atk",10],["i","bi-xp",10],["i","bi-coin",10],["i","bi-find",10],["i","bi-mut",10],["i","bi-cap",10]],fullCaps:1,minLv:1},
+"5.6.0":{t:"Version 5.6.0",txt:"Merci de jouer à PokeIdleDex ! Voici ton gros cadeau de la version 5.6.0 : 12 Boosters Nébuleuse, 25 Master Balls, 2 Pokémon LR chromatiques mutés, un légendaire chromatique muté, 400 gemmes, 6 000 000 de points de prestige, des Capsules d’Or, des Patchs Capacité et des objets de combat. Bonne chasse au Trio Pikachu !",rw:[["i","booster-nebuleuse",12],["i","master-ball",25],["lr"],["lr"],["leg"],["g",400],["pp",6000000],["i","gold-bottle-cap",8],["i","ability-patch",8],["i","bi-atk",12],["i","bi-xp",12],["i","bi-coin",12],["i","bi-find",12],["i","bi-mut",12],["i","bi-cap",12]],fullCaps:1,minLv:1},
  /* "MONCODE":{t:"Titre du message",txt:"Texte",rw:[["g",30],["i","master-ball",1]]}  — ajoute ici tes codes cadeaux (une seule utilisation par joueur) */
 };
 const GIFT_PRIVATE_CODES={"d5953c9ac9219da1caf5c8e6b6df02ff5b688a4dfa50a433d90e7c39f6958d0a":{t:"Cadeau",txt:"Une Perle Fusion Camérupt × Sharpedo pour toi !",rw:[["i","pfus90024",1]]},"576d21a54c9804b6018697d58d9508238ba114d4a3da81008c8be710ad2b2065":{t:"Discord Boost",minLv:1,vip:1},"ee3ec5556d8cd6cb4fcf2faa7b6ed6668de14fb5c8013e51a95e8d2e77dc8fd0":{t:"Cadeau",txt:"5 000 000 de points de prestige pour toi !",rw:[["pp",5000000]]},"f7f36ec5ea5d3e48001f815c9199c72e89f862784b788233748eec582105f063":{t:"Cadeau",txt:"Amphinobi Lagon rejoint ton équipe, avec 10 Master Balls et 10 objets de chaque type de combat.",rw:[["monx",90025,{l:100}],["i","master-ball",10],["i","bi-atk",10],["i","bi-xp",10],["i","bi-coin",10],["i","bi-find",10],["i","bi-mut",10],["i","bi-cap",10]]},"19860daba775bc7c83386f7497223e06845dc105d01a1820038b85fa7825cb42":{t:"Cadeau",txt:"Ton Groudon Pinkan gagne une étoile rouge : il passe à 2 étoiles rouges et garde ses mutations.",rw:[["monx",90019,{l:100,asc:2,nn:1}]],minLv:1},"d5aac7a05f30f778bcf279530bec4e525ba418c46de187b8104244fdc4ea689d":{t:"Cadeau",txt:"Ton Groudon Pinkan retrouve ce qu'il avait perdu : une étoile rouge et la mutation Néant.",rw:[["monx",90019,{l:110,asc:1,mi:11,nn:1}]],minLv:1},"2996be5b18b70476ccf5cb29496ec2c1b74dd73e442bd61f8c4d4c076b6594d9":{t:"Cadeau",txt:"Voici ce que tu avais perdu : 2 500 000 points de prestige et ton Groudon chromatique niveau 100 avec une étoile rouge et la mutation Néant.",rw:[["pp",2500000],["monx",383,{l:100,sh:1,asc:1,mi:11}]],minLv:1},"24f00c85e20943bc57f297dc9784f64e1f685bc28f6154ef0670a1913a5981fb":{t:"Cadeau",minLv:1,sp:90019},"e757e222b857bbcdba1871568168a797b349986e72ec1269bab1f17aecac48bc":{t:"Discord Boost",minLv:1,vip:1,sp:90018},"5396178b6cca2c5cc16a12046e00d8d0c8f110e3253170fc776af40affcfaaa5":{t:"Cadeau",minLv:1,sp:90005},"15ab1b66bb0d32e04328defe8e7405c6d0432ab2e7677507bc01561604faddc9":{t:"Cadeau",txt:"Merci de jouer à PokeIdleDex ! Voici des pièces, des Master Balls, des objets de combat et 3 Pokémon légendaires chromatiques mutés.",rw:[["mx",1e15],["i","master-ball",15],["i","bi-atk",10],["i","bi-xp",10],["i","bi-coin",10],["i","bi-find",10],["i","bi-mut",10],["i","bi-cap",10],["lr"],["lr"],["lr"]],minLv:1},"be5bc13fe9aa12cff7bfa9ce29f1401ebf1c80c20351d056e73175ee3ec5a2fe":{t:"Cadeau",txt:"Merci de jouer à PokeIdleDex ! Voici des pièces, des Master Balls, des objets de combat et 3 Pokémon légendaires chromatiques mutés.",rw:[["mx",1e15],["i","master-ball",15],["i","bi-atk",10],["i","bi-xp",10],["i","bi-coin",10],["i","bi-find",10],["i","bi-mut",10],["i","bi-cap",10],["lr"],["lr"],["lr"]],minLv:1},"3444f4d02360f5c63c71627e1ded413520fad8cebee87f4a1f77ddb69148487d":{t:"Cadeau",txt:"Voici 40 000 000 de points de prestige.",rw:[["pp",40000000]],minLv:1},"248dd0fb74d81dd525cd1eeb7b3d224502db6fc920ca543938f65dd3134eccba":{t:"Cadeau",txt:"Merci de jouer à PokeIdleDex ! Voici 15 Master Balls.",rw:[["i","master-ball",15]],minLv:1},"9ec7079d62bc917a63069875c87c72cc057526306bc8d57cd10e139b0059b569":{t:"Cadeau de donateur",txt:"Merci pour ton soutien à PokeIdleDex ! Voici l'exclusif Absol Patch et 10 Master Balls.",rw:[["spx",90011],["i","master-ball",10]],minLv:1},"a092de26c54c6eb15ba288df3461bb2e44f194795fe38af9d0679b116dd559a4":{pk:[{id:384,mf:10079,al:1,src:"r4"},{id:716,al:1,src:"r3"},{id:500,sh:1},{id:930,sh:1},{id:6,dy:1,al:1,zi:4}]}};
@@ -21892,6 +21893,95 @@ setInterval(()=>{try{const ar=$("ar");let b=$("pkcall");const on=v56On()&&ar&&!G
 #pkcall img{width:64px;height:64px;margin:-14px -12px;object-fit:contain;image-rendering:pixelated}#pkcall img.pkno{filter:brightness(0) drop-shadow(0 0 2px #facc15);opacity:.55}
 #pkcall span{display:flex;flex-direction:column;line-height:1.15;min-width:0}#pkcall small{font-size:10px;font-weight:900;letter-spacing:.06em;color:#fde047}#pkcall b{font:900 13px Nunito,sans-serif;color:#fff}`;document.head.appendChild(st)}
 window.pkDbg={PKS,PKT_ID,force:()=>{const q=PKS();q.p=PK_PITY}};
+
+/* ================= 5.7.0 (en préparation : visible seulement sur le compte du propriétaire) =================
+   Emolga Chevalier Noir (étage 1600 de la Tower), rareté Originel, taille Multivers, mutation Éclipse,
+   4 reliques Originelles, Dark Monnaie et sa boutique. Pour sortir : mettre la date dans V57_T. */
+const V57_T=Infinity;
+const v57On=()=>{try{return Date.now()>=V57_T||x4Me()}catch(e){return Date.now()>=V57_T}};window.v57On=v57On;
+
+/* ---------- Emolga Chevalier Noir : récompense de l'étage 1600 ---------- */
+const EMO_ID=90047;
+{const x={id:EMO_ID,key:"emo",base:587,n:"Emolga Chevalier Noir",t:["electric","dark"],s:[95,118,82,128,90,142],ab:["Motorisé"],ha:"Statik",img:"emolga-chevalier-noir",col:"#facc15",score:1315,lg:1,src:["Tower 1600","Tower 1600"],
+  where:["au sommet de la Tower : étage 1600","at the top of the Tower: floor 1600"],
+  fr:"Le justicier masqué de minuit. Il attend au dernier étage de la Tower ceux qui osent monter jusqu'à 1600.",
+  en:"The masked midnight vigilante. He waits on the last Tower floor for those who dare climb to 1600.",mv:["Tonnerre","Vibrobscur","Acrobatie","Vive-Attaque"]};
+ V5X.push(x);V5I[x.id]=x;
+ const m=dupM(x.score),k=m/8.46;
+ PWTV[x.key]=PWTV.t7*k;PWTV0[x.key]=PWTV0.t7*Math.pow(k,.6);PWREF[x.key]=700;PWNM[x.key]=[x.src[0]+" · "+x.n,x.src[1]+" · "+x.n];
+ const S={id:x.id,base:x.base,n:x.n,t:x.t,s:x.s,ab:x.ab,ha:x.ha,hue:0,hue2:0,sat:1,au:x.col,au2:"#0f172a",cas:0,fr:x.fr,en:x.en};
+ SPS.push(S);SPM[x.id]=S;DB[x.id]={n:x.n,t:x.t,b:x.s.reduce((a,b)=>a+b,0),lg:x.lg,ba:0,ch:x.id,s:x.s,ab:x.ab,ha:x.ha};EVC[x.id]=[];RSPM[x.id]=x.mv;
+ SPU.set(""+x.id,"img/special/"+x.img+".png");SPU.set(x.id+"s","img/special/"+x.img+"-shiny.png");
+ const src="v5"+x.key;XRKO[src]=[x.src[0],x.src[1],x.col];
+ SPRANK[x.id]={r:17,m,src};XRKL.push([x.id,m,src]);XRKM[x.id]=m;try{EX_STAR_SPECIAL[x.id]=3}catch(e){}
+ SPHINT[x.id]=x.where;XRKL.sort((a,b)=>b[1]-a[1]);
+ if(!v57On()){try{const i=SPS.findIndex(s=>s.id==x.id);if(i>=0)SPS.splice(i,1);const r=XRKL.findIndex(y=>y[0]==x.id);if(r>=0)XRKL.splice(r,1);delete SPRANK[x.id]}catch(e){}}}
+setInterval(()=>{try{if(v57On()&&G.tw&&(G.tw.b|0)>=1600&&!G.col[EMO_ID])v5Grant(EMO_ID,LS("EMOLGA CHEVALIER NOIR !","BLACK KNIGHT EMOLGA!"),"#facc15")}catch(e){}},4000);
+
+/* ---------- Rareté Originel (traits), taille Multivers, mutation Éclipse : très rares ---------- */
+const gate=(arr,i,v)=>{try{Object.defineProperty(arr,i,{get:()=>v57On()?v:0,set:()=>{},enumerable:true,configurable:true})}catch(e){}};
+try{if(v57On()&&TRXR.length===9){TRXR.push(["Originel","Primordial","#ff4d6d"]);
+ [.0006,.001,.002].forEach((p,k)=>{const o=TRXC[k].o;const i=o.length;o.push(0);gate(o,i,p)});
+ [["Origine du Monde","Origin of the World",{d:1500,p:600,x:400,c:120}],["Premier Souffle","First Breath",{d:1700,p:500,x:450,c:130}]].forEach(a=>TRXT.push({id:TRXT.length,r:9,n:a[0],e:a[1],b:a[2]}))}}catch(e){}
+IP.mu12='<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16a5 8 0 0 1 0-16z" fill="currentColor"/>';
+IP.sz8='<circle cx="7" cy="12" r="4"/><circle cx="17" cy="12" r="4"/><circle cx="12" cy="6" r="3"/><circle cx="12" cy="18" r="3"/>';
+if(v57On()&&MU.length===12){MU.push(["Éclipse",22,24,"--mx:ec;filter:brightness(.18) contrast(1.4) drop-shadow(0 0 2px #000) drop-shadow(0 0 10px #fbbf24) drop-shadow(0 0 22px #f59e0b)",0]);gate(MU[12],4,.003);
+ MUC.push("#fbbf24");MUCOL["Éclipse"]="#fbbf24";
+ MUTX.push(["Un noir profond cerclé d'or. La mutation la plus puissante (×22), environ 7 fois plus rare que Néant.","Deep black ringed with gold. The most powerful mutation (×22), about 7 times rarer than Void."])}
+if(v57On()&&SZ.length===8){SZ.push(["Multivers",2.15,7,12,0]);gate(SZ[8],4,.0005);SZC.push("#f472b6");SZD.push(25);
+ SZTX.push(["Une taille qui déborde de tous les mondes. La plus grande (×25), environ 8 fois plus rare qu'Infini.","A size that overflows every world. The biggest (×25), about 8 times rarer than Infinite."])}
+{const vb2=vb;vb=function(c){let s=vb2(c);try{if(c.zi==8)s=s.replace('">'+SZ[8][0]+'</span>','">'+ico("sz8")+SZ[8][0]+'</span>')}catch(e){}return s}}
+{const st=document.createElement("style");st.textContent=`.tier9{background:linear-gradient(#1a0508,#1a0508) padding-box,conic-gradient(from var(--ang,0deg),#ff4d6d,#fbbf24,#fff,#ff4d6d) border-box!important;box-shadow:0 0 40px #ff4d6d88,0 0 90px #fbbf2455!important}.tier9 h2{background:linear-gradient(90deg,#ff4d6d,#fbbf24,#fff,#ff4d6d)!important;background-size:200%!important;-webkit-background-clip:text!important;background-clip:text!important}`;document.head.appendChild(st)}
+
+/* ---------- 4 reliques Originelles ---------- */
+if(v57On()&&!RL.some(r=>r.id=="hz"))RL.push(
+ {id:"hz",img:"eternity-clock",n:["Horloge de l’Éternité","Eternity Clock"],r:"o",p:180000,s:{v:15,x:80,p:30}},
+ {id:"bm",img:"multiverse-compass",n:["Boussole du Multivers","Multiverse Compass"],r:"o",p:180000,s:{z:40,m:30,k:30}},
+ {id:"cc",img:"champion-chalice",n:["Calice du Champion","Champion’s Chalice"],r:"o",p:220000,s:{d:150,b:60}},
+ {id:"oe2",img:"eclipse-eye",n:["Œil de l’Éclipse","Eclipse Eye"],r:"o",p:250000,s:{d:90,s:30,m:40}});
+
+/* ---------- Dark Monnaie : gagnée à chaque K.O., selon la rareté du Pokémon ---------- */
+const dkVal=e=>{let v=1;const id=+e.id;try{if(id>9e4)v=10;else if(typeof kxDiv=="function"&&kxDiv(id)&&!LEG.has(id))v=5;else if(LEG.has(id))v=3}catch(x){}
+ if(e.mi==7)v*=3;if(e.boss)v*=2;return v};
+pidLate(()=>{const w0=win;win=function(){let v=0;try{if(v57On()&&E)v=dkVal(E)}catch(x){}const r=w0.apply(this,arguments);if(v){G.dk=(G.dk||0)+v;G.dkt=(G.dkt||0)+v}return r}});
+const DKS=[
+ {k:"gp",t:"sp",id:90019,p:250000},{k:"ks",t:"sp",id:90020,p:250000},{k:"dc",t:"sp",id:90003,p:120000},
+ {k:"bn",t:"it",it:"booster-nebuleuse",n:1,p:6000},{k:"mb",t:"it",it:"master-ball",n:5,p:2500},{k:"gc",t:"it",it:"gold-bottle-cap",n:3,p:4000},{k:"ap",t:"it",it:"ability-patch",n:2,p:5000},
+ {k:"lr",t:"lr",p:60000},{k:"lg",t:"leg",p:25000}];
+const dkFmt=n=>Math.floor(n).toLocaleString(LS("fr-FR","en-US"));
+function dkCard(x){const can=(G.dk||0)>=x.p;let img="",nm="",sub="";
+ if(x.t=="sp"){img=`<img src="${SPU.get(""+x.id)}" alt="">`;nm=SPM[x.id]?SPM[x.id].n:"?";sub=G.col[x.id]?LS("Déjà à toi : +1 copie","Already yours: +1 copy"):LS("Pokémon exclusif","Exclusive Pokémon")}
+ else if(x.t=="it"){img=ic(x.it);nm=(IT[x.it]?IT[x.it].n:x.it)+" ×"+x.n;sub=LS("Objet","Item")}
+ else if(x.t=="lr"){img=`<span class="dkq">${[150,250,487].map(i=>sp(i,0,1)).join("")}</span>`;nm=LS("Pokémon LR au hasard","Random LR Pokémon");sub=LS("Chromatique et muté","Shiny and mutated")}
+ else{img=`<span class="dkq">${[144,145,146].map(i=>sp(i,0,1)).join("")}</span>`;nm=LS("Légendaire au hasard","Random legendary");sub=LS("Chromatique et muté","Shiny and mutated")}
+ return `<div class="dkc ${can?"":"no"}"><div class="dki">${img}</div><b>${nm}</b><small>${sub}</small><button data-dk="${x.k}" ${can?"":"disabled"}><img src="img/items/dark-coin.png" alt=""> ${dkFmt(x.p)}</button></div>`}
+function dkOpen(){let m=$("dkshop");if(!m){m=document.createElement("div");m.id="dkshop";document.body.appendChild(m)}
+ m.innerHTML=`<div class="dkw"><button class="dkx" data-dkx="1" aria-label="${LS("Fermer","Close")}">✕</button><div class="dkh"><img src="img/items/dark-coin.png" alt=""><div><h3>${LS("Boutique Dark","Dark Shop")}</h3><small>${LS("Chaque K.O. donne de la Dark Monnaie : 1 pour un Pokémon normal, 3 pour un légendaire, 5 pour un LR, 10 pour un exclusif. ×2 sur un boss, ×3 s'il est chromatique.","Every K.O. gives Dark Coins: 1 for a normal Pokémon, 3 for a legendary, 5 for an LR, 10 for an exclusive. ×2 on a boss, ×3 if shiny.")}</small></div><div class="dkb">${dkFmt(G.dk||0)}<small>Dark</small></div></div><div class="dkg">${DKS.map(dkCard).join("")}</div></div>`;m.hidden=false}
+window.dkOpen=dkOpen;
+function dkBuy(k){const x=DKS.find(y=>y.k==k);if(!x||(G.dk||0)<x.p)return;G.dk-=x.p;
+ try{if(x.t=="sp"){if(G.col[x.id]){G.col[x.id].n=(G.col[x.id].n|0)+1;try{starSync()}catch(e){}}else v5Grant(x.id,LS(SPM[x.id].n.toUpperCase()+" !",SPM[x.id].n.toUpperCase()+"!"),"#a855f7")}
+  else if(x.t=="it"){G.inv[x.it]=(G.inv[x.it]||0)+x.n}
+  else bpGive([[x.t]])}catch(e){G.dk+=x.p;return}
+ save();toast(LS("Acheté avec la Dark Monnaie !","Bought with Dark Coins!"));try{sfx("shiny")}catch(e){}dkOpen()}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-dk],[data-dkx],#dkcall");if(!b)return;
+ if(b.id=="dkcall"){dkOpen();return}if(b.dataset.dkx){$("dkshop").hidden=true;return}dkBuy(b.dataset.dk)});
+setInterval(()=>{try{const ar=$("ar");let b=$("dkcall");if(!v57On()||!ar){if(b)b.remove();return}
+ if(!b){b=document.createElement("button");b.id="dkcall";b.type="button"}const after=$("pkcall")||$("pdscall")||ar;if(b.previousElementSibling!==after)after.insertAdjacentElement("afterend",b);
+ const h=`<img src="img/items/dark-coin.png" alt=""><span><small>DARK MONNAIE</small><b>${dkFmt(G.dk||0)}</b></span><em>${LS("Boutique","Shop")}</em>`;if(b._h!==h){b._h=h;b.innerHTML=h}
+ const m=$("dkshop");if(m&&!m.hidden){const v=m.querySelector(".dkb");if(v&&v.firstChild&&v.firstChild.nodeValue!==dkFmt(G.dk||0))dkOpen()}}catch(e){}},1000);
+{const st=document.createElement("style");st.textContent=`#dkcall{position:relative;z-index:1;display:flex;align-items:center;gap:8px;margin:8px 0 0;padding:5px 8px 5px 8px;border-radius:14px;border:2px solid #a855f7;background:linear-gradient(90deg,#2e1065ee,#0c0a1fdd);color:#f3e8ff;cursor:pointer;font-family:Nunito,sans-serif;box-shadow:0 0 12px #a855f755}
+#dkcall img{width:30px;height:30px;image-rendering:pixelated}#dkcall span{display:flex;flex-direction:column;line-height:1.1;text-align:left}#dkcall small{font-size:10px;font-weight:900;letter-spacing:.06em;color:#d8b4fe}#dkcall b{font:900 15px Nunito,sans-serif}#dkcall em{font-style:normal;font-weight:900;font-size:12px;background:#a855f7;color:#fff;border-radius:9px;padding:3px 9px}
+#dkshop{position:fixed;inset:0;z-index:9000;background:#05030ccc;display:grid;place-items:center;padding:16px}#dkshop[hidden]{display:none}
+.dkw{position:relative;width:min(980px,100%);max-height:90vh;overflow:auto;border:3px solid #a855f7;border-radius:22px;background:linear-gradient(180deg,#1e0b3a,#0b0618);padding:18px;color:#f3e8ff;font-family:Nunito,sans-serif;box-shadow:0 0 50px #a855f766}
+.dkx{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:10px;border:2px solid #a855f7;background:#1e0b3a;color:#fff;font-weight:900;cursor:pointer}
+.dkh{display:flex;gap:12px;align-items:center;margin:0 44px 14px 0}.dkh>img{width:52px;height:52px;image-rendering:pixelated}.dkh h3{margin:0;font:900 26px Nunito,sans-serif}.dkh small{color:#d8b4fe;font-weight:700}.dkh>div:nth-child(2){flex:1}
+.dkb{font:900 24px Nunito,sans-serif;text-align:right;border:2px solid #a855f7;border-radius:14px;padding:6px 12px;background:#2e1065}.dkb small{display:block;font-size:10px;color:#d8b4fe}
+.dkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.dkc{border:2px solid #6b21a8;border-radius:16px;background:#160a2b;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}.dkc.no{opacity:.72}
+.dki{height:96px;display:grid;place-items:center}.dki img{max-height:96px;max-width:96px;image-rendering:pixelated}.dki img.ic{width:64px!important;height:64px!important}.dkq{display:flex;align-items:flex-end}.dkq img{height:64px!important;width:auto!important;margin:0 -12px;filter:brightness(0) drop-shadow(0 0 4px #a855f7)}
+.dkc b{font-size:14px}.dkc small{color:#c4b5fd;font-size:11px;font-weight:700}
+.dkc button{margin-top:auto;display:flex;align-items:center;gap:6px;border:0;border-radius:11px;padding:7px 12px;font:900 13px Nunito,sans-serif;background:#a855f7;color:#fff;cursor:pointer}.dkc button[disabled]{background:#3b2a55;color:#a78bfa;cursor:default}.dkc button img{width:18px;height:18px;image-rendering:pixelated}`;document.head.appendChild(st)}
+window.v57d={EMO_ID,dkVal,DKS,dkBuy};
 
 window.v55d={MST,mstPts,talS:(...a)=>talS(...a),get XMT(){return XMT},set XMT(v){XMT=v},giftOpen:n=>giftOpen(n),prcB:()=>prcB(),xmHtml:()=>xmHtml(),win:()=>win(),SAPS,rqP,rqMul,qp:()=>window.qpExtra([]),hcOpen:n=>hcOpen(n)};
 
