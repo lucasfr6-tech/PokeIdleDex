@@ -4421,7 +4421,7 @@ setTimeout(window.pidSpHide,10000)})()</script>
   document.body.appendChild(d);var bx=document.getElementById("pidbootx");if(bx)bx.onclick=function(){d.remove()};document.getElementById("pidbootr").onclick=function(){try{var u=new URL(location.href);u.searchParams.set("_v",String(Date.now()));location.replace(u.href)}catch(e){location.reload()}};report()}
  window.addEventListener("load",function(){setTimeout(show,15000)});setTimeout(show,30000);
 }catch(e){}})();</script>
-<script>(function(){var ok=!!(window.Promise&&window.fetch&&Object.assign&&window.CSS&&CSS.supports&&CSS.supports("display","grid")&&CSS.supports("--a","0"));if(!ok){window.PID_OLD=1;document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.id="pidb";d.innerHTML="<div><h2>Navigateur trop ancien</h2><p>PokeIdleDex a besoin d'un navigateur récent (Chrome, Edge, Firefox ou Safari à jour).</p></div>";document.body.appendChild(d)})}})()</script><script>window.PID_BUILD="pid-v560-20261224e"</script><script>window.PID_API="https://api.pokeidledex.com";/* adresse du serveur en ligne */
+<script>(function(){var ok=!!(window.Promise&&window.fetch&&Object.assign&&window.CSS&&CSS.supports&&CSS.supports("display","grid")&&CSS.supports("--a","0"));if(!ok){window.PID_OLD=1;document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.id="pidb";d.innerHTML="<div><h2>Navigateur trop ancien</h2><p>PokeIdleDex a besoin d'un navigateur récent (Chrome, Edge, Firefox ou Safari à jour).</p></div>";document.body.appendChild(d)})}})()</script><script>window.PID_BUILD="pid-v560-20261224f"</script><script>window.PID_API="https://api.pokeidledex.com";/* adresse du serveur en ligne */
 </script><script>/* Le jeu continue à pleine vitesse quand l'onglet est en arrière-plan : les minuteurs du navigateur y sont ralentis (jusqu'à 1 fois par minute),
  on les fait donc aussi battre par un Worker (non ralenti). Chaque minuteur garde un garde-fou pour ne jamais tourner deux fois d'affilée trop vite. */
 (function(){try{if(window.PID_BGT||typeof Worker!="function"||typeof Blob!="function"||!window.URL||!URL.createObjectURL)return;window.PID_BGT=1;
@@ -4435,7 +4435,7 @@ setTimeout(window.pidSpHide,10000)})()</script>
   var h=nsi(r.run,ms);R.set(h,r);return h};
  window.clearInterval=function(h){R.delete(h);return nci(h)};
  document.addEventListener("visibilitychange",sync);window.addEventListener("pagehide",function(){});sync()}catch(e){}})();
-</script><script src="shim.js?v=pid-v560-20261224e"></script><script>
+</script><script src="shim.js?v=pid-v560-20261224f"></script><script>
 /* ============ ICÔNES (SVG dessinées, aucun emoji) ============ */
 const IP={
 sword:'<path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/>',
@@ -21951,7 +21951,7 @@ const DKS=[
  {k:"lr",t:"lr",p:60000},{k:"lg",t:"leg",p:25000},{k:"tc",t:"tc",p:8000},{k:"rp",t:"rp",n:5000,p:20000}];
 const dkFmt=n=>Math.floor(n).toLocaleString(LS("fr-FR","en-US"));
 function dkCard(x){const can=(G.dk||0)>=x.p;let img="",nm="",sub="";
- if(x.t=="sp"){img=`<img src="${SPU.get(""+x.id)}" alt="">`;nm=SPM[x.id]?SPM[x.id].n:"?";sub=G.col[x.id]?LS("Déjà à toi : +1 copie","Already yours: +1 copy"):LS("Pokémon exclusif","Exclusive Pokémon")}
+ if(x.t=="sp"){img=sp(x.id);nm=SPM[x.id]?SPM[x.id].n:"?";sub=G.col[x.id]?LS("Déjà à toi : +1 copie","Already yours: +1 copy"):LS("Pokémon exclusif","Exclusive Pokémon")}
  else if(x.t=="it"){img=ic(x.it);nm=(IT[x.it]?IT[x.it].n:x.it)+" ×"+x.n;sub=LS("Objet","Item")}
  else if(x.t=="lr"){img=`<span class="dkq">${[150,250,487].map(i=>sp(i,0,1)).join("")}</span>`;nm=LS("Pokémon LR au hasard","Random LR Pokémon");sub=LS("Chromatique et muté","Shiny and mutated")}
  else if(x.t=="tc"){img=`<img src="img/items/dark-coin.png" alt="" style="filter:hue-rotate(160deg) saturate(1.5)">`;nm=LS("Cristal Astral","Astral Crystal");sub=LS("Un nouveau trait","A new trait")}
