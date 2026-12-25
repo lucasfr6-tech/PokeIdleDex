@@ -4422,7 +4422,7 @@ setTimeout(window.pidSpHide,10000)})()</script>
   document.body.appendChild(d);var bx=document.getElementById("pidbootx");if(bx)bx.onclick=function(){d.remove()};document.getElementById("pidbootr").onclick=function(){try{var u=new URL(location.href);u.searchParams.set("_v",String(Date.now()));location.replace(u.href)}catch(e){location.reload()}};report()}
  window.addEventListener("load",function(){setTimeout(show,15000)});setTimeout(show,30000);
 }catch(e){}})();</script>
-<script>(function(){var ok=!!(window.Promise&&window.fetch&&Object.assign&&window.CSS&&CSS.supports&&CSS.supports("display","grid")&&CSS.supports("--a","0"));if(!ok){window.PID_OLD=1;document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.id="pidb";d.innerHTML="<div><h2>Navigateur trop ancien</h2><p>PokeIdleDex a besoin d'un navigateur récent (Chrome, Edge, Firefox ou Safari à jour).</p></div>";document.body.appendChild(d)})}})()</script><script>window.PID_BUILD="pid-v560-20261225d"</script><script>window.PID_API="https://api.pokeidledex.com";/* adresse du serveur en ligne */
+<script>(function(){var ok=!!(window.Promise&&window.fetch&&Object.assign&&window.CSS&&CSS.supports&&CSS.supports("display","grid")&&CSS.supports("--a","0"));if(!ok){window.PID_OLD=1;document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.id="pidb";d.innerHTML="<div><h2>Navigateur trop ancien</h2><p>PokeIdleDex a besoin d'un navigateur récent (Chrome, Edge, Firefox ou Safari à jour).</p></div>";document.body.appendChild(d)})}})()</script><script>window.PID_BUILD="pid-v560-20261225e"</script><script>window.PID_API="https://api.pokeidledex.com";/* adresse du serveur en ligne */
 </script><script>/* Le jeu continue à pleine vitesse quand l'onglet est en arrière-plan : les minuteurs du navigateur y sont ralentis (jusqu'à 1 fois par minute),
  on les fait donc aussi battre par un Worker (non ralenti). Chaque minuteur garde un garde-fou pour ne jamais tourner deux fois d'affilée trop vite. */
 (function(){try{if(window.PID_BGT||typeof Worker!="function"||typeof Blob!="function"||!window.URL||!URL.createObjectURL)return;window.PID_BGT=1;
@@ -4436,7 +4436,7 @@ setTimeout(window.pidSpHide,10000)})()</script>
   var h=nsi(r.run,ms);R.set(h,r);return h};
  window.clearInterval=function(h){R.delete(h);return nci(h)};
  document.addEventListener("visibilitychange",sync);window.addEventListener("pagehide",function(){});sync()}catch(e){}})();
-</script><script src="shim.js?v=pid-v560-20261225d"></script><script>
+</script><script src="shim.js?v=pid-v560-20261225e"></script><script>
 /* ============ ICÔNES (SVG dessinées, aucun emoji) ============ */
 const IP={
 sword:'<path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/>',
@@ -12225,7 +12225,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.c
  try{const h=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)))).map(x=>x.toString(16).padStart(2,"0")).join("");
   if([OWNER_H,OWNER_H2].includes(h)||[OWNER_H,OWNER_H2].includes(await pidH(v.toUpperCase()))){G.own=1;G.tt="own";save();try{lbPush(true)}catch(x){}toast("Titre Owner débloqué et équipé");sfx("big");if(i)i.value="";try{show();mailOpen()}catch(x){}}}catch(x){}
 },true);
-const ctt=id=>{const f=k=>{const t=TIT.find(x=>x[0]==k);return t&&k!="t0"?`<span class="ttp" style="--t1:${t[3][0]};--t2:${t[3][1]}"><b class="ttl">${LS(t[1],t[2])}</b></span>`:""};return f(tt1(id))+(tt2(id)?f("bbk"):"")};
+const ctt=id=>{const f=k=>{const t=TIT.find(x=>x[0]==k);return t&&k!="t0"?`<span class="ttp" style="--t1:${t[3][0]};--t2:${t[3][1]}"><b class="ttl">${LS(t[1],t[2])}</b></span>`:""};const a=f(tt1(id)),b=tt2(id)?f("bbk"):"";return a&&b?`<span class="ttduo">${a}${b}</span>`:a+b};
 
 /* titre Admin (sans bonus) : code secret distinct, à donner aux personnes de confiance */
 const ADMIN_H="fbfbf568389418e2273eb1e12a9c70b2a5b4dd101f9d7a6c8a5e669ce4c5090b";
@@ -12456,7 +12456,10 @@ TIT.push(["mod","Modérateur","Moderator",["#3b82f6","#7dd3fc"],()=>!!G.mod,"Ré
  G[k]=1;if(k=="mod")G.tt="mod";else G.t2=1;G.ttw=null;try{ttRefresh(true)}catch(e){}save();try{lbPush(true)}catch(e){}try{sfx("big")}catch(e){}try{show()}catch(e){}
  return k=="mod"?LS("Titre Modérateur débloqué et équipé.","Moderator title unlocked and equipped."):LS("Briseur de bugs débloqué et mis en deuxième titre.","Bug breaker unlocked and set as second title.")}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-t2]");if(!b||!G.bbk)return;G.t2=+b.dataset.t2?1:0;if(G.t2&&G.tt=="bbk")G.tt=G.mod?"mod":"t0";try{ttRefresh(true)}catch(x){}save();try{lbPush(true)}catch(x){}try{sfx("click")}catch(x){}try{show()}catch(x){}});
-{const st=document.createElement("style");st.textContent=`.ttduo{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:100%;vertical-align:middle}.ttbb i img{width:26px;height:26px;margin:-6px -4px -6px -6px;object-fit:contain;image-rendering:pixelated}
+{const st=document.createElement("style");st.textContent=`.ttduo{display:inline-flex;align-items:stretch;max-width:100%;vertical-align:middle;margin-top:4px}
+.ttduo .ttp{margin:0!important;transform:none!important;min-width:0;box-shadow:none}.ttduo .ttp:first-child{border-radius:12px 0 0 12px;border-right:0;padding-right:16px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.ttduo .ttp:last-child{flex:none;border-radius:0 12px 12px 0;border-left:0;padding-left:16px;margin-left:-8px!important;clip-path:polygon(10px 0,100% 0,100% 100%,0 100%)}.ttduo .ttp:first-child .ttl{overflow:hidden;text-overflow:ellipsis}
+.chn .ttduo{margin:0 0 0 6px;zoom:.92}.ttbb i img{width:26px;height:26px;margin:-6px -4px -6px -6px;object-fit:contain;image-rendering:pixelated}
 .tt2box{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:10px 0;padding:12px 14px;border-radius:14px;border:2px solid #84cc16;background:linear-gradient(120deg,#1a2e05,#0e1636)}.tt2box p{margin:0 0 6px;font-weight:800;color:#ecfccb}.tt2box button{min-height:42px;padding:8px 16px;border-radius:12px;border:0;font-weight:900;cursor:pointer;background:#84cc16;color:#1a2e05}.tt2box button.off{background:#334155;color:#fff}
 @media(max-width:760px){.lrow .ttduo{display:none}}`;document.head.appendChild(st)}
 {const d=TIT.find(x=>x[0]=="t16");["own","cown","adm","hlp","mod"].forEach(k=>{const t=TIT.find(x=>x[0]==k);if(t&&d)t[7]=d[7]})}
