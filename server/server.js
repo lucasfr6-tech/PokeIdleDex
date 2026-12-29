@@ -102,10 +102,11 @@ const setFlag=(uid,key,arr)=>{if(!uid)return;const f=db.flag[uid]=db.flag[uid]||
  if(!f.m&&!(f.s&&f.s.length)&&!(f.l&&f.l.length))delete db.flag[uid];
  if(arr.length&&!had)console.log('SUSPECT',uid,arr.join(' | '));dirty=1};
 /* Seuils de l'anti-triche (réglés le 19/12/2026 : trop de faux positifs chez les gros joueurs)
-   - pièces : les récompenses du courrier, du casino, etc. ne passent pas toutes par « gain » : on ne signale que l'absurde
+   - pièces : les récompenses du courrier, du casino, etc. ne passent pas toutes par « gain » : on ne signale que l'absurde.
+     29/12/2026 : le calendrier de l'Avent donne à lui seul ~7e15 pièces et les paquets cadeaux encore plus, même à un débutant : seuil 1e17
    - prestige : les codes et packs offrent jusqu'à ~35 M de points
-   - mutations : avec les objets et traits de mutation, plus de 50 % des captures peuvent être mutées ; on ne signale que plus de mutations que de captures */
-const SUS_M=gain=>Math.max(gain*100+5e9,2e15),SUS_P=(st,bf)=>{const k=Math.floor(bf/8);return 300*Math.max(1,st)*Math.max(k*k+4*k,5)+4e7},SUS_MU=caps=>caps+5,
+   - mutations : avec les objets et traits de mutation, plus de 50 % des captures peuvent être mutées ; les invocations, raids et le Laboratoire en ajoutent sans capture : on ne signale que plus du double */
+const SUS_M=gain=>Math.max(gain*100+5e9,1e17),SUS_P=(st,bf)=>{const k=Math.floor(bf/8);return 300*Math.max(1,st)*Math.max(k*k+4*k,5)+4e7},SUS_MU=caps=>caps*2+5000,
  /* chromatiques / mutés possédés : une mutation passe à toute la famille d'évolution, et la Pension, l'Entraînement, le Laboratoire, les invocations et les codes en donnent sans mutation capturée (29/12/2026 : faux positif, attaques de Faille refusées). On ne signale que l'absurde : presque toute la collection mutée sans presque rien avoir joué */
  SUS_SM=(own,mut,caps,ko)=>own>mut*4+600&&own>(caps+ko)/2;
 const susp=sv=>{let G;try{G=JSON.parse(sv)}catch(e){return[]}if(!G||typeof G!='object')return[];
