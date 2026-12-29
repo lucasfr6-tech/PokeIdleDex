@@ -206,6 +206,12 @@ setInterval(()=>{try{const now=Date.now();for(const k in db.rift){const[r,w]=k.s
 const SEEN_PID='#1397371';
 const SUG_PID='#7458921',sugLast=new Map(),sugDay=new Map();
 const pidOfS=u=>{let h=2166136261;for(const c of String(u)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return '#'+(1000000+h%9000000)};
+const zlib=require('zlib');
+/* 29/12/2026 : réponses compressées (4 à 6 fois plus petites) et classements gardés 6 s en mémoire */
+const LCH=new Map();setInterval(()=>LCH.clear(),6000).unref();
+const sendZ=(req,res,b,key)=>{const H={'Content-Type':'application/json; charset=utf-8','Access-Control-Allow-Origin':ORIGIN,'Access-Control-Allow-Headers':'Content-Type,X-Token,X-Admin-Session','Access-Control-Allow-Methods':'GET,PUT,POST,OPTIONS','Cache-Control':'no-store','Vary':'Accept-Encoding'};
+ if(!/\bgzip\b/.test(String(req.headers['accept-encoding']||''))){res.writeHead(200,H);res.end(b);return}
+ zlib.gzip(b,{level:5},(e,z)=>{if(e){res.writeHead(200,H);res.end(b);return}if(key)LCH.set(key,z);res.writeHead(200,Object.assign(H,{'Content-Encoding':'gzip'}));res.end(z)})};
 const send=(res,code,obj,extra)=>{const b=JSON.stringify(obj);res.writeHead(code,Object.assign({'Content-Type':'application/json; charset=utf-8','Access-Control-Allow-Origin':ORIGIN,'Access-Control-Allow-Headers':'Content-Type,X-Token,X-Admin-Session','Access-Control-Allow-Methods':'GET,PUT,POST,OPTIONS','Cache-Control':'no-store'},extra));res.end(b)};
 const MIME={'.html':'text/html; charset=utf-8','.js':'application/javascript','.css':'text/css','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.webmanifest':'application/manifest+json','.json':'application/json','.svg':'image/svg+xml','.txt':'text/plain'};
 const CK=new Set(['n','x','nm','name','desc','tag','motd','bio','t0']);
@@ -583,13 +589,17 @@ http.createServer((req,res)=>{
   const col=db[m[2]];
   if(m[1]=='c'&&req.method=='GET'){
    if(limited(ip,240)){send(res,429,{e:'rate'});return}
+   const ck=(m[2]=='lb'||m[2]=='pvp'||m[2]=='twr')&&!u.searchParams.get('f')?m[2]+u.search:'',hit=ck&&/\bgzip\b/.test(String(req.headers['accept-encoding']||''))?LCH.get(ck):null;
+   if(hit){res.writeHead(200,{'Content-Type':'application/json; charset=utf-8','Access-Control-Allow-Origin':ORIGIN,'Cache-Control':'no-store','Vary':'Accept-Encoding','Content-Encoding':'gzip'});res.end(hit);return}
    const HID={lb:1,pvp:1,wb:1,glm:1}; /* la Tour n'est jamais masquee : tous les joueurs y apparaissent *//* les membres d'une guilde se voient toujours entre eux (sinon un joueur masqué perd sa guilde) */const gq=m[2]=='glm'&&u.searchParams.get('f')=='g';let L=Object.keys(col).filter(id=>!(HID[m[2]]&&!gq&&hidden(id))).map(id=>({id,d:col[id].d}));
    const f=u.searchParams.get('f'),v=u.searchParams.get('v');
    if(f){if(u.searchParams.get('op')=='ac')L=L.filter(x=>x.d&&Array.isArray(x.d[f])&&x.d[f].map(String).includes(v));else L=L.filter(x=>String(x.d&&x.d[f])===v)}
    const ob=u.searchParams.get('ob');
    if(ob){const dir=u.searchParams.get('dir')=='asc'?1:-1;L.sort((a,b)=>dir*((+a.d[ob]||0)-(+b.d[ob]||0)))}
    L=L.slice(0,Math.min(+u.searchParams.get('lim')||200,2000));
-   send(res,200,{docs:L});return}
+   /* photos de profil : na=1 = aucune (le jeu les a déjà), sinon seulement pour les 150 premiers du classement */
+   if(m[2]=='lb'&&!f&&L.length>20){const na=u.searchParams.get('na')=='1';L=L.map((x,i)=>x.d&&x.d.ai&&(na||i>=150)?{id:x.id,d:Object.assign({},x.d,{ai:''})}:x)}
+   sendZ(req,res,JSON.stringify({docs:L}),ck);return}
   if(m[1]=='d'&&m[3]&&ID.test(m[3])){
     if(req.method=='GET'){if(m[2]=='adm'&&req.headers['x-admin']!==ADMIN_KEY&&mkAuth(m[3],req.headers['x-token'])!==m[3]){send(res,403,{e:'admin'});return}const x=col[m[3]];send(res,200,x?{exists:true,id:m[3],d:x.d}:{exists:false,id:m[3]});return}
    if(req.method=='PUT'){
