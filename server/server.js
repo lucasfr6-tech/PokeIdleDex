@@ -105,7 +105,9 @@ const setFlag=(uid,key,arr)=>{if(!uid)return;const f=db.flag[uid]=db.flag[uid]||
    - pièces : les récompenses du courrier, du casino, etc. ne passent pas toutes par « gain » : on ne signale que l'absurde
    - prestige : les codes et packs offrent jusqu'à ~35 M de points
    - mutations : avec les objets et traits de mutation, plus de 50 % des captures peuvent être mutées ; on ne signale que plus de mutations que de captures */
-const SUS_M=gain=>Math.max(gain*100+5e9,2e15),SUS_P=(st,bf)=>{const k=Math.floor(bf/8);return 300*Math.max(1,st)*Math.max(k*k+4*k,5)+4e7},SUS_MU=caps=>caps+5;
+const SUS_M=gain=>Math.max(gain*100+5e9,2e15),SUS_P=(st,bf)=>{const k=Math.floor(bf/8);return 300*Math.max(1,st)*Math.max(k*k+4*k,5)+4e7},SUS_MU=caps=>caps+5,
+ /* chromatiques / mutés possédés : une mutation passe à toute la famille d'évolution, et la Pension, l'Entraînement, le Laboratoire, les invocations et les codes en donnent sans mutation capturée (29/12/2026 : faux positif, attaques de Faille refusées). On ne signale que l'absurde : presque toute la collection mutée sans presque rien avoir joué */
+ SUS_SM=(own,mut,caps,ko)=>own>mut*4+600&&own>(caps+ko)/2;
 const susp=sv=>{let G;try{G=JSON.parse(sv)}catch(e){return[]}if(!G||typeof G!='object')return[];
  const r=[],n=x=>+x||0,col=G.col&&typeof G.col=='object'?G.col:{};
  const m=n(G.m),gain=n(G.gain);
@@ -114,7 +116,7 @@ const susp=sv=>{let G;try{G=JSON.parse(sv)}catch(e){return[]}if(!G||typeof G!='o
  if(pt>SUS_P(n(G.st),n(G.bf)))r.push('prestige '+pt+' points pour '+n(G.st)+' prestige(s), etage max '+n(G.bf));
  const ids=Object.keys(col),sh=ids.filter(i=>col[i]&&col[i].sh).length,mu=ids.filter(i=>col[i]&&col[i].mi>0).length;
  if(n(G.mut)>SUS_MU(n(G.caps)))r.push('mutations '+n(G.mut)+' pour '+n(G.caps)+' captures');
- if(sh>n(G.mut)+150||mu>n(G.mut)+150)/* marge : les codes cadeaux et les exclusifs donnent des chromatiques et mutés sans mutation captée */r.push('chromatiques/mutes possedes '+sh+'/'+mu+' pour '+n(G.mut)+' mutations captees');
+ if(SUS_SM(Math.max(sh,mu),n(G.mut),n(G.caps),n(G.ko)))r.push('chromatiques/mutes possedes '+sh+'/'+mu+' pour '+n(G.mut)+' mutations captees');
  if(n(G.caps)>n(G.ko)*20+5000)r.push('captures '+n(G.caps)+' pour '+n(G.ko)+' ko');
  if(G.tw&&(!Number.isFinite(+G.tw.b)||n(G.tw.b)>1600))r.push('tour etage '+n(G.tw.b));
  if(!isFinite(+G.bf)||n(G.bf)<0||n(G.bf)>100000||n(G.cl)>100000||n(G.fl)>100000)r.push('etage impossible '+n(G.bf)+'/'+n(G.cl)+'/'+n(G.fl));
@@ -136,6 +138,7 @@ for(const uid of Object.keys(db.flag)){const f=db.flag[uid];if(!f||!Array.isArra
  if((m=/^pieces ([\d.e+-]+) pour ([\d.e+-]+) gagnes$/.exec(x)))return +m[1]>SUS_M(+m[2]);
  if((m=/^prestige (\d+(?:\.\d+)?(?:e\+?\d+)?) points pour (\d+) prestige\(s\), etage max (\d+)$/.exec(x)))return +m[1]>SUS_P(+m[2],+m[3]);
  if((m=/^mutations (\d+) pour (\d+) captures$/.exec(x)))return +m[1]>SUS_MU(+m[2]);
+ if((m=/^chromatiques\/mutes possedes (\d+)\/(\d+) pour (\d+) mutations captees$/.exec(x)))return SUS_SM(Math.max(+m[1],+m[2]),+m[3],0,0);/* la prochaine sauvegarde du joueur refait le calcul complet */
  return true});if(next.length!==f.s.length)setFlag(uid,'s',next)}
 const ckT=new Map();
 const lbSus=d=>{const r=[],n=x=>+x||0;if(!isFinite(+d.bf)||n(d.bf)<0||n(d.bf)>100000)r.push('classement : etage impossible '+d.bf);/* exclusifs, formes Halloween / Four Seasons, escouades : un compte complet a plus de chromatiques que d'especes du Pokedex *//* chromatiques : depuis le 21/12 le classement envoie le total cumulé (doublons compris), qu'on ne peut pas comparer au Pokédex : plus de contrôle ici (le contrôle de la sauvegarde reste) */if(n(d.dx)>1600)r.push('classement : '+n(d.dx)+' especes');if(n(d.bf)>20000)r.push('classement : etage '+n(d.bf));if(n(d.caps)<0)r.push('classement : captures negatives');return r};
